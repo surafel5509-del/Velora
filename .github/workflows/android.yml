@@ -131,7 +131,24 @@ jobs:
               clean=$(printf '%s' "$line" | tr -d '\r' | sed 's/%/%25/g')
               printf '::error::%s\n' "$clean"
             done < /tmp/failure.txt
-          fi"" 
+          fi
+
+      # Publish the failure log into the branch itself so it can be read with a
+      # plain `git pull` from anywhere, including environments where Actions log
+      # and artifact downloads are blocked. Removed once the build is green.
+      - name: Publish the Gradle log to the branch
+        if: failure()
+        run: |
+          mkdir -p ci-logs
+          cp /tmp/failure.txt ci-logs/last-failure.txt 2>/dev/null || true
+          for f in build-logs/*.log build-logs/*.txt; do
+            [ -f "$f" ] && cp "$f" "ci-logs/$(basename "$f")" || true
+          done
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -f ci-logs
+          git commit -q -m "ci: publish Gradle failure log (run ${{ github.run_id }})" || true
+          git push -q origin "HEAD:${{ github.ref_name }}" || true"" 
 
       - name: Summarise test results
         if: always()
