@@ -190,12 +190,16 @@ jobs:
       - name: Summarise test results
         if: always()
         run: |
+          # Note: the last command of a `run:` block sets the step's exit code.
+          # It used to be `[ "$found" -eq 0 ] && echo ...`, which evaluates false
+          # (exit 1) precisely when test results DO exist -- so the step failed as
+          # soon as the tests started passing. Use a real `if`.
           echo "### Unit tests" >> "$GITHUB_STEP_SUMMARY"
           found=0
           while IFS= read -r -d '' file; do
             found=1
             name=$(basename "$(dirname "$(dirname "$file")")")
-            python3 - "$file" "$name" >> "$GITHUB_STEP_SUMMARY" <<'PY'
+            python3 - "$file" "$name" >> "$GITHUB_STEP_SUMMARY" <<'PY' || echo "- (could not read $name)" >> "$GITHUB_STEP_SUMMARY"
           import sys, xml.etree.ElementTree as ET
           tree = ET.parse(sys.argv[1]); root = tree.getroot()
           print(f"- **{sys.argv[2]}**: {root.get('tests',0)} tests, "
@@ -203,7 +207,10 @@ jobs:
                 f"{root.get('skipped',0)} skipped")
           PY
           done < <(find . -path '*/test-results/*' -name 'TEST-*.xml' -print0 2>/dev/null)
-          [ "$found" -eq 0 ] && echo "- No test result files were produced." >> "$GITHUB_STEP_SUMMARY"
+          if [ "$found" -eq 0 ]; then
+            echo "- No test result files were produced." >> "$GITHUB_STEP_SUMMARY"
+          fi
+          exit 0
 
       - name: Upload the Gradle logs
         if: always()
