@@ -99,8 +99,8 @@ jobs:
           ./gradlew lintDebug --stacktrace --no-daemon --console=plain 2>&1             | tee build-logs/03-lint.log
         continue-on-error: true
 
-      # Distil the interesting lines onto the run page, so the reason for a
-      # failure is visible without downloading anything.
+      # Distil the failure onto the run page AND into check-run annotations,
+      # so the reason is readable through the API without downloading anything.
       - name: Summarise any Gradle failure
         if: always()
         run: |
@@ -110,13 +110,28 @@ jobs:
             for f in build-logs/01-assembleDebug.log build-logs/02-test.log build-logs/03-lint.log; do
               if [ -f "$f" ]; then
                 echo "--- $f ---"
-                grep -nE "^e: |error:|FAILURE:|^> |What went wrong|Could not |Caused by:|Execution failed|not found|Unresolved|Cannot |> Task .* FAILED" "$f" | head -60 || true
-                echo "--- last 40 lines ---"
-                tail -40 "$f"
+                echo "--- last 60 lines ---"
+                tail -60 "$f"
               fi
             done
             echo '```'
-          } >> "$GITHUB_STEP_SUMMARY""" 
+          } >> "$GITHUB_STEP_SUMMARY"
+          # Annotations are visible through the Checks API, which is readable
+          # even when log and artifact downloads are not.
+          {
+            for f in build-logs/00-environment.txt build-logs/01-assembleDebug.log build-logs/02-test.log build-logs/03-lint.log; do
+              if [ -f "$f" ]; then
+                echo "==== $f ===="
+                tail -60 "$f"
+              fi
+            done
+          } > /tmp/failure.txt
+          if [ -s /tmp/failure.txt ]; then
+            while IFS= read -r line; do
+              clean=$(printf '%s' "$line" | tr -d '\r' | sed 's/%/%25/g')
+              printf '::error::%s\n' "$clean"
+            done < /tmp/failure.txt
+          fi"" 
 
       - name: Summarise test results
         if: always()
