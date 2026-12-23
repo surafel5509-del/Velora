@@ -30,10 +30,10 @@ jobs:
 
     steps:
       - name: Check out the repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
 
       - name: Set up JDK 17
-        uses: actions/setup-java@v4
+        uses: actions/setup-java@v5
         with:
           distribution: temurin
           java-version: "17"
@@ -62,15 +62,61 @@ jobs:
           } > local.properties
           echo "local.properties written (configured: $([ -n "$SUPABASE_URL" ] && echo yes || echo no))"
 
+      # The whole Gradle output is tee'd into build-logs/ so that a failure can
+      # always be read from the uploaded artifact, even when the Actions log
+      # endpoint is unavailable.
+      - name: Report the environment
+        run: |
+          mkdir -p build-logs
+          {
+            echo "java: $(java -version 2>&1 | head -3)"
+            echo "ANDROID_HOME=${ANDROID_HOME:-unset}"
+            echo "ANDROID_SDK_ROOT=${ANDROID_SDK_ROOT:-unset}"
+            echo "runner: ${RUNNER_OS:-?} ${RUNNER_ARCH:-?}"
+            echo "sdk platforms:"
+            ls -1 "${ANDROID_HOME:-/usr/local/lib/android/sdk}/platforms" 2>&1 || true
+            echo "sdk build-tools:"
+            ls -1 "${ANDROID_HOME:-/usr/local/lib/android/sdk}/build-tools" 2>&1 || true
+            echo "local.properties:"; sed 's/=.*/=<redacted>/' local.properties
+            echo "wrapper properties:"; cat gradle/wrapper/gradle-wrapper.properties
+          } | tee build-logs/00-environment.txt
+
       - name: Build the debug APK
-        run: ./gradlew assembleDebug --stacktrace --no-daemon
+        run: |
+          set -o pipefail
+          ./gradlew assembleDebug --stacktrace --no-daemon --console=plain 2>&1             | tee build-logs/01-assembleDebug.log
 
       - name: Run unit tests
-        run: ./gradlew test --stacktrace --no-daemon
+        if: success()
+        run: |
+          set -o pipefail
+          ./gradlew test --stacktrace --no-daemon --console=plain 2>&1             | tee build-logs/02-test.log
 
       - name: Run lint
-        run: ./gradlew lintDebug --stacktrace --no-daemon
+        if: success()
+        run: |
+          set -o pipefail
+          ./gradlew lintDebug --stacktrace --no-daemon --console=plain 2>&1             | tee build-logs/03-lint.log
         continue-on-error: true
+
+      # Distil the interesting lines onto the run page, so the reason for a
+      # failure is visible without downloading anything.
+      - name: Summarise any Gradle failure
+        if: always()
+        run: |
+          {
+            echo "### Gradle output (tail of the failing step)"
+            echo '```'
+            for f in build-logs/01-assembleDebug.log build-logs/02-test.log build-logs/03-lint.log; do
+              if [ -f "$f" ]; then
+                echo "--- $f ---"
+                grep -nE "^e: |error:|FAILURE:|^> |What went wrong|Could not |Caused by:|Execution failed|not found|Unresolved|Cannot |> Task .* FAILED" "$f" | head -60 || true
+                echo "--- last 40 lines ---"
+                tail -40 "$f"
+              fi
+            done
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY""" 
 
       - name: Summarise test results
         if: always()
@@ -89,6 +135,15 @@ jobs:
           PY
           done < <(find . -path '*/test-results/*' -name 'TEST-*.xml' -print0 2>/dev/null)
           [ "$found" -eq 0 ] && echo "- No test result files were produced." >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Upload the Gradle logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: velora-gradle-logs
+          path: build-logs/
+          if-no-files-found: warn
+          retention-days: 14
 
       - name: Upload the debug APK
         if: success()
@@ -129,10 +184,10 @@ jobs:
 
     steps:
       - name: Check out the repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
 
       - name: Set up JDK 17
-        uses: actions/setup-java@v4
+        uses: actions/setup-java@v5
         with:
           distribution: temurin
           java-version: "17"
@@ -154,7 +209,19 @@ jobs:
           } > local.properties
 
       - name: Build the release APK
-        run: ./gradlew assembleRelease --stacktrace --no-daemon
+        run: |
+          set -o pipefail
+          mkdir -p build-logs
+          ./gradlew assembleRelease --stacktrace --no-daemon --console=plain 2>&1             | tee build-logs/04-assembleRelease.log
+
+      - name: Upload the release Gradle log
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: velora-release-gradle-log
+          path: build-logs/
+          if-no-files-found: warn
+          retention-days: 14
 
       - name: Upload the release APK
         if: success()
