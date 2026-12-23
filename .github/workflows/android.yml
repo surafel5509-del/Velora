@@ -27,6 +27,10 @@ jobs:
     name: Build, test and lint
     runs-on: ubuntu-latest
     timeout-minutes: 45
+    # Write access is needed only by the last step, which commits the Gradle
+    # failure log into the branch so it can be read from any environment.
+    permissions:
+      contents: write
 
     steps:
       - name: Check out the repository
