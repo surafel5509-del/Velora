@@ -169,7 +169,9 @@ fun VeloraFrameXtvWebView(
             )
 
             // Downloads are never allowed from inside the player.
-            playerView.setDownloadListener { url ->
+            // DownloadListener is a Java SAM with five parameters, so all of
+            // them have to appear in the lambda.
+            playerView.setDownloadListener { url, _, _, _, _ ->
                 currentOnBlocked.value.invoke(blocker.onDownloadRequested(url))
             }
 

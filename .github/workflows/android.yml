@@ -88,7 +88,9 @@ jobs:
       - name: Build the debug APK
         run: |
           set -o pipefail
-          ./gradlew assembleDebug --stacktrace --no-daemon --console=plain 2>&1             | tee build-logs/01-assembleDebug.log
+          # --continue keeps going after the first failing module, so one run
+          # reports every compile error in the project rather than only the first.
+          ./gradlew assembleDebug --continue --stacktrace --no-daemon --console=plain 2>&1             | tee build-logs/01-assembleDebug.log
 
       - name: Run unit tests
         if: success()
