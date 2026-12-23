@@ -2,14 +2,18 @@
 [versions]
 agp = "8.13.0"
 kotlin = "2.2.20"
+# The "-2.0.2" suffix means KSP 2 (the KSP2 architecture). Dagger/Hilt only
+# supports KSP2 from 2.52 onwards, so Hilt must stay in step with this value --
+# 2.51.1 fails every kspDebugKotlin task with
+# "KSTypeArgument.type should not have been null ... STAR null".
 ksp = "2.2.20-2.0.2"
 composeBom = "2025.09.00"
 coreKtx = "1.16.0"
 lifecycle = "2.9.2"
 activityCompose = "1.10.1"
 navigationCompose = "2.9.3"
-hilt = "2.51.1"
-hiltNavigationCompose = "1.2.0"
+hilt = "2.57.2"
+hiltNavigationCompose = "1.3.0"
 coroutines = "1.10.2"
 retrofit = "2.11.0"
 okhttp = "4.12.0"

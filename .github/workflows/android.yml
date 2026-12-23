@@ -72,6 +72,11 @@ jobs:
       - name: Report the environment
         run: |
           mkdir -p build-logs
+          # Print the available Hilt releases, so a dependency-resolution
+          # failure can be diagnosed without another round trip.
+          echo "available hilt-android versions (last 12):" | tee build-logs/00-hilt-versions.txt
+          curl -fsS https://dl.google.com/dl/android/maven2/com/google/dagger/hilt-android/maven-metadata.xml \
+            | grep -o '<version>[^<]*</version>' | tail -12 | tee -a build-logs/00-hilt-versions.txt || true
           {
             echo "java: $(java -version 2>&1 | head -3)"
             echo "ANDROID_HOME=${ANDROID_HOME:-unset}"
