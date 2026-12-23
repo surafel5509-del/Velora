@@ -101,10 +101,10 @@ jobs:
         if: success()
         run: |
           set -o pipefail
-          ./gradlew test --stacktrace --no-daemon --console=plain 2>&1             | tee build-logs/02-test.log
+          ./gradlew test --continue --stacktrace --no-daemon --console=plain 2>&1             | tee build-logs/02-test.log
 
       - name: Run lint
-        if: success()
+        if: always() && hashFiles('app/build/outputs/apk/debug/*.apk') != ''
         run: |
           set -o pipefail
           ./gradlew lintDebug --stacktrace --no-daemon --console=plain 2>&1             | tee build-logs/03-lint.log
@@ -155,11 +155,37 @@ jobs:
           for f in build-logs/*.log build-logs/*.txt; do
             [ -f "$f" ] && cp "$f" "ci-logs/$(basename "$f")" || true
           done
+
+          # A raw `tail` of a Gradle log is mostly stack frames and hides the
+          # message that matters. Build a digest that pulls the actual error
+          # sections out of every log, so a failure can be diagnosed from the
+          # branch alone.
+          {
+            echo "Error digest for run ${{ github.run_id }}"
+            echo
+            for f in build-logs/*.log; do
+              [ -f "$f" ] || continue
+              echo "================ $f ================"
+              echo "-- FAILED tasks --"
+              grep -E "^> Task .* FAILED" "$f" | head -40 || true
+              echo "-- compiler / ksp errors --"
+              grep -E "^e: |error: |\[ksp\]" "$f" | head -60 || true
+              echo "-- What went wrong --"
+              awk '/^\* What went wrong:/,/^\* Try:/' "$f" | head -60 || true
+              echo "-- test failures --"
+              grep -E "FAILED$|Test(s)? failed|tests completed, |There were failing tests|> Task :.*:test" "$f" | head -60 || true
+              echo "-- Exception / Caused by --"
+              grep -E "^[a-zA-Z.]*(Exception|Error)|Caused by:" "$f" | head -25 || true
+              echo
+            done
+          } > ci-logs/errors.txt
+          head -400 ci-logs/errors.txt
+
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -f ci-logs
           git commit -q -m "ci: publish Gradle failure log (run ${{ github.run_id }})" || true
-          git push -q origin "HEAD:${{ github.ref_name }}" || true"" 
+          git push -q origin "HEAD:${{ github.ref_name }}" || true
 
       - name: Summarise test results
         if: always()
@@ -188,8 +214,10 @@ jobs:
           if-no-files-found: warn
           retention-days: 14
 
+      # The APK is worth keeping even when a unit test fails -- it is the
+      # artefact people actually install, and `success()` would skip it.
       - name: Upload the debug APK
-        if: success()
+        if: always() && hashFiles('app/build/outputs/apk/debug/*.apk') != ''
         uses: actions/upload-artifact@v4
         with:
           name: velora-debug-apk
