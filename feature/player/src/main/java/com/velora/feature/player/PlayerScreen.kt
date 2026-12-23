@@ -40,6 +40,7 @@ import androidx.hilt.navigation.compose.hiltViewModel
 import com.velora.core.designsystem.components.VeloraButton
 import com.velora.core.designsystem.components.VeloraSecondaryButton
 import com.velora.core.designsystem.theme.VeloraSpacing
+import com.velora.core.player.PlaybackSource
 import com.velora.core.player.framextv.FrameXtvEvent
 import com.velora.core.player.framextv.FrameXtvProvider
 import com.velora.core.player.media.VeloraExoPlayerView
@@ -167,17 +168,23 @@ fun PlayerScreen(
                     modifier = Modifier.fillMaxSize(),
                 )
 
-            state.kind == PlayerKind.DIRECT_STREAM && viewModel.currentSource() != null ->
-                VeloraExoPlayerView(
-                    controller = exoController,
-                    source = viewModel.currentSource()!!,
-                    onReady = viewModel::onDirectReady,
-                    onEnded = viewModel::onDirectEnded,
-                    onError = viewModel::onPlaybackError,
-                    modifier = Modifier.fillMaxSize(),
-                )
-
-            else -> LoadingState(title = state.title)
+            else -> {
+                // currentSource() is typed as the sealed PlaybackSource, so it has
+                // to be narrowed to DirectStream before ExoPlayer can use it.
+                val directSource = viewModel.currentSource() as? PlaybackSource.DirectStream
+                if (state.kind == PlayerKind.DIRECT_STREAM && directSource != null) {
+                    VeloraExoPlayerView(
+                        controller = exoController,
+                        source = directSource,
+                        onReady = viewModel::onDirectReady,
+                        onEnded = viewModel::onDirectEnded,
+                        onError = viewModel::onPlaybackError,
+                        modifier = Modifier.fillMaxSize(),
+                    )
+                } else {
+                    LoadingState(title = state.title)
+                }
+            }
         }
 
         // Gesture layer: tap, double-tap seek, brightness and volume swipes.

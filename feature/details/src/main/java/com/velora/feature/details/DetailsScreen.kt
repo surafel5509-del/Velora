@@ -538,9 +538,12 @@ private fun EpisodeRow(episode: Episode, onClick: () -> Unit) {
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
             )
-            if (!episode.overview.isNullOrBlank()) {
+            // Captured into a local: `overview` is a public property declared in
+            // core:domain, and Kotlin will not smart-cast across a module boundary.
+            val episodeOverview = episode.overview
+            if (!episodeOverview.isNullOrBlank()) {
                 Text(
-                    text = episode.overview,
+                    text = episodeOverview,
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     maxLines = 2,
