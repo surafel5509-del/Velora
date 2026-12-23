@@ -1,5 +1,6 @@
 package com.velora.core.data.downloads
 
+import android.annotation.SuppressLint
 import android.content.Context
 import android.net.ConnectivityManager
 import android.net.NetworkCapabilities
@@ -188,7 +189,15 @@ class DownloadRepositoryImpl @Inject constructor(
         freeBytes = engine.freeBytes(),
     )
 
-    /** True when the active network is Wi-Fi or Ethernet (not metered). */
+    /**
+     * True when the active network is Wi-Fi or Ethernet (not metered).
+     *
+     * `ACCESS_NETWORK_STATE` is a normal permission -- granted at install, no
+     * prompt -- and both this module's manifest and the app manifest declare
+     * it, so lint's MissingPermission warning here is a false positive across
+     * the module boundary.
+     */
+    @SuppressLint("MissingPermission")
     private fun isOnUnmeteredNetwork(): Boolean {
         val manager = context.getSystemService(Context.CONNECTIVITY_SERVICE) as? ConnectivityManager
             ?: return false

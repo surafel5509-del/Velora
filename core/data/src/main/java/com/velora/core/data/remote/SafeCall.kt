@@ -66,16 +66,23 @@ object SafeCall {
     fun codeFor(status: Int, message: String): String {
         val lower = message.lowercase()
         return when {
-            status == 401 || "invalid login" in lower || "invalid grant" in lower ||
-                "invalid_credentials" in lower -> VeloraErrorCodes.INVALID_CREDENTIALS
-
+            // Registration conflicts first: a 422 from sign-up is never a
+            // session problem, whatever the wording.
             "already registered" in lower || "already been registered" in lower ||
                 "user_already_exists" in lower -> VeloraErrorCodes.USER_ALREADY_EXISTS
 
+            // Session expiry has to be tested BEFORE the plain 401 branch.
+            // Supabase answers an expired access token with 401 "JWT expired",
+            // and if that fell through to INVALID_CREDENTIALS we would tell a
+            // signed-in person their password is wrong instead of quietly
+            // refreshing or asking them to sign in again.
             "jwt" in lower && (status == 401 || status == 403) ->
                 VeloraErrorCodes.SESSION_EXPIRED
 
             "token" in lower && "expired" in lower -> VeloraErrorCodes.SESSION_EXPIRED
+
+            status == 401 || "invalid login" in lower || "invalid grant" in lower ||
+                "invalid_credentials" in lower -> VeloraErrorCodes.INVALID_CREDENTIALS
 
             status in 400..499 -> VeloraErrorCodes.INVALID_INPUT
 
