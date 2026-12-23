@@ -1,0 +1,130 @@
+Error digest for run 51454750474
+
+================ build-logs/01-assembleDebug.log ================
+-- FAILED tasks --
+-- compiler / ksp errors --
+-- What went wrong --
+-- test failures --
+-- Exception / Caused by --
+
+================ build-logs/02-test.log ================
+-- FAILED tasks --
+> Task :core:data:testDebugUnitTest FAILED
+> Task :core:data:testReleaseUnitTest FAILED
+-- compiler / ksp errors --
+-- What went wrong --
+* What went wrong:
+Execution failed for task ':core:data:testDebugUnitTest'.
+> There were failing tests. See the report at: file:///home/runner/work/Velora/Velora/core/data/build/reports/tests/testDebugUnitTest/index.html
+
+* Try:
+* What went wrong:
+Execution failed for task ':core:data:testReleaseUnitTest'.
+> There were failing tests. See the report at: file:///home/runner/work/Velora/Velora/core/data/build/reports/tests/testReleaseUnitTest/index.html
+
+* Try:
+-- test failures --
+> Task :app:testDebugUnitTest NO-SOURCE
+> Task :core:designsystem:testDebugUnitTest NO-SOURCE
+> Task :core:domain:testDebugUnitTest NO-SOURCE
+> Task :core:network:testDebugUnitTest NO-SOURCE
+> Task :core:common:testDebugUnitTest
+> Task :core:designsystem:testReleaseUnitTest NO-SOURCE
+> Task :core:designsystem:test UP-TO-DATE
+> Task :core:common:testReleaseUnitTest
+> Task :core:common:test
+> Task :core:data:testDebugUnitTest FAILED
+SafeCallErrorCodeTest > expired session FAILED
+39 tests completed, 1 failed
+> Task :core:domain:testReleaseUnitTest NO-SOURCE
+> Task :core:domain:test UP-TO-DATE
+> Task :core:network:testReleaseUnitTest NO-SOURCE
+> Task :core:network:test UP-TO-DATE
+> Task :core:player:testDebugUnitTest
+> Task :core:data:testReleaseUnitTest FAILED
+SafeCallErrorCodeTest > expired session FAILED
+39 tests completed, 1 failed
+> Task :feature:auth:testDebugUnitTest
+> Task :core:player:testReleaseUnitTest
+> Task :core:player:test
+> Task :feature:details:testDebugUnitTest NO-SOURCE
+> Task :feature:details:testReleaseUnitTest NO-SOURCE
+> Task :feature:details:test UP-TO-DATE
+> Task :feature:downloads:testDebugUnitTest NO-SOURCE
+> Task :feature:downloads:testReleaseUnitTest NO-SOURCE
+> Task :feature:downloads:test UP-TO-DATE
+> Task :feature:home:testDebugUnitTest NO-SOURCE
+> Task :feature:home:testReleaseUnitTest NO-SOURCE
+> Task :feature:home:test UP-TO-DATE
+> Task :feature:auth:testReleaseUnitTest
+> Task :feature:auth:test
+> Task :feature:notifications:testDebugUnitTest NO-SOURCE
+> Task :feature:notifications:testReleaseUnitTest NO-SOURCE
+> Task :feature:notifications:test UP-TO-DATE
+> Task :feature:player:testDebugUnitTest NO-SOURCE
+> Task :feature:player:testReleaseUnitTest NO-SOURCE
+> Task :feature:player:test UP-TO-DATE
+> Task :feature:profiles:testDebugUnitTest NO-SOURCE
+> Task :feature:profiles:testReleaseUnitTest NO-SOURCE
+> Task :feature:profiles:test UP-TO-DATE
+> Task :feature:mylist:testDebugUnitTest
+> Task :feature:settings:testDebugUnitTest NO-SOURCE
+> Task :feature:mylist:testReleaseUnitTest
+> Task :feature:mylist:test
+> Task :feature:settings:testReleaseUnitTest NO-SOURCE
+> Task :feature:settings:test UP-TO-DATE
+> Task :feature:splash:testDebugUnitTest NO-SOURCE
+> Task :feature:splash:testReleaseUnitTest NO-SOURCE
+> Task :feature:splash:test UP-TO-DATE
+> Task :feature:search:testDebugUnitTest
+> Task :feature:search:testReleaseUnitTest
+> Task :feature:search:test
+> Task :app:testReleaseUnitTest NO-SOURCE
+> Task :app:test UP-TO-DATE
+> There were failing tests. See the report at: file:///home/runner/work/Velora/Velora/core/data/build/reports/tests/testDebugUnitTest/index.html
+Caused by: org.gradle.api.internal.exceptions.MarkedVerificationException: There were failing tests. See the report at: file:///home/runner/work/Velora/Velora/core/data/build/reports/tests/testDebugUnitTest/index.html
+> There were failing tests. See the report at: file:///home/runner/work/Velora/Velora/core/data/build/reports/tests/testReleaseUnitTest/index.html
+-- Exception / Caused by --
+SafeCallErrorCodeTest > expired session FAILED
+SafeCallErrorCodeTest > expired session FAILED
+org.gradle.api.tasks.TaskExecutionException: Execution failed for task ':core:data:testDebugUnitTest'.
+Caused by: org.gradle.api.internal.exceptions.MarkedVerificationException: There were failing tests. See the report at: file:///home/runner/work/Velora/Velora/core/data/build/reports/tests/testDebugUnitTest/index.html
+org.gradle.api.tasks.TaskExecutionException: Execution failed for task ':core:data:testReleaseUnitTest'.
+Caused by: org.gradle.api.internal.exceptions.MarkedVerificationException: There were failing tests. See the report at: file:///home/runner/work/Velora/Velora/core/data/build/reports/tests/testReleaseUnitTest/index.html
+
+================ build-logs/03-lint.log ================
+-- FAILED tasks --
+> Task :core:data:lintDebug FAILED
+-- compiler / ksp errors --
+-- What went wrong --
+* What went wrong:
+Execution failed for task ':core:data:lintDebug'.
+> Lint found errors in the project; aborting build.
+  
+  Fix the issues identified by lint, or create a baseline to see only new errors.
+  To create a baseline, run `gradlew updateLintBaseline` after adding the following to the module's build.gradle file:
+  ```
+  android {
+      lint {
+          baseline = file("lint-baseline.xml")
+      }
+  }
+  ```
+  For more details, see https://developer.android.com/studio/write/lint#snapshot
+  
+  Lint found 2 errors, 2 warnings. First failure:
+  
+  /home/runner/work/Velora/Velora/core/data/src/main/java/com/velora/core/data/downloads/DownloadRepositoryImpl.kt:195: Error: Missing permissions required by ConnectivityManager.getActiveNetwork: android.permission.ACCESS_NETWORK_STATE [MissingPermission]
+          val network = manager.activeNetwork ?: return false
+                        ~~~~~~~~~~~~~~~~~~~~~
+  
+  The full lint text report is located at:
+    /home/runner/work/Velora/Velora/core/data/build/intermediates/lint_intermediate_text_report/debug/lintReportDebug/lint-results-debug.txt
+
+* Try:
+-- test failures --
+> Task :core:data:lintDebug FAILED
+-- Exception / Caused by --
+org.gradle.api.tasks.TaskExecutionException: Execution failed for task ':core:data:lintDebug'.
+Caused by: java.lang.RuntimeException: Lint found errors in the project; aborting build.
+

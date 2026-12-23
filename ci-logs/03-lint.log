@@ -1,0 +1,1215 @@
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/8.13/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon will be stopped at the end of the build 
+> Task :core:common:preBuild UP-TO-DATE
+> Task :core:data:preBuild UP-TO-DATE
+> Task :core:domain:preBuild UP-TO-DATE
+> Task :core:designsystem:preBuild UP-TO-DATE
+> Task :core:common:preDebugBuild UP-TO-DATE
+> Task :core:designsystem:preDebugBuild UP-TO-DATE
+> Task :core:domain:preDebugBuild UP-TO-DATE
+> Task :core:data:preDebugBuild UP-TO-DATE
+> Task :core:network:preBuild UP-TO-DATE
+> Task :core:network:preDebugBuild UP-TO-DATE
+> Task :core:network:writeDebugAarMetadata UP-TO-DATE
+> Task :core:common:checkDebugAarMetadata UP-TO-DATE
+> Task :core:domain:mergeDebugJniLibFolders UP-TO-DATE
+> Task :core:data:mergeDebugJniLibFolders UP-TO-DATE
+> Task :core:common:mergeDebugJniLibFolders UP-TO-DATE
+> Task :core:common:mergeDebugNativeLibs NO-SOURCE
+> Task :core:domain:mergeDebugNativeLibs NO-SOURCE
+> Task :core:data:mergeDebugNativeLibs NO-SOURCE
+> Task :core:domain:stripDebugDebugSymbols NO-SOURCE
+> Task :core:data:stripDebugDebugSymbols NO-SOURCE
+> Task :core:common:stripDebugDebugSymbols NO-SOURCE
+> Task :core:domain:copyDebugJniLibsProjectAndLocalJars UP-TO-DATE
+> Task :core:domain:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :core:data:copyDebugJniLibsProjectAndLocalJars UP-TO-DATE
+> Task :core:data:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :core:common:copyDebugJniLibsProjectAndLocalJars UP-TO-DATE
+> Task :core:common:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :core:domain:generateDebugResValues UP-TO-DATE
+> Task :core:common:generateDebugResValues UP-TO-DATE
+> Task :core:data:generateDebugResValues UP-TO-DATE
+> Task :core:common:generateDebugResources UP-TO-DATE
+> Task :core:data:generateDebugResources UP-TO-DATE
+> Task :core:domain:generateDebugResources UP-TO-DATE
+> Task :core:data:packageDebugResources UP-TO-DATE
+> Task :core:common:packageDebugResources UP-TO-DATE
+> Task :core:domain:packageDebugResources UP-TO-DATE
+> Task :core:data:processDebugNavigationResources UP-TO-DATE
+> Task :core:common:processDebugNavigationResources UP-TO-DATE
+> Task :core:domain:processDebugNavigationResources UP-TO-DATE
+> Task :core:data:parseDebugLocalResources UP-TO-DATE
+> Task :core:domain:parseDebugLocalResources UP-TO-DATE
+> Task :core:common:parseDebugLocalResources UP-TO-DATE
+> Task :core:data:generateDebugRFile UP-TO-DATE
+> Task :core:domain:generateDebugRFile UP-TO-DATE
+> Task :core:common:generateDebugRFile UP-TO-DATE
+> Task :core:network:generateDebugResValues UP-TO-DATE
+> Task :core:domain:extractDeepLinksForAarDebug UP-TO-DATE
+> Task :core:domain:mergeDebugShaders UP-TO-DATE
+> Task :core:network:generateDebugResources UP-TO-DATE
+> Task :core:domain:compileDebugShaders NO-SOURCE
+> Task :core:domain:generateDebugAssets UP-TO-DATE
+> Task :core:domain:mergeDebugAssets UP-TO-DATE
+> Task :core:network:packageDebugResources UP-TO-DATE
+> Task :core:network:processDebugNavigationResources UP-TO-DATE
+> Task :core:domain:javaPreCompileDebug UP-TO-DATE
+> Task :core:network:parseDebugLocalResources UP-TO-DATE
+> Task :core:domain:prepareDebugArtProfile UP-TO-DATE
+> Task :core:domain:prepareLintJarForPublish UP-TO-DATE
+> Task :core:network:generateDebugRFile UP-TO-DATE
+> Task :core:network:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :core:domain:processDebugManifest UP-TO-DATE
+> Task :core:network:generateDebugBuildConfig UP-TO-DATE
+> Task :core:domain:writeDebugAarMetadata UP-TO-DATE
+> Task :core:data:extractDeepLinksForAarDebug UP-TO-DATE
+> Task :core:data:mergeDebugShaders UP-TO-DATE
+> Task :core:data:compileDebugShaders NO-SOURCE
+> Task :core:data:generateDebugAssets UP-TO-DATE
+> Task :core:data:mergeDebugAssets UP-TO-DATE
+> Task :core:network:javaPreCompileDebug UP-TO-DATE
+> Task :core:network:mergeDebugJniLibFolders UP-TO-DATE
+> Task :core:network:mergeDebugNativeLibs NO-SOURCE
+> Task :core:network:stripDebugDebugSymbols NO-SOURCE
+> Task :core:network:copyDebugJniLibsProjectAndLocalJars UP-TO-DATE
+> Task :core:network:extractDeepLinksForAarDebug UP-TO-DATE
+> Task :core:network:mergeDebugShaders UP-TO-DATE
+> Task :core:network:compileDebugShaders NO-SOURCE
+> Task :core:network:generateDebugAssets UP-TO-DATE
+> Task :core:network:mergeDebugAssets UP-TO-DATE
+> Task :core:network:prepareDebugArtProfile UP-TO-DATE
+> Task :core:network:prepareLintJarForPublish UP-TO-DATE
+> Task :core:network:processDebugManifest UP-TO-DATE
+> Task :core:player:preBuild UP-TO-DATE
+> Task :core:player:preDebugBuild UP-TO-DATE
+> Task :core:player:mergeDebugJniLibFolders UP-TO-DATE
+> Task :core:player:mergeDebugNativeLibs NO-SOURCE
+> Task :core:player:stripDebugDebugSymbols NO-SOURCE
+> Task :core:player:copyDebugJniLibsProjectAndLocalJars UP-TO-DATE
+> Task :core:player:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :core:player:generateDebugResValues UP-TO-DATE
+> Task :core:player:generateDebugResources UP-TO-DATE
+> Task :core:player:packageDebugResources UP-TO-DATE
+> Task :core:player:processDebugNavigationResources UP-TO-DATE
+> Task :core:player:parseDebugLocalResources UP-TO-DATE
+> Task :core:player:generateDebugRFile UP-TO-DATE
+> Task :core:player:extractDeepLinksForAarDebug UP-TO-DATE
+> Task :core:player:mergeDebugShaders UP-TO-DATE
+> Task :core:player:compileDebugShaders NO-SOURCE
+> Task :core:player:generateDebugAssets UP-TO-DATE
+> Task :core:player:mergeDebugAssets UP-TO-DATE
+> Task :core:designsystem:checkDebugAarMetadata UP-TO-DATE
+> Task :core:player:javaPreCompileDebug UP-TO-DATE
+> Task :core:player:prepareDebugArtProfile UP-TO-DATE
+> Task :core:data:javaPreCompileDebug UP-TO-DATE
+> Task :core:designsystem:mergeDebugJniLibFolders UP-TO-DATE
+> Task :core:data:prepareDebugArtProfile UP-TO-DATE
+> Task :core:designsystem:mergeDebugNativeLibs NO-SOURCE
+> Task :core:player:prepareLintJarForPublish UP-TO-DATE
+> Task :core:data:prepareLintJarForPublish UP-TO-DATE
+> Task :core:designsystem:stripDebugDebugSymbols NO-SOURCE
+> Task :core:designsystem:copyDebugJniLibsProjectAndLocalJars UP-TO-DATE
+> Task :core:designsystem:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :core:designsystem:generateDebugResValues UP-TO-DATE
+> Task :core:player:processDebugManifest UP-TO-DATE
+> Task :core:data:processDebugManifest UP-TO-DATE
+> Task :core:player:writeDebugAarMetadata UP-TO-DATE
+> Task :feature:splash:preBuild UP-TO-DATE
+> Task :feature:splash:preDebugBuild UP-TO-DATE
+> Task :core:data:writeDebugAarMetadata UP-TO-DATE
+> Task :feature:auth:preBuild UP-TO-DATE
+> Task :feature:auth:preDebugBuild UP-TO-DATE
+> Task :core:designsystem:generateDebugResources UP-TO-DATE
+> Task :feature:splash:mergeDebugJniLibFolders UP-TO-DATE
+> Task :feature:splash:mergeDebugNativeLibs NO-SOURCE
+> Task :feature:splash:stripDebugDebugSymbols NO-SOURCE
+> Task :feature:auth:mergeDebugJniLibFolders UP-TO-DATE
+> Task :feature:auth:mergeDebugNativeLibs NO-SOURCE
+> Task :feature:auth:stripDebugDebugSymbols NO-SOURCE
+> Task :feature:splash:copyDebugJniLibsProjectAndLocalJars UP-TO-DATE
+> Task :feature:splash:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :feature:auth:copyDebugJniLibsProjectAndLocalJars UP-TO-DATE
+> Task :core:designsystem:packageDebugResources UP-TO-DATE
+> Task :feature:auth:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :feature:splash:generateDebugResValues UP-TO-DATE
+> Task :core:designsystem:processDebugNavigationResources UP-TO-DATE
+> Task :feature:splash:generateDebugResources UP-TO-DATE
+> Task :feature:auth:generateDebugResValues UP-TO-DATE
+> Task :core:designsystem:parseDebugLocalResources UP-TO-DATE
+> Task :feature:splash:packageDebugResources UP-TO-DATE
+> Task :feature:auth:generateDebugResources UP-TO-DATE
+> Task :core:common:compileDebugKotlin UP-TO-DATE
+> Task :feature:splash:processDebugNavigationResources UP-TO-DATE
+> Task :core:designsystem:generateDebugRFile UP-TO-DATE
+> Task :feature:auth:packageDebugResources UP-TO-DATE
+> Task :feature:auth:processDebugNavigationResources UP-TO-DATE
+> Task :feature:auth:parseDebugLocalResources UP-TO-DATE
+> Task :feature:splash:parseDebugLocalResources UP-TO-DATE
+> Task :feature:auth:generateDebugRFile UP-TO-DATE
+> Task :feature:auth:extractDeepLinksForAarDebug UP-TO-DATE
+> Task :feature:splash:generateDebugRFile UP-TO-DATE
+> Task :feature:auth:mergeDebugShaders UP-TO-DATE
+> Task :feature:splash:extractDeepLinksForAarDebug UP-TO-DATE
+> Task :feature:auth:compileDebugShaders NO-SOURCE
+> Task :feature:auth:generateDebugAssets UP-TO-DATE
+> Task :feature:splash:mergeDebugShaders UP-TO-DATE
+> Task :feature:splash:compileDebugShaders NO-SOURCE
+> Task :feature:splash:generateDebugAssets UP-TO-DATE
+> Task :feature:auth:mergeDebugAssets UP-TO-DATE
+> Task :feature:splash:mergeDebugAssets UP-TO-DATE
+> Task :feature:splash:javaPreCompileDebug UP-TO-DATE
+> Task :feature:auth:javaPreCompileDebug UP-TO-DATE
+> Task :feature:splash:prepareDebugArtProfile UP-TO-DATE
+> Task :feature:auth:prepareDebugArtProfile UP-TO-DATE
+> Task :feature:splash:prepareLintJarForPublish UP-TO-DATE
+> Task :feature:auth:prepareLintJarForPublish UP-TO-DATE
+> Task :core:common:extractDebugAnnotations UP-TO-DATE
+> Task :feature:splash:processDebugManifest UP-TO-DATE
+> Task :feature:splash:writeDebugAarMetadata UP-TO-DATE
+> Task :feature:profiles:preBuild UP-TO-DATE
+> Task :feature:profiles:preDebugBuild UP-TO-DATE
+> Task :core:common:extractDeepLinksForAarDebug UP-TO-DATE
+> Task :feature:profiles:mergeDebugJniLibFolders UP-TO-DATE
+> Task :feature:auth:processDebugManifest UP-TO-DATE
+> Task :core:common:mergeDebugShaders UP-TO-DATE
+> Task :feature:profiles:mergeDebugNativeLibs NO-SOURCE
+> Task :feature:profiles:stripDebugDebugSymbols NO-SOURCE
+> Task :core:common:compileDebugShaders NO-SOURCE
+> Task :core:common:generateDebugAssets UP-TO-DATE
+> Task :feature:auth:writeDebugAarMetadata UP-TO-DATE
+> Task :feature:home:preBuild UP-TO-DATE
+> Task :feature:home:preDebugBuild UP-TO-DATE
+> Task :core:common:mergeDebugAssets UP-TO-DATE
+> Task :feature:profiles:copyDebugJniLibsProjectAndLocalJars UP-TO-DATE
+> Task :feature:profiles:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :feature:home:mergeDebugJniLibFolders UP-TO-DATE
+> Task :feature:profiles:generateDebugResValues UP-TO-DATE
+> Task :core:common:javaPreCompileDebug UP-TO-DATE
+> Task :feature:profiles:generateDebugResources UP-TO-DATE
+> Task :feature:home:mergeDebugNativeLibs NO-SOURCE
+> Task :feature:home:stripDebugDebugSymbols NO-SOURCE
+> Task :core:common:compileDebugJavaWithJavac NO-SOURCE
+> Task :feature:home:copyDebugJniLibsProjectAndLocalJars UP-TO-DATE
+> Task :feature:home:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :feature:profiles:packageDebugResources UP-TO-DATE
+> Task :core:common:mergeDebugGeneratedProguardFiles UP-TO-DATE
+> Task :feature:home:generateDebugResValues UP-TO-DATE
+> Task :feature:home:generateDebugResources UP-TO-DATE
+> Task :core:common:mergeDebugConsumerProguardFiles UP-TO-DATE
+> Task :feature:profiles:processDebugNavigationResources UP-TO-DATE
+> Task :feature:home:packageDebugResources UP-TO-DATE
+> Task :core:common:prepareDebugArtProfile UP-TO-DATE
+> Task :feature:home:processDebugNavigationResources UP-TO-DATE
+> Task :core:common:prepareLintJarForPublish UP-TO-DATE
+> Task :feature:home:parseDebugLocalResources UP-TO-DATE
+> Task :feature:home:generateDebugRFile UP-TO-DATE
+> Task :feature:profiles:parseDebugLocalResources UP-TO-DATE
+> Task :feature:home:extractDeepLinksForAarDebug UP-TO-DATE
+> Task :feature:profiles:generateDebugRFile UP-TO-DATE
+> Task :core:common:processDebugManifest UP-TO-DATE
+> Task :feature:profiles:extractDeepLinksForAarDebug UP-TO-DATE
+> Task :feature:home:mergeDebugShaders UP-TO-DATE
+> Task :feature:profiles:mergeDebugShaders UP-TO-DATE
+> Task :feature:profiles:compileDebugShaders NO-SOURCE
+> Task :feature:profiles:generateDebugAssets UP-TO-DATE
+> Task :feature:home:compileDebugShaders NO-SOURCE
+> Task :feature:home:generateDebugAssets UP-TO-DATE
+> Task :core:common:processDebugJavaRes UP-TO-DATE
+> Task :feature:profiles:mergeDebugAssets UP-TO-DATE
+> Task :feature:home:mergeDebugAssets UP-TO-DATE
+> Task :core:common:mergeDebugJavaResource UP-TO-DATE
+> Task :core:common:syncDebugLibJars UP-TO-DATE
+> Task :core:common:writeDebugAarMetadata UP-TO-DATE
+> Task :feature:profiles:javaPreCompileDebug UP-TO-DATE
+> Task :feature:home:javaPreCompileDebug UP-TO-DATE
+> Task :core:domain:checkDebugAarMetadata UP-TO-DATE
+> Task :core:common:bundleDebugLocalLintAar
+> Task :core:network:checkDebugAarMetadata UP-TO-DATE
+> Task :core:designsystem:compileDebugKotlin UP-TO-DATE
+> Task :core:common:bundleLibCompileToJarDebug UP-TO-DATE
+> Task :core:data:checkDebugAarMetadata UP-TO-DATE
+> Task :core:common:bundleLibRuntimeToJarDebug UP-TO-DATE
+> Task :feature:profiles:prepareDebugArtProfile UP-TO-DATE
+> Task :core:designsystem:extractDebugAnnotations UP-TO-DATE
+> Task :feature:profiles:prepareLintJarForPublish UP-TO-DATE
+> Task :core:designsystem:extractDeepLinksForAarDebug UP-TO-DATE
+> Task :core:designsystem:mergeDebugShaders UP-TO-DATE
+> Task :core:designsystem:compileDebugShaders NO-SOURCE
+> Task :core:designsystem:generateDebugAssets UP-TO-DATE
+> Task :feature:profiles:processDebugManifest UP-TO-DATE
+> Task :feature:profiles:writeDebugAarMetadata UP-TO-DATE
+> Task :core:designsystem:mergeDebugAssets UP-TO-DATE
+> Task :feature:home:prepareDebugArtProfile UP-TO-DATE
+> Task :feature:search:preBuild UP-TO-DATE
+> Task :feature:search:preDebugBuild UP-TO-DATE
+> Task :feature:home:prepareLintJarForPublish UP-TO-DATE
+> Task :core:designsystem:javaPreCompileDebug UP-TO-DATE
+> Task :feature:search:mergeDebugJniLibFolders UP-TO-DATE
+> Task :feature:search:mergeDebugNativeLibs NO-SOURCE
+> Task :feature:home:processDebugManifest UP-TO-DATE
+> Task :core:designsystem:compileDebugJavaWithJavac NO-SOURCE
+> Task :feature:home:writeDebugAarMetadata UP-TO-DATE
+> Task :feature:details:preBuild UP-TO-DATE
+> Task :feature:details:preDebugBuild UP-TO-DATE
+> Task :feature:search:stripDebugDebugSymbols NO-SOURCE
+> Task :feature:details:mergeDebugJniLibFolders UP-TO-DATE
+> Task :core:designsystem:mergeDebugGeneratedProguardFiles UP-TO-DATE
+> Task :feature:details:mergeDebugNativeLibs NO-SOURCE
+> Task :feature:search:copyDebugJniLibsProjectAndLocalJars UP-TO-DATE
+> Task :feature:search:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :feature:details:stripDebugDebugSymbols NO-SOURCE
+> Task :core:domain:compileDebugKotlin UP-TO-DATE
+> Task :core:designsystem:mergeDebugConsumerProguardFiles UP-TO-DATE
+> Task :feature:search:generateDebugResValues UP-TO-DATE
+> Task :feature:details:copyDebugJniLibsProjectAndLocalJars UP-TO-DATE
+> Task :feature:details:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :core:designsystem:prepareDebugArtProfile UP-TO-DATE
+> Task :feature:search:generateDebugResources UP-TO-DATE
+> Task :feature:details:generateDebugResValues UP-TO-DATE
+> Task :core:domain:extractDebugAnnotations UP-TO-DATE
+> Task :feature:details:generateDebugResources UP-TO-DATE
+> Task :core:designsystem:prepareLintJarForPublish UP-TO-DATE
+> Task :core:domain:compileDebugJavaWithJavac NO-SOURCE
+> Task :feature:search:packageDebugResources UP-TO-DATE
+> Task :core:domain:mergeDebugGeneratedProguardFiles UP-TO-DATE
+> Task :core:designsystem:processDebugManifest UP-TO-DATE
+> Task :feature:details:packageDebugResources UP-TO-DATE
+> Task :feature:search:processDebugNavigationResources UP-TO-DATE
+> Task :feature:details:processDebugNavigationResources UP-TO-DATE
+> Task :core:domain:mergeDebugConsumerProguardFiles UP-TO-DATE
+> Task :core:designsystem:processDebugJavaRes UP-TO-DATE
+> Task :feature:search:parseDebugLocalResources UP-TO-DATE
+> Task :feature:details:parseDebugLocalResources UP-TO-DATE
+> Task :core:designsystem:mergeDebugJavaResource UP-TO-DATE
+> Task :feature:details:generateDebugRFile UP-TO-DATE
+> Task :feature:search:generateDebugRFile UP-TO-DATE
+> Task :core:domain:processDebugJavaRes UP-TO-DATE
+> Task :feature:search:extractDeepLinksForAarDebug UP-TO-DATE
+> Task :core:designsystem:syncDebugLibJars UP-TO-DATE
+> Task :feature:details:extractDeepLinksForAarDebug UP-TO-DATE
+> Task :core:domain:mergeDebugJavaResource UP-TO-DATE
+> Task :feature:search:mergeDebugShaders UP-TO-DATE
+> Task :feature:details:mergeDebugShaders UP-TO-DATE
+> Task :core:designsystem:writeDebugAarMetadata UP-TO-DATE
+> Task :core:domain:syncDebugLibJars UP-TO-DATE
+> Task :feature:search:compileDebugShaders NO-SOURCE
+> Task :core:domain:bundleDebugLocalLintAar
+> Task :core:designsystem:bundleDebugLocalLintAar
+> Task :core:domain:bundleLibCompileToJarDebug UP-TO-DATE
+> Task :core:domain:bundleLibRuntimeToJarDebug UP-TO-DATE
+> Task :core:designsystem:bundleLibCompileToJarDebug UP-TO-DATE
+> Task :core:designsystem:bundleLibRuntimeToJarDebug UP-TO-DATE
+> Task :feature:auth:checkDebugAarMetadata UP-TO-DATE
+> Task :feature:splash:checkDebugAarMetadata UP-TO-DATE
+> Task :core:player:checkDebugAarMetadata UP-TO-DATE
+> Task :core:network:kspDebugKotlin UP-TO-DATE
+> Task :feature:auth:kspDebugKotlin UP-TO-DATE
+> Task :core:player:kspDebugKotlin UP-TO-DATE
+> Task :feature:splash:kspDebugKotlin UP-TO-DATE
+> Task :core:network:compileDebugKotlin UP-TO-DATE
+> Task :core:network:compileDebugJavaWithJavac UP-TO-DATE
+> Task :core:network:transformDebugClassesWithAsm UP-TO-DATE
+> Task :core:player:compileDebugKotlin UP-TO-DATE
+> Task :core:network:bundleLibCompileToJarDebug UP-TO-DATE
+> Task :feature:auth:compileDebugKotlin UP-TO-DATE
+> Task :core:network:bundleLibRuntimeToJarDebug UP-TO-DATE
+> Task :feature:splash:compileDebugKotlin UP-TO-DATE
+> Task :core:player:extractDebugAnnotations UP-TO-DATE
+> Task :core:network:extractDebugAnnotations UP-TO-DATE
+> Task :core:player:compileDebugJavaWithJavac NO-SOURCE
+> Task :core:network:mergeDebugGeneratedProguardFiles UP-TO-DATE
+> Task :core:network:mergeDebugConsumerProguardFiles UP-TO-DATE
+> Task :feature:splash:extractDebugAnnotations UP-TO-DATE
+> Task :core:network:processDebugJavaRes UP-TO-DATE
+> Task :core:network:mergeDebugJavaResource UP-TO-DATE
+> Task :core:network:syncDebugLibJars UP-TO-DATE
+> Task :core:network:bundleDebugLocalLintAar
+> Task :feature:splash:compileDebugJavaWithJavac UP-TO-DATE
+> Task :feature:auth:extractDebugAnnotations UP-TO-DATE
+> Task :feature:auth:compileDebugJavaWithJavac UP-TO-DATE
+> Task :core:data:kspDebugKotlin UP-TO-DATE
+> Task :feature:auth:transformDebugClassesWithAsm UP-TO-DATE
+> Task :feature:splash:transformDebugClassesWithAsm UP-TO-DATE
+> Task :core:player:transformDebugClassesWithAsm UP-TO-DATE
+> Task :core:player:mergeDebugGeneratedProguardFiles UP-TO-DATE
+> Task :core:player:mergeDebugConsumerProguardFiles UP-TO-DATE
+> Task :feature:auth:mergeDebugGeneratedProguardFiles UP-TO-DATE
+> Task :feature:splash:mergeDebugGeneratedProguardFiles UP-TO-DATE
+> Task :feature:auth:mergeDebugConsumerProguardFiles UP-TO-DATE
+> Task :core:player:processDebugJavaRes UP-TO-DATE
+> Task :feature:auth:processDebugJavaRes UP-TO-DATE
+> Task :core:player:mergeDebugJavaResource UP-TO-DATE
+> Task :feature:auth:mergeDebugJavaResource UP-TO-DATE
+> Task :core:player:syncDebugLibJars UP-TO-DATE
+> Task :feature:splash:mergeDebugConsumerProguardFiles UP-TO-DATE
+> Task :feature:auth:syncDebugLibJars UP-TO-DATE
+> Task :feature:splash:processDebugJavaRes UP-TO-DATE
+> Task :feature:auth:bundleDebugLocalLintAar
+> Task :core:player:bundleDebugLocalLintAar
+> Task :feature:splash:mergeDebugJavaResource UP-TO-DATE
+> Task :feature:splash:syncDebugLibJars UP-TO-DATE
+> Task :feature:splash:bundleDebugLocalLintAar
+> Task :feature:home:checkDebugAarMetadata UP-TO-DATE
+> Task :core:data:compileDebugKotlin UP-TO-DATE
+> Task :core:data:extractDebugAnnotations UP-TO-DATE
+> Task :feature:profiles:checkDebugAarMetadata UP-TO-DATE
+> Task :core:data:compileDebugJavaWithJavac UP-TO-DATE
+> Task :feature:home:kspDebugKotlin UP-TO-DATE
+> Task :feature:search:checkDebugAarMetadata UP-TO-DATE
+> Task :feature:profiles:kspDebugKotlin UP-TO-DATE
+> Task :feature:home:compileDebugKotlin UP-TO-DATE
+> Task :feature:home:extractDebugAnnotations UP-TO-DATE
+> Task :core:data:transformDebugClassesWithAsm UP-TO-DATE
+> Task :core:data:mergeDebugGeneratedProguardFiles UP-TO-DATE
+> Task :feature:home:compileDebugJavaWithJavac UP-TO-DATE
+> Task :core:data:mergeDebugConsumerProguardFiles UP-TO-DATE
+> Task :feature:profiles:compileDebugKotlin UP-TO-DATE
+> Task :core:data:processDebugJavaRes UP-TO-DATE
+> Task :feature:search:kspDebugKotlin UP-TO-DATE
+> Task :core:data:mergeDebugJavaResource UP-TO-DATE
+> Task :feature:home:transformDebugClassesWithAsm UP-TO-DATE
+> Task :core:data:syncDebugLibJars UP-TO-DATE
+> Task :feature:profiles:extractDebugAnnotations UP-TO-DATE
+> Task :feature:home:mergeDebugGeneratedProguardFiles UP-TO-DATE
+> Task :feature:home:mergeDebugConsumerProguardFiles UP-TO-DATE
+> Task :feature:home:processDebugJavaRes UP-TO-DATE
+> Task :feature:home:mergeDebugJavaResource UP-TO-DATE
+> Task :feature:home:syncDebugLibJars UP-TO-DATE
+> Task :feature:profiles:compileDebugJavaWithJavac UP-TO-DATE
+> Task :core:data:bundleDebugLocalLintAar
+> Task :feature:home:bundleDebugLocalLintAar
+> Task :feature:profiles:transformDebugClassesWithAsm UP-TO-DATE
+> Task :feature:search:compileDebugKotlin UP-TO-DATE
+> Task :feature:profiles:mergeDebugGeneratedProguardFiles UP-TO-DATE
+> Task :feature:profiles:mergeDebugConsumerProguardFiles UP-TO-DATE
+> Task :feature:player:preBuild UP-TO-DATE
+> Task :feature:player:preDebugBuild UP-TO-DATE
+> Task :feature:profiles:processDebugJavaRes UP-TO-DATE
+> Task :feature:search:extractDebugAnnotations UP-TO-DATE
+> Task :feature:search:generateDebugAssets UP-TO-DATE
+> Task :feature:profiles:mergeDebugJavaResource UP-TO-DATE
+> Task :feature:search:mergeDebugAssets UP-TO-DATE
+> Task :feature:profiles:syncDebugLibJars UP-TO-DATE
+> Task :feature:details:checkDebugAarMetadata UP-TO-DATE
+> Task :feature:search:javaPreCompileDebug UP-TO-DATE
+> Task :feature:profiles:bundleDebugLocalLintAar
+> Task :feature:search:compileDebugJavaWithJavac UP-TO-DATE
+> Task :feature:player:checkDebugAarMetadata UP-TO-DATE
+> Task :core:player:bundleLibCompileToJarDebug UP-TO-DATE
+> Task :feature:player:mergeDebugJniLibFolders UP-TO-DATE
+> Task :feature:player:mergeDebugNativeLibs NO-SOURCE
+> Task :core:player:bundleLibRuntimeToJarDebug UP-TO-DATE
+> Task :feature:player:stripDebugDebugSymbols NO-SOURCE
+> Task :feature:mylist:preBuild UP-TO-DATE
+> Task :feature:mylist:preDebugBuild UP-TO-DATE
+> Task :feature:player:copyDebugJniLibsProjectAndLocalJars UP-TO-DATE
+> Task :feature:player:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :feature:player:generateDebugResValues UP-TO-DATE
+> Task :feature:player:generateDebugResources UP-TO-DATE
+> Task :feature:player:packageDebugResources UP-TO-DATE
+> Task :feature:player:processDebugNavigationResources UP-TO-DATE
+> Task :feature:player:parseDebugLocalResources UP-TO-DATE
+> Task :feature:player:generateDebugRFile UP-TO-DATE
+> Task :feature:search:transformDebugClassesWithAsm UP-TO-DATE
+> Task :feature:search:mergeDebugGeneratedProguardFiles UP-TO-DATE
+> Task :feature:search:mergeDebugConsumerProguardFiles UP-TO-DATE
+> Task :feature:search:prepareDebugArtProfile UP-TO-DATE
+> Task :feature:search:prepareLintJarForPublish UP-TO-DATE
+> Task :feature:search:processDebugManifest UP-TO-DATE
+> Task :feature:details:kspDebugKotlin UP-TO-DATE
+> Task :feature:search:processDebugJavaRes UP-TO-DATE
+> Task :feature:search:mergeDebugJavaResource UP-TO-DATE
+> Task :feature:search:syncDebugLibJars UP-TO-DATE
+> Task :feature:search:writeDebugAarMetadata UP-TO-DATE
+> Task :feature:mylist:checkDebugAarMetadata UP-TO-DATE
+> Task :feature:mylist:mergeDebugJniLibFolders UP-TO-DATE
+> Task :feature:mylist:mergeDebugNativeLibs NO-SOURCE
+> Task :feature:mylist:stripDebugDebugSymbols NO-SOURCE
+> Task :feature:mylist:copyDebugJniLibsProjectAndLocalJars UP-TO-DATE
+> Task :core:data:bundleLibCompileToJarDebug UP-TO-DATE
+> Task :feature:mylist:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :feature:mylist:generateDebugResValues UP-TO-DATE
+> Task :feature:mylist:generateDebugResources UP-TO-DATE
+> Task :feature:search:bundleDebugLocalLintAar
+> Task :feature:mylist:packageDebugResources UP-TO-DATE
+> Task :feature:mylist:processDebugNavigationResources UP-TO-DATE
+> Task :feature:mylist:parseDebugLocalResources UP-TO-DATE
+> Task :feature:mylist:generateDebugRFile UP-TO-DATE
+> Task :feature:player:kspDebugKotlin UP-TO-DATE
+> Task :core:data:bundleLibRuntimeToJarDebug UP-TO-DATE
+> Task :feature:downloads:preBuild UP-TO-DATE
+> Task :feature:downloads:preDebugBuild UP-TO-DATE
+> Task :feature:details:compileDebugKotlin UP-TO-DATE
+> Task :feature:details:extractDebugAnnotations UP-TO-DATE
+> Task :feature:details:compileDebugShaders NO-SOURCE
+> Task :feature:details:generateDebugAssets UP-TO-DATE
+> Task :feature:details:mergeDebugAssets UP-TO-DATE
+> Task :feature:downloads:checkDebugAarMetadata UP-TO-DATE
+> Task :feature:downloads:mergeDebugJniLibFolders UP-TO-DATE
+> Task :feature:details:javaPreCompileDebug UP-TO-DATE
+> Task :feature:mylist:kspDebugKotlin UP-TO-DATE
+> Task :feature:downloads:mergeDebugNativeLibs NO-SOURCE
+> Task :feature:downloads:stripDebugDebugSymbols NO-SOURCE
+> Task :feature:player:compileDebugKotlin UP-TO-DATE
+> Task :feature:downloads:copyDebugJniLibsProjectAndLocalJars UP-TO-DATE
+> Task :feature:downloads:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :feature:details:compileDebugJavaWithJavac UP-TO-DATE
+> Task :feature:downloads:generateDebugResValues UP-TO-DATE
+> Task :feature:player:extractDebugAnnotations UP-TO-DATE
+> Task :feature:downloads:generateDebugResources UP-TO-DATE
+> Task :feature:player:extractDeepLinksForAarDebug UP-TO-DATE
+> Task :feature:player:mergeDebugShaders UP-TO-DATE
+> Task :feature:downloads:packageDebugResources UP-TO-DATE
+> Task :feature:player:compileDebugShaders NO-SOURCE
+> Task :feature:player:generateDebugAssets UP-TO-DATE
+> Task :feature:downloads:processDebugNavigationResources UP-TO-DATE
+> Task :feature:player:mergeDebugAssets UP-TO-DATE
+> Task :feature:downloads:parseDebugLocalResources UP-TO-DATE
+> Task :feature:details:transformDebugClassesWithAsm UP-TO-DATE
+> Task :feature:downloads:generateDebugRFile UP-TO-DATE
+> Task :feature:player:javaPreCompileDebug UP-TO-DATE
+> Task :feature:details:mergeDebugGeneratedProguardFiles UP-TO-DATE
+> Task :feature:details:mergeDebugConsumerProguardFiles UP-TO-DATE
+> Task :feature:details:prepareDebugArtProfile UP-TO-DATE
+> Task :feature:details:prepareLintJarForPublish UP-TO-DATE
+> Task :feature:player:compileDebugJavaWithJavac UP-TO-DATE
+> Task :feature:details:processDebugManifest UP-TO-DATE
+> Task :feature:mylist:compileDebugKotlin UP-TO-DATE
+> Task :feature:details:processDebugJavaRes UP-TO-DATE
+> Task :feature:details:mergeDebugJavaResource UP-TO-DATE
+> Task :feature:details:syncDebugLibJars UP-TO-DATE
+> Task :feature:player:transformDebugClassesWithAsm UP-TO-DATE
+> Task :feature:details:writeDebugAarMetadata UP-TO-DATE
+> Task :feature:player:mergeDebugGeneratedProguardFiles UP-TO-DATE
+> Task :feature:player:mergeDebugConsumerProguardFiles UP-TO-DATE
+> Task :feature:player:prepareDebugArtProfile UP-TO-DATE
+> Task :feature:mylist:extractDebugAnnotations UP-TO-DATE
+> Task :feature:player:prepareLintJarForPublish UP-TO-DATE
+> Task :feature:mylist:extractDeepLinksForAarDebug UP-TO-DATE
+> Task :feature:mylist:mergeDebugShaders UP-TO-DATE
+> Task :feature:player:processDebugManifest UP-TO-DATE
+> Task :feature:details:bundleDebugLocalLintAar
+> Task :feature:mylist:compileDebugShaders NO-SOURCE
+> Task :feature:mylist:generateDebugAssets UP-TO-DATE
+> Task :feature:downloads:kspDebugKotlin UP-TO-DATE
+> Task :feature:mylist:mergeDebugAssets UP-TO-DATE
+> Task :feature:player:processDebugJavaRes UP-TO-DATE
+> Task :feature:player:mergeDebugJavaResource UP-TO-DATE
+> Task :feature:player:syncDebugLibJars UP-TO-DATE
+> Task :feature:mylist:javaPreCompileDebug UP-TO-DATE
+> Task :feature:player:writeDebugAarMetadata UP-TO-DATE
+> Task :feature:notifications:preBuild UP-TO-DATE
+> Task :feature:notifications:preDebugBuild UP-TO-DATE
+> Task :feature:player:bundleDebugLocalLintAar
+> Task :feature:mylist:compileDebugJavaWithJavac UP-TO-DATE
+> Task :feature:downloads:compileDebugKotlin UP-TO-DATE
+> Task :feature:settings:preBuild UP-TO-DATE
+> Task :feature:settings:preDebugBuild UP-TO-DATE
+> Task :feature:mylist:transformDebugClassesWithAsm UP-TO-DATE
+> Task :feature:mylist:mergeDebugGeneratedProguardFiles UP-TO-DATE
+> Task :feature:mylist:mergeDebugConsumerProguardFiles UP-TO-DATE
+> Task :feature:downloads:extractDebugAnnotations UP-TO-DATE
+> Task :feature:mylist:prepareDebugArtProfile UP-TO-DATE
+> Task :feature:downloads:extractDeepLinksForAarDebug UP-TO-DATE
+> Task :feature:mylist:prepareLintJarForPublish UP-TO-DATE
+> Task :feature:downloads:mergeDebugShaders UP-TO-DATE
+> Task :feature:mylist:processDebugManifest UP-TO-DATE
+> Task :feature:downloads:compileDebugShaders NO-SOURCE
+> Task :feature:downloads:generateDebugAssets UP-TO-DATE
+> Task :feature:downloads:mergeDebugAssets UP-TO-DATE
+> Task :feature:notifications:checkDebugAarMetadata UP-TO-DATE
+> Task :feature:mylist:processDebugJavaRes UP-TO-DATE
+> Task :feature:downloads:javaPreCompileDebug UP-TO-DATE
+> Task :feature:notifications:mergeDebugJniLibFolders UP-TO-DATE
+> Task :feature:mylist:mergeDebugJavaResource UP-TO-DATE
+> Task :feature:notifications:mergeDebugNativeLibs NO-SOURCE
+> Task :feature:notifications:stripDebugDebugSymbols NO-SOURCE
+> Task :feature:mylist:syncDebugLibJars UP-TO-DATE
+> Task :feature:mylist:writeDebugAarMetadata UP-TO-DATE
+> Task :feature:notifications:copyDebugJniLibsProjectAndLocalJars UP-TO-DATE
+> Task :feature:notifications:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :feature:notifications:generateDebugResValues UP-TO-DATE
+> Task :feature:downloads:compileDebugJavaWithJavac UP-TO-DATE
+> Task :feature:notifications:generateDebugResources UP-TO-DATE
+> Task :feature:settings:checkDebugAarMetadata UP-TO-DATE
+> Task :feature:settings:mergeDebugJniLibFolders UP-TO-DATE
+> Task :feature:settings:mergeDebugNativeLibs NO-SOURCE
+> Task :feature:settings:stripDebugDebugSymbols NO-SOURCE
+> Task :feature:settings:copyDebugJniLibsProjectAndLocalJars UP-TO-DATE
+> Task :feature:settings:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :feature:settings:generateDebugResValues UP-TO-DATE
+> Task :feature:mylist:bundleDebugLocalLintAar
+> Task :feature:settings:generateDebugResources UP-TO-DATE
+> Task :feature:notifications:packageDebugResources UP-TO-DATE
+> Task :feature:notifications:processDebugNavigationResources UP-TO-DATE
+> Task :feature:settings:packageDebugResources UP-TO-DATE
+> Task :feature:settings:processDebugNavigationResources UP-TO-DATE
+> Task :feature:downloads:transformDebugClassesWithAsm UP-TO-DATE
+> Task :feature:notifications:parseDebugLocalResources UP-TO-DATE
+> Task :feature:settings:parseDebugLocalResources UP-TO-DATE
+> Task :feature:downloads:mergeDebugGeneratedProguardFiles UP-TO-DATE
+> Task :feature:notifications:generateDebugRFile UP-TO-DATE
+> Task :feature:settings:generateDebugRFile UP-TO-DATE
+> Task :feature:downloads:mergeDebugConsumerProguardFiles UP-TO-DATE
+> Task :app:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :app:preBuild UP-TO-DATE
+> Task :app:preDebugBuild UP-TO-DATE
+> Task :feature:downloads:prepareDebugArtProfile UP-TO-DATE
+> Task :feature:downloads:prepareLintJarForPublish UP-TO-DATE
+> Task :feature:downloads:processDebugManifest UP-TO-DATE
+> Task :feature:downloads:processDebugJavaRes UP-TO-DATE
+> Task :feature:downloads:mergeDebugJavaResource UP-TO-DATE
+> Task :feature:downloads:syncDebugLibJars UP-TO-DATE
+> Task :feature:downloads:writeDebugAarMetadata UP-TO-DATE
+> Task :feature:downloads:bundleDebugLocalLintAar
+> Task :feature:notifications:kspDebugKotlin UP-TO-DATE
+> Task :core:common:extractDeepLinksDebug UP-TO-DATE
+> Task :core:data:extractDeepLinksDebug UP-TO-DATE
+> Task :core:designsystem:extractDeepLinksDebug UP-TO-DATE
+> Task :core:domain:extractDeepLinksDebug UP-TO-DATE
+> Task :core:network:extractDeepLinksDebug UP-TO-DATE
+> Task :core:player:extractDeepLinksDebug UP-TO-DATE
+> Task :feature:auth:extractDeepLinksDebug UP-TO-DATE
+> Task :feature:details:extractDeepLinksDebug UP-TO-DATE
+> Task :feature:downloads:extractDeepLinksDebug UP-TO-DATE
+> Task :feature:home:extractDeepLinksDebug UP-TO-DATE
+> Task :feature:mylist:extractDeepLinksDebug UP-TO-DATE
+> Task :feature:player:extractDeepLinksDebug UP-TO-DATE
+> Task :feature:profiles:extractDeepLinksDebug UP-TO-DATE
+> Task :feature:search:extractDeepLinksDebug UP-TO-DATE
+> Task :feature:splash:extractDeepLinksDebug UP-TO-DATE
+> Task :core:common:compileDebugLibraryResources UP-TO-DATE
+> Task :core:data:compileDebugLibraryResources UP-TO-DATE
+> Task :core:designsystem:compileDebugLibraryResources UP-TO-DATE
+> Task :core:domain:compileDebugLibraryResources UP-TO-DATE
+> Task :core:network:compileDebugLibraryResources UP-TO-DATE
+> Task :core:player:compileDebugLibraryResources UP-TO-DATE
+> Task :feature:auth:compileDebugLibraryResources UP-TO-DATE
+> Task :app:processDebugNavigationResources UP-TO-DATE
+> Task :feature:settings:kspDebugKotlin UP-TO-DATE
+> Task :feature:notifications:compileDebugKotlin UP-TO-DATE
+> Task :feature:details:compileDebugLibraryResources UP-TO-DATE
+> Task :app:compileDebugNavigationResources UP-TO-DATE
+> Task :feature:downloads:compileDebugLibraryResources UP-TO-DATE
+> Task :app:generateDebugResValues UP-TO-DATE
+> Task :feature:home:compileDebugLibraryResources UP-TO-DATE
+> Task :feature:mylist:compileDebugLibraryResources UP-TO-DATE
+> Task :feature:player:compileDebugLibraryResources UP-TO-DATE
+> Task :feature:profiles:compileDebugLibraryResources UP-TO-DATE
+> Task :feature:search:compileDebugLibraryResources UP-TO-DATE
+> Task :feature:splash:compileDebugLibraryResources UP-TO-DATE
+> Task :feature:auth:bundleLibCompileToJarDebug UP-TO-DATE
+> Task :feature:details:bundleLibCompileToJarDebug UP-TO-DATE
+> Task :feature:downloads:bundleLibCompileToJarDebug UP-TO-DATE
+> Task :feature:notifications:extractDebugAnnotations UP-TO-DATE
+> Task :feature:notifications:extractDeepLinksForAarDebug UP-TO-DATE
+> Task :feature:home:bundleLibCompileToJarDebug UP-TO-DATE
+> Task :feature:notifications:mergeDebugShaders UP-TO-DATE
+> Task :feature:mylist:bundleLibCompileToJarDebug UP-TO-DATE
+> Task :feature:notifications:compileDebugShaders NO-SOURCE
+> Task :feature:notifications:generateDebugAssets UP-TO-DATE
+> Task :feature:player:bundleLibCompileToJarDebug UP-TO-DATE
+> Task :feature:profiles:bundleLibCompileToJarDebug UP-TO-DATE
+> Task :feature:notifications:mergeDebugAssets UP-TO-DATE
+> Task :feature:search:bundleLibCompileToJarDebug UP-TO-DATE
+> Task :app:mapDebugSourceSetPaths UP-TO-DATE
+> Task :app:generateDebugResources UP-TO-DATE
+> Task :feature:splash:bundleLibCompileToJarDebug UP-TO-DATE
+> Task :feature:notifications:javaPreCompileDebug UP-TO-DATE
+> Task :feature:player:bundleLibRuntimeToJarDebug UP-TO-DATE
+> Task :feature:player:createFullJarDebug UP-TO-DATE
+> Task :feature:settings:compileDebugKotlin UP-TO-DATE
+> Task :core:player:createFullJarDebug UP-TO-DATE
+> Task :feature:splash:bundleLibRuntimeToJarDebug UP-TO-DATE
+> Task :feature:splash:createFullJarDebug UP-TO-DATE
+> Task :feature:auth:bundleLibRuntimeToJarDebug UP-TO-DATE
+> Task :feature:notifications:compileDebugJavaWithJavac UP-TO-DATE
+> Task :feature:auth:createFullJarDebug UP-TO-DATE
+> Task :feature:profiles:bundleLibRuntimeToJarDebug UP-TO-DATE
+> Task :feature:settings:extractDebugAnnotations UP-TO-DATE
+> Task :feature:profiles:createFullJarDebug UP-TO-DATE
+> Task :feature:settings:extractDeepLinksForAarDebug UP-TO-DATE
+> Task :app:mergeDebugResources UP-TO-DATE
+> Task :feature:settings:mergeDebugShaders UP-TO-DATE
+> Task :feature:settings:compileDebugShaders NO-SOURCE
+> Task :feature:settings:generateDebugAssets UP-TO-DATE
+> Task :feature:home:bundleLibRuntimeToJarDebug UP-TO-DATE
+> Task :feature:settings:mergeDebugAssets UP-TO-DATE
+> Task :feature:home:createFullJarDebug UP-TO-DATE
+> Task :app:packageDebugResources UP-TO-DATE
+> Task :feature:settings:javaPreCompileDebug UP-TO-DATE
+> Task :feature:search:bundleLibRuntimeToJarDebug UP-TO-DATE
+> Task :app:parseDebugLocalResources UP-TO-DATE
+> Task :feature:notifications:transformDebugClassesWithAsm UP-TO-DATE
+> Task :feature:search:createFullJarDebug UP-TO-DATE
+> Task :feature:notifications:mergeDebugGeneratedProguardFiles UP-TO-DATE
+> Task :app:createDebugCompatibleScreenManifests UP-TO-DATE
+> Task :app:extractDeepLinksDebug UP-TO-DATE
+> Task :feature:notifications:mergeDebugConsumerProguardFiles UP-TO-DATE
+> Task :feature:notifications:prepareDebugArtProfile UP-TO-DATE
+> Task :feature:notifications:prepareLintJarForPublish UP-TO-DATE
+> Task :app:javaPreCompileDebug UP-TO-DATE
+> Task :feature:details:bundleLibRuntimeToJarDebug UP-TO-DATE
+> Task :feature:mylist:bundleLibRuntimeToJarDebug UP-TO-DATE
+> Task :feature:details:createFullJarDebug UP-TO-DATE
+> Task :feature:mylist:createFullJarDebug UP-TO-DATE
+> Task :feature:settings:compileDebugJavaWithJavac UP-TO-DATE
+> Task :feature:notifications:processDebugManifest UP-TO-DATE
+> Task :feature:downloads:bundleLibRuntimeToJarDebug UP-TO-DATE
+> Task :core:designsystem:createFullJarDebug UP-TO-DATE
+> Task :feature:downloads:createFullJarDebug UP-TO-DATE
+> Task :feature:notifications:processDebugJavaRes UP-TO-DATE
+> Task :core:data:createFullJarDebug UP-TO-DATE
+> Task :core:network:createFullJarDebug UP-TO-DATE
+> Task :feature:notifications:mergeDebugJavaResource UP-TO-DATE
+> Task :core:domain:createFullJarDebug UP-TO-DATE
+> Task :core:common:createFullJarDebug UP-TO-DATE
+> Task :feature:notifications:syncDebugLibJars UP-TO-DATE
+> Task :feature:notifications:writeDebugAarMetadata UP-TO-DATE
+> Task :app:preDebugAndroidTestBuild SKIPPED
+> Task :feature:notifications:bundleDebugLocalLintAar
+> Task :feature:settings:transformDebugClassesWithAsm UP-TO-DATE
+> Task :app:generateDebugAndroidTestResValues FROM-CACHE
+> Task :feature:settings:mergeDebugGeneratedProguardFiles UP-TO-DATE
+> Task :feature:settings:mergeDebugConsumerProguardFiles UP-TO-DATE
+> Task :feature:notifications:extractDeepLinksDebug UP-TO-DATE
+> Task :feature:settings:prepareDebugArtProfile UP-TO-DATE
+> Task :feature:notifications:compileDebugLibraryResources UP-TO-DATE
+> Task :feature:settings:prepareLintJarForPublish UP-TO-DATE
+> Task :feature:notifications:bundleLibCompileToJarDebug UP-TO-DATE
+> Task :feature:notifications:bundleLibRuntimeToJarDebug UP-TO-DATE
+> Task :feature:settings:processDebugManifest UP-TO-DATE
+> Task :feature:notifications:createFullJarDebug UP-TO-DATE
+> Task :feature:settings:processDebugJavaRes UP-TO-DATE
+> Task :feature:settings:mergeDebugJavaResource UP-TO-DATE
+> Task :feature:settings:syncDebugLibJars UP-TO-DATE
+> Task :feature:settings:writeDebugAarMetadata UP-TO-DATE
+> Task :feature:settings:bundleDebugLocalLintAar
+> Task :core:common:writeDebugLintModelMetadata
+> Task :core:designsystem:writeDebugLintModelMetadata
+> Task :core:data:writeDebugLintModelMetadata
+> Task :feature:settings:extractDeepLinksDebug UP-TO-DATE
+> Task :app:checkDebugAarMetadata UP-TO-DATE
+> Task :feature:settings:compileDebugLibraryResources UP-TO-DATE
+> Task :core:domain:writeDebugLintModelMetadata
+> Task :core:network:writeDebugLintModelMetadata
+> Task :feature:settings:bundleLibCompileToJarDebug UP-TO-DATE
+> Task :feature:auth:writeDebugLintModelMetadata
+> Task :feature:details:writeDebugLintModelMetadata
+> Task :feature:settings:bundleLibRuntimeToJarDebug UP-TO-DATE
+> Task :feature:settings:createFullJarDebug UP-TO-DATE
+> Task :core:player:writeDebugLintModelMetadata
+> Task :feature:downloads:writeDebugLintModelMetadata
+> Task :feature:home:writeDebugLintModelMetadata
+> Task :feature:mylist:writeDebugLintModelMetadata
+> Task :feature:profiles:writeDebugLintModelMetadata
+> Task :feature:notifications:writeDebugLintModelMetadata
+> Task :feature:player:writeDebugLintModelMetadata
+> Task :feature:search:writeDebugLintModelMetadata
+> Task :feature:settings:writeDebugLintModelMetadata
+> Task :feature:splash:writeDebugLintModelMetadata
+> Task :core:data:extractProguardFiles
+> Task :core:network:extractProguardFiles
+> Task :core:common:extractProguardFiles
+> Task :core:domain:extractProguardFiles
+> Task :core:designsystem:extractProguardFiles
+> Task :core:player:extractProguardFiles
+> Task :feature:auth:extractProguardFiles
+> Task :feature:details:extractProguardFiles
+> Task :feature:downloads:extractProguardFiles
+> Task :feature:home:extractProguardFiles
+> Task :feature:mylist:extractProguardFiles
+> Task :feature:notifications:extractProguardFiles
+> Task :feature:player:extractProguardFiles
+> Task :feature:profiles:extractProguardFiles
+> Task :feature:search:extractProguardFiles
+> Task :feature:settings:extractProguardFiles
+> Task :feature:splash:extractProguardFiles
+> Task :core:data:preDebugAndroidTestBuild UP-TO-DATE
+> Task :core:data:generateDebugAndroidTestResValues FROM-CACHE
+> Task :app:processDebugMainManifest UP-TO-DATE
+> Task :app:processDebugManifest UP-TO-DATE
+> Task :app:processDebugManifestForPackage UP-TO-DATE
+> Task :app:processDebugResources UP-TO-DATE
+> Task :app:kspDebugKotlin UP-TO-DATE
+> Task :app:compileDebugKotlin UP-TO-DATE
+> Task :app:compileDebugJavaWithJavac UP-TO-DATE
+> Task :app:hiltAggregateDepsDebug UP-TO-DATE
+> Task :app:hiltJavaCompileDebug UP-TO-DATE
+> Task :app:bundleDebugClassesToCompileJar UP-TO-DATE
+> Task :core:common:generateDebugLintModel
+> Task :core:domain:generateDebugLintModel
+> Task :core:network:generateDebugLintModel
+> Task :core:data:generateDebugAndroidTestLintModel
+> Task :core:designsystem:generateDebugLintModel
+> Task :app:generateDebugAndroidTestLintModel
+> Task :app:extractProguardFiles
+> Task :core:data:generateDebugLintModel
+> Task :feature:auth:generateDebugLintModel
+> Task :feature:details:generateDebugLintModel
+> Task :feature:home:generateDebugLintModel
+> Task :core:player:generateDebugLintModel
+> Task :feature:mylist:generateDebugLintModel
+> Task :feature:notifications:generateDebugLintModel
+> Task :feature:downloads:generateDebugLintModel
+> Task :feature:player:generateDebugLintModel
+> Task :feature:profiles:generateDebugLintModel
+> Task :feature:search:generateDebugLintModel
+> Task :app:preDebugUnitTestBuild UP-TO-DATE
+> Task :feature:splash:generateDebugLintModel
+> Task :feature:settings:generateDebugLintModel
+> Task :core:common:preDebugAndroidTestBuild UP-TO-DATE
+> Task :core:common:generateDebugAndroidTestResValues FROM-CACHE
+> Task :core:common:generateDebugAndroidTestLintModel
+> Task :core:common:preDebugUnitTestBuild UP-TO-DATE
+> Task :core:common:generateDebugUnitTestLintModel
+> Task :app:generateDebugUnitTestLintModel
+> Task :app:generateDebugLintReportModel
+> Task :app:lintAnalyzeDebugAndroidTest
+> Task :core:common:lintAnalyzeDebugAndroidTest
+> Task :app:lintAnalyzeDebugUnitTest
+> Task :core:data:preDebugUnitTestBuild UP-TO-DATE
+> Task :core:data:generateDebugUnitTestLintModel
+> Task :core:data:lintAnalyzeDebugAndroidTest
+> Task :core:common:lintAnalyzeDebugUnitTest
+> Task :core:designsystem:preDebugAndroidTestBuild UP-TO-DATE
+> Task :core:designsystem:generateDebugAndroidTestResValues FROM-CACHE
+> Task :core:designsystem:generateDebugAndroidTestLintModel
+> Task :core:designsystem:preDebugUnitTestBuild UP-TO-DATE
+> Task :core:designsystem:generateDebugUnitTestLintModel
+> Task :core:designsystem:lintAnalyzeDebugAndroidTest
+> Task :core:designsystem:lintAnalyzeDebugUnitTest
+> Task :core:domain:preDebugAndroidTestBuild UP-TO-DATE
+> Task :core:domain:generateDebugAndroidTestResValues FROM-CACHE
+> Task :core:domain:generateDebugAndroidTestLintModel
+> Task :core:domain:preDebugUnitTestBuild UP-TO-DATE
+> Task :core:domain:generateDebugUnitTestLintModel
+> Task :core:domain:lintAnalyzeDebugAndroidTest
+> Task :core:domain:lintAnalyzeDebugUnitTest
+> Task :core:network:preDebugAndroidTestBuild UP-TO-DATE
+> Task :core:network:generateDebugAndroidTestResValues FROM-CACHE
+> Task :core:network:generateDebugAndroidTestLintModel
+> Task :core:network:preDebugUnitTestBuild UP-TO-DATE
+> Task :core:network:generateDebugUnitTestLintModel
+> Task :core:common:lintAnalyzeDebug
+> Task :core:network:lintAnalyzeDebugAndroidTest
+> Task :core:network:lintAnalyzeDebugUnitTest
+> Task :core:player:preDebugAndroidTestBuild UP-TO-DATE
+> Task :core:player:generateDebugAndroidTestResValues FROM-CACHE
+> Task :core:player:generateDebugAndroidTestLintModel
+> Task :core:player:preDebugUnitTestBuild UP-TO-DATE
+> Task :core:player:generateDebugUnitTestLintModel
+> Task :core:player:lintAnalyzeDebugAndroidTest
+> Task :core:data:lintAnalyzeDebugUnitTest
+> Task :feature:auth:preDebugAndroidTestBuild UP-TO-DATE
+> Task :feature:auth:generateDebugAndroidTestResValues FROM-CACHE
+> Task :feature:auth:generateDebugAndroidTestLintModel
+> Task :feature:auth:preDebugUnitTestBuild UP-TO-DATE
+> Task :feature:auth:generateDebugUnitTestLintModel
+> Task :feature:auth:lintAnalyzeDebugAndroidTest
+> Task :feature:auth:lintAnalyzeDebugUnitTest
+> Task :feature:details:preDebugAndroidTestBuild UP-TO-DATE
+> Task :feature:details:generateDebugAndroidTestResValues FROM-CACHE
+> Task :feature:details:generateDebugAndroidTestLintModel
+> Task :feature:details:preDebugUnitTestBuild UP-TO-DATE
+> Task :feature:details:generateDebugUnitTestLintModel
+> Task :feature:details:lintAnalyzeDebugAndroidTest
+> Task :feature:details:lintAnalyzeDebugUnitTest
+> Task :feature:downloads:preDebugAndroidTestBuild UP-TO-DATE
+> Task :feature:downloads:generateDebugAndroidTestResValues FROM-CACHE
+> Task :feature:downloads:generateDebugAndroidTestLintModel
+> Task :feature:downloads:preDebugUnitTestBuild UP-TO-DATE
+> Task :feature:downloads:generateDebugUnitTestLintModel
+> Task :feature:downloads:lintAnalyzeDebugAndroidTest
+> Task :feature:downloads:lintAnalyzeDebugUnitTest
+> Task :feature:home:preDebugAndroidTestBuild UP-TO-DATE
+> Task :feature:home:generateDebugAndroidTestResValues FROM-CACHE
+> Task :feature:home:generateDebugAndroidTestLintModel
+> Task :feature:home:preDebugUnitTestBuild UP-TO-DATE
+> Task :feature:home:generateDebugUnitTestLintModel
+> Task :core:player:lintAnalyzeDebugUnitTest
+> Task :feature:home:lintAnalyzeDebugAndroidTest
+> Task :feature:mylist:preDebugAndroidTestBuild UP-TO-DATE
+> Task :feature:mylist:generateDebugAndroidTestResValues FROM-CACHE
+> Task :core:domain:lintAnalyzeDebug
+> Task :feature:mylist:generateDebugAndroidTestLintModel
+> Task :feature:mylist:preDebugUnitTestBuild UP-TO-DATE
+> Task :feature:home:lintAnalyzeDebugUnitTest
+> Task :feature:notifications:preDebugAndroidTestBuild UP-TO-DATE
+> Task :feature:notifications:generateDebugAndroidTestResValues FROM-CACHE
+> Task :feature:mylist:generateDebugUnitTestLintModel
+> Task :feature:notifications:generateDebugAndroidTestLintModel
+> Task :feature:mylist:lintAnalyzeDebugAndroidTest
+> Task :feature:notifications:preDebugUnitTestBuild UP-TO-DATE
+> Task :feature:notifications:generateDebugUnitTestLintModel
+> Task :feature:notifications:lintAnalyzeDebugAndroidTest
+> Task :feature:notifications:lintAnalyzeDebugUnitTest
+> Task :feature:player:preDebugAndroidTestBuild UP-TO-DATE
+> Task :feature:player:generateDebugAndroidTestResValues FROM-CACHE
+> Task :feature:player:generateDebugAndroidTestLintModel
+> Task :feature:player:preDebugUnitTestBuild UP-TO-DATE
+> Task :feature:mylist:lintAnalyzeDebugUnitTest
+> Task :feature:profiles:preDebugAndroidTestBuild UP-TO-DATE
+> Task :feature:player:generateDebugUnitTestLintModel
+> Task :feature:profiles:generateDebugAndroidTestResValues FROM-CACHE
+> Task :feature:profiles:generateDebugAndroidTestLintModel
+> Task :feature:player:lintAnalyzeDebugAndroidTest
+> Task :feature:profiles:preDebugUnitTestBuild UP-TO-DATE
+> Task :feature:profiles:generateDebugUnitTestLintModel
+> Task :feature:player:lintAnalyzeDebugUnitTest
+> Task :feature:search:preDebugAndroidTestBuild UP-TO-DATE
+> Task :feature:search:generateDebugAndroidTestResValues FROM-CACHE
+> Task :feature:search:generateDebugAndroidTestLintModel
+> Task :feature:profiles:lintAnalyzeDebugAndroidTest
+> Task :feature:search:preDebugUnitTestBuild UP-TO-DATE
+> Task :feature:search:generateDebugUnitTestLintModel
+> Task :feature:profiles:lintAnalyzeDebugUnitTest
+> Task :feature:settings:preDebugAndroidTestBuild UP-TO-DATE
+> Task :feature:settings:generateDebugAndroidTestResValues FROM-CACHE
+> Task :feature:search:lintAnalyzeDebugAndroidTest
+> Task :feature:settings:generateDebugAndroidTestLintModel
+> Task :feature:settings:preDebugUnitTestBuild UP-TO-DATE
+> Task :feature:settings:generateDebugUnitTestLintModel
+> Task :feature:settings:lintAnalyzeDebugAndroidTest
+> Task :feature:search:lintAnalyzeDebugUnitTest
+> Task :feature:splash:preDebugAndroidTestBuild UP-TO-DATE
+> Task :feature:splash:generateDebugAndroidTestResValues FROM-CACHE
+> Task :feature:splash:generateDebugAndroidTestLintModel
+> Task :feature:splash:preDebugUnitTestBuild UP-TO-DATE
+> Task :feature:splash:generateDebugUnitTestLintModel
+> Task :feature:settings:lintAnalyzeDebugUnitTest
+> Task :core:common:generateDebugLintReportModel
+> Task :core:common:lintReportDebug
+> Task :feature:splash:lintAnalyzeDebugAndroidTest
+> Task :core:common:lintDebug
+> Task :feature:splash:lintAnalyzeDebugUnitTest
+> Task :core:data:generateDebugLintReportModel
+> Task :core:domain:generateDebugLintReportModel
+> Task :core:designsystem:generateDebugLintReportModel
+> Task :core:network:generateDebugLintReportModel
+> Task :core:domain:lintReportDebug
+> Task :core:domain:lintDebug
+> Task :core:player:generateDebugLintReportModel
+> Task :feature:details:generateDebugLintReportModel
+> Task :feature:auth:generateDebugLintReportModel
+> Task :feature:downloads:generateDebugLintReportModel
+> Task :feature:home:generateDebugLintReportModel
+> Task :feature:mylist:generateDebugLintReportModel
+> Task :feature:notifications:generateDebugLintReportModel
+> Task :feature:player:generateDebugLintReportModel
+> Task :feature:profiles:generateDebugLintReportModel
+> Task :feature:search:generateDebugLintReportModel
+> Task :feature:settings:generateDebugLintReportModel
+> Task :feature:splash:generateDebugLintReportModel
+> Task :core:network:lintAnalyzeDebug
+> Task :core:network:lintReportDebug
+> Task :core:network:lintDebug
+> Task :core:designsystem:lintAnalyzeDebug
+> Task :core:data:lintAnalyzeDebug
+> Task :feature:auth:lintAnalyzeDebug
+> Task :feature:details:lintAnalyzeDebug
+> Task :core:player:lintAnalyzeDebug
+> Task :feature:home:lintAnalyzeDebug
+> Task :feature:notifications:lintAnalyzeDebug
+> Task :feature:downloads:lintAnalyzeDebug
+> Task :feature:mylist:lintAnalyzeDebug
+> Task :feature:search:lintAnalyzeDebug
+> Task :feature:profiles:lintAnalyzeDebug
+
+> Task :core:data:lintReportDebug
+Wrote HTML report to file:///home/runner/work/Velora/Velora/core/data/build/reports/lint-results-debug.html
+Lint found 2 errors and 2 warnings. First failure:
+/home/runner/work/Velora/Velora/core/data/src/main/java/com/velora/core/data/downloads/DownloadRepositoryImpl.kt:195: Error: Missing permissions required by ConnectivityManager.getActiveNetwork: android.permission.ACCESS_NETWORK_STATE [MissingPermission]
+        val network = manager.activeNetwork ?: return false
+                      ~~~~~~~~~~~~~~~~~~~~~
+
+
+> Task :core:data:lintDebug FAILED
+Lint found 2 errors, 2 warnings. First failure:
+
+/home/runner/work/Velora/Velora/core/data/src/main/java/com/velora/core/data/downloads/DownloadRepositoryImpl.kt:195: Error: Missing permissions required by ConnectivityManager.getActiveNetwork: android.permission.ACCESS_NETWORK_STATE [MissingPermission]
+        val network = manager.activeNetwork ?: return false
+                      ~~~~~~~~~~~~~~~~~~~~~
+
+The full lint text report is located at:
+  /home/runner/work/Velora/Velora/core/data/build/intermediates/lint_intermediate_text_report/debug/lintReportDebug/lint-results-debug.txt
+
+> Task :feature:settings:lintAnalyzeDebug
+> Task :feature:splash:lintAnalyzeDebug
+> Task :feature:player:lintAnalyzeDebug
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_6-1798065665951.json
+
+FAILURE: Build failed with an exception.
+
+* What went wrong:
+Execution failed for task ':core:data:lintDebug'.
+> Lint found errors in the project; aborting build.
+  
+  Fix the issues identified by lint, or create a baseline to see only new errors.
+  To create a baseline, run `gradlew updateLintBaseline` after adding the following to the module's build.gradle file:
+  ```
+  android {
+      lint {
+          baseline = file("lint-baseline.xml")
+      }
+  }
+  ```
+  For more details, see https://developer.android.com/studio/write/lint#snapshot
+  
+  Lint found 2 errors, 2 warnings. First failure:
+  
+  /home/runner/work/Velora/Velora/core/data/src/main/java/com/velora/core/data/downloads/DownloadRepositoryImpl.kt:195: Error: Missing permissions required by ConnectivityManager.getActiveNetwork: android.permission.ACCESS_NETWORK_STATE [MissingPermission]
+          val network = manager.activeNetwork ?: return false
+                        ~~~~~~~~~~~~~~~~~~~~~
+  
+  The full lint text report is located at:
+    /home/runner/work/Velora/Velora/core/data/build/intermediates/lint_intermediate_text_report/debug/lintReportDebug/lint-results-debug.txt
+
+* Try:
+> Run with --info or --debug option to get more log output.
+> Run with --scan to get full insights.
+> Get more help at https://help.gradle.org.
+
+* Exception is:
+org.gradle.api.tasks.TaskExecutionException: Execution failed for task ':core:data:lintDebug'.
+	at org.gradle.api.internal.tasks.execution.ExecuteActionsTaskExecuter.lambda$executeIfValid$1(ExecuteActionsTaskExecuter.java:130)
+	at org.gradle.internal.Try$Failure.ifSuccessfulOrElse(Try.java:293)
+	at org.gradle.api.internal.tasks.execution.ExecuteActionsTaskExecuter.executeIfValid(ExecuteActionsTaskExecuter.java:128)
+	at org.gradle.api.internal.tasks.execution.ExecuteActionsTaskExecuter.execute(ExecuteActionsTaskExecuter.java:116)
+	at org.gradle.api.internal.tasks.execution.ProblemsTaskPathTrackingTaskExecuter.execute(ProblemsTaskPathTrackingTaskExecuter.java:40)
+	at org.gradle.api.internal.tasks.execution.FinalizePropertiesTaskExecuter.execute(FinalizePropertiesTaskExecuter.java:46)
+	at org.gradle.api.internal.tasks.execution.ResolveTaskExecutionModeExecuter.execute(ResolveTaskExecutionModeExecuter.java:51)
+	at org.gradle.api.internal.tasks.execution.SkipTaskWithNoActionsExecuter.execute(SkipTaskWithNoActionsExecuter.java:57)
+	at org.gradle.api.internal.tasks.execution.SkipOnlyIfTaskExecuter.execute(SkipOnlyIfTaskExecuter.java:74)
+	at org.gradle.api.internal.tasks.execution.CatchExceptionTaskExecuter.execute(CatchExceptionTaskExecuter.java:36)
+	at org.gradle.api.internal.tasks.execution.EventFiringTaskExecuter$1.executeTask(EventFiringTaskExecuter.java:77)
+	at org.gradle.api.internal.tasks.execution.EventFiringTaskExecuter$1.call(EventFiringTaskExecuter.java:55)
+	at org.gradle.api.internal.tasks.execution.EventFiringTaskExecuter$1.call(EventFiringTaskExecuter.java:52)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner$CallableBuildOperationWorker.execute(DefaultBuildOperationRunner.java:210)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner$CallableBuildOperationWorker.execute(DefaultBuildOperationRunner.java:205)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:67)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:60)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:167)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:60)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner.call(DefaultBuildOperationRunner.java:54)
+	at org.gradle.api.internal.tasks.execution.EventFiringTaskExecuter.execute(EventFiringTaskExecuter.java:52)
+	at org.gradle.execution.plan.LocalTaskNodeExecutor.execute(LocalTaskNodeExecutor.java:42)
+	at org.gradle.execution.taskgraph.DefaultTaskExecutionGraph$InvokeNodeExecutorsAction.execute(DefaultTaskExecutionGraph.java:331)
+	at org.gradle.execution.taskgraph.DefaultTaskExecutionGraph$InvokeNodeExecutorsAction.execute(DefaultTaskExecutionGraph.java:318)
+	at org.gradle.execution.taskgraph.DefaultTaskExecutionGraph$BuildOperationAwareExecutionAction.lambda$execute$0(DefaultTaskExecutionGraph.java:314)
+	at org.gradle.internal.operations.CurrentBuildOperationRef.with(CurrentBuildOperationRef.java:85)
+	at org.gradle.execution.taskgraph.DefaultTaskExecutionGraph$BuildOperationAwareExecutionAction.execute(DefaultTaskExecutionGraph.java:314)
+	at org.gradle.execution.taskgraph.DefaultTaskExecutionGraph$BuildOperationAwareExecutionAction.execute(DefaultTaskExecutionGraph.java:303)
+	at org.gradle.execution.plan.DefaultPlanExecutor$ExecutorWorker.execute(DefaultPlanExecutor.java:459)
+	at org.gradle.execution.plan.DefaultPlanExecutor$ExecutorWorker.run(DefaultPlanExecutor.java:376)
+	at org.gradle.execution.plan.DefaultPlanExecutor.process(DefaultPlanExecutor.java:111)
+	at org.gradle.execution.taskgraph.DefaultTaskExecutionGraph.executeWithServices(DefaultTaskExecutionGraph.java:138)
+	at org.gradle.execution.taskgraph.DefaultTaskExecutionGraph.execute(DefaultTaskExecutionGraph.java:123)
+	at org.gradle.execution.SelectedTaskExecutionAction.execute(SelectedTaskExecutionAction.java:35)
+	at org.gradle.execution.DryRunBuildExecutionAction.execute(DryRunBuildExecutionAction.java:51)
+	at org.gradle.execution.BuildOperationFiringBuildWorkerExecutor$ExecuteTasks.call(BuildOperationFiringBuildWorkerExecutor.java:54)
+	at org.gradle.execution.BuildOperationFiringBuildWorkerExecutor$ExecuteTasks.call(BuildOperationFiringBuildWorkerExecutor.java:43)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner$CallableBuildOperationWorker.execute(DefaultBuildOperationRunner.java:210)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner$CallableBuildOperationWorker.execute(DefaultBuildOperationRunner.java:205)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:67)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:60)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:167)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:60)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner.call(DefaultBuildOperationRunner.java:54)
+	at org.gradle.execution.BuildOperationFiringBuildWorkerExecutor.execute(BuildOperationFiringBuildWorkerExecutor.java:40)
+	at org.gradle.internal.build.DefaultBuildLifecycleController.lambda$executeTasks$10(DefaultBuildLifecycleController.java:313)
+	at org.gradle.internal.model.StateTransitionController.doTransition(StateTransitionController.java:266)
+	at org.gradle.internal.model.StateTransitionController.lambda$tryTransition$8(StateTransitionController.java:177)
+	at org.gradle.internal.work.DefaultSynchronizer.withLock(DefaultSynchronizer.java:46)
+	at org.gradle.internal.model.StateTransitionController.tryTransition(StateTransitionController.java:177)
+	at org.gradle.internal.build.DefaultBuildLifecycleController.executeTasks(DefaultBuildLifecycleController.java:304)
+	at org.gradle.internal.build.DefaultBuildWorkGraphController$DefaultBuildWorkGraph.runWork(DefaultBuildWorkGraphController.java:220)
+	at org.gradle.internal.work.DefaultWorkerLeaseService.withLocks(DefaultWorkerLeaseService.java:263)
+	at org.gradle.internal.work.DefaultWorkerLeaseService.runAsWorkerThread(DefaultWorkerLeaseService.java:127)
+	at org.gradle.composite.internal.DefaultBuildController.doRun(DefaultBuildController.java:181)
+	at org.gradle.composite.internal.DefaultBuildController.access$000(DefaultBuildController.java:50)
+	at org.gradle.composite.internal.DefaultBuildController$BuildOpRunnable.lambda$run$0(DefaultBuildController.java:198)
+	at org.gradle.internal.operations.CurrentBuildOperationRef.with(CurrentBuildOperationRef.java:85)
+	at org.gradle.composite.internal.DefaultBuildController$BuildOpRunnable.run(DefaultBuildController.java:198)
+	at org.gradle.internal.concurrent.ExecutorPolicy$CatchAndRecordFailures.onExecute(ExecutorPolicy.java:64)
+	at org.gradle.internal.concurrent.AbstractManagedExecutor$1.run(AbstractManagedExecutor.java:48)
+Caused by: java.lang.RuntimeException: Lint found errors in the project; aborting build.
+
+Fix the issues identified by lint, or create a baseline to see only new errors.
+To create a baseline, run `gradlew updateLintBaseline` after adding the following to the module's build.gradle file:
+```
+android {
+    lint {
+        baseline = file("lint-baseline.xml")
+    }
+}
+```
+For more details, see https://developer.android.com/studio/write/lint#snapshot
+
+Lint found 2 errors, 2 warnings. First failure:
+
+/home/runner/work/Velora/Velora/core/data/src/main/java/com/velora/core/data/downloads/DownloadRepositoryImpl.kt:195: Error: Missing permissions required by ConnectivityManager.getActiveNetwork: android.permission.ACCESS_NETWORK_STATE [MissingPermission]
+        val network = manager.activeNetwork ?: return false
+                      ~~~~~~~~~~~~~~~~~~~~~
+
+The full lint text report is located at:
+  /home/runner/work/Velora/Velora/core/data/build/intermediates/lint_intermediate_text_report/debug/lintReportDebug/lint-results-debug.txt
+	at com.android.build.gradle.internal.lint.AndroidLintWorkAction$Companion.maybeThrowException(AndroidLintWorkAction.kt:235)
+	at com.android.build.gradle.internal.lint.AndroidLintTextOutputTask.doTaskAction(AndroidLintTextOutputTask.kt:121)
+	at com.android.build.gradle.internal.tasks.NonIncrementalTask$taskAction$$inlined$recordTaskAction$1.invoke(BaseTask.kt:79)
+	at com.android.build.gradle.internal.tasks.Blocks.recordSpan(Blocks.java:51)
+	at com.android.build.gradle.internal.tasks.NonIncrementalTask.taskAction(NonIncrementalTask.kt:78)
+	at jdk.internal.reflect.GeneratedMethodAccessor695.invoke(Unknown Source)
+	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+	at org.gradle.internal.reflect.JavaMethod.invoke(JavaMethod.java:125)
+	at org.gradle.api.internal.project.taskfactory.StandardTaskAction.doExecute(StandardTaskAction.java:58)
+	at org.gradle.api.internal.project.taskfactory.StandardTaskAction.execute(StandardTaskAction.java:51)
+	at org.gradle.api.internal.project.taskfactory.StandardTaskAction.execute(StandardTaskAction.java:29)
+	at org.gradle.api.internal.tasks.execution.TaskExecution$3.run(TaskExecution.java:244)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner$1.execute(DefaultBuildOperationRunner.java:30)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner$1.execute(DefaultBuildOperationRunner.java:27)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:67)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:60)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:167)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:60)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner.run(DefaultBuildOperationRunner.java:48)
+	at org.gradle.api.internal.tasks.execution.TaskExecution.executeAction(TaskExecution.java:229)
+	at org.gradle.api.internal.tasks.execution.TaskExecution.executeActions(TaskExecution.java:212)
+	at org.gradle.api.internal.tasks.execution.TaskExecution.executeWithPreviousOutputFiles(TaskExecution.java:195)
+	at org.gradle.api.internal.tasks.execution.TaskExecution.execute(TaskExecution.java:162)
+	at org.gradle.internal.execution.steps.ExecuteStep.executeInternal(ExecuteStep.java:105)
+	at org.gradle.internal.execution.steps.ExecuteStep.access$000(ExecuteStep.java:44)
+	at org.gradle.internal.execution.steps.ExecuteStep$1.call(ExecuteStep.java:59)
+	at org.gradle.internal.execution.steps.ExecuteStep$1.call(ExecuteStep.java:56)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner$CallableBuildOperationWorker.execute(DefaultBuildOperationRunner.java:210)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner$CallableBuildOperationWorker.execute(DefaultBuildOperationRunner.java:205)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:67)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:60)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:167)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:60)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner.call(DefaultBuildOperationRunner.java:54)
+	at org.gradle.internal.execution.steps.ExecuteStep.execute(ExecuteStep.java:56)
+	at org.gradle.internal.execution.steps.ExecuteStep.execute(ExecuteStep.java:44)
+	at org.gradle.internal.execution.steps.CancelExecutionStep.execute(CancelExecutionStep.java:42)
+	at org.gradle.internal.execution.steps.TimeoutStep.executeWithoutTimeout(TimeoutStep.java:75)
+	at org.gradle.internal.execution.steps.TimeoutStep.execute(TimeoutStep.java:55)
+	at org.gradle.internal.execution.steps.PreCreateOutputParentsStep.execute(PreCreateOutputParentsStep.java:50)
+	at org.gradle.internal.execution.steps.PreCreateOutputParentsStep.execute(PreCreateOutputParentsStep.java:28)
+	at org.gradle.internal.execution.steps.RemovePreviousOutputsStep.execute(RemovePreviousOutputsStep.java:67)
+	at org.gradle.internal.execution.steps.RemovePreviousOutputsStep.execute(RemovePreviousOutputsStep.java:37)
+	at org.gradle.internal.execution.steps.BroadcastChangingOutputsStep.execute(BroadcastChangingOutputsStep.java:61)
+	at org.gradle.internal.execution.steps.BroadcastChangingOutputsStep.execute(BroadcastChangingOutputsStep.java:26)
+	at org.gradle.internal.execution.steps.CaptureOutputsAfterExecutionStep.execute(CaptureOutputsAfterExecutionStep.java:69)
+	at org.gradle.internal.execution.steps.CaptureOutputsAfterExecutionStep.execute(CaptureOutputsAfterExecutionStep.java:46)
+	at org.gradle.internal.execution.steps.ResolveInputChangesStep.execute(ResolveInputChangesStep.java:40)
+	at org.gradle.internal.execution.steps.ResolveInputChangesStep.execute(ResolveInputChangesStep.java:29)
+	at org.gradle.internal.execution.steps.BuildCacheStep.executeWithoutCache(BuildCacheStep.java:189)
+	at org.gradle.internal.execution.steps.BuildCacheStep.lambda$execute$1(BuildCacheStep.java:75)
+	at org.gradle.internal.Either$Right.fold(Either.java:175)
+	at org.gradle.internal.execution.caching.CachingState.fold(CachingState.java:62)
+	at org.gradle.internal.execution.steps.BuildCacheStep.execute(BuildCacheStep.java:73)
+	at org.gradle.internal.execution.steps.BuildCacheStep.execute(BuildCacheStep.java:48)
+	at org.gradle.internal.execution.steps.StoreExecutionStateStep.execute(StoreExecutionStateStep.java:46)
+	at org.gradle.internal.execution.steps.StoreExecutionStateStep.execute(StoreExecutionStateStep.java:35)
+	at org.gradle.internal.execution.steps.SkipUpToDateStep.executeBecause(SkipUpToDateStep.java:75)
+	at org.gradle.internal.execution.steps.SkipUpToDateStep.lambda$execute$2(SkipUpToDateStep.java:53)
+	at org.gradle.internal.execution.steps.SkipUpToDateStep.execute(SkipUpToDateStep.java:53)
+	at org.gradle.internal.execution.steps.SkipUpToDateStep.execute(SkipUpToDateStep.java:35)
+	at org.gradle.internal.execution.steps.legacy.MarkSnapshottingInputsFinishedStep.execute(MarkSnapshottingInputsFinishedStep.java:37)
+	at org.gradle.internal.execution.steps.legacy.MarkSnapshottingInputsFinishedStep.execute(MarkSnapshottingInputsFinishedStep.java:27)
+	at org.gradle.internal.execution.steps.ResolveIncrementalCachingStateStep.executeDelegate(ResolveIncrementalCachingStateStep.java:49)
+	at org.gradle.internal.execution.steps.ResolveIncrementalCachingStateStep.executeDelegate(ResolveIncrementalCachingStateStep.java:27)
+	at org.gradle.internal.execution.steps.AbstractResolveCachingStateStep.execute(AbstractResolveCachingStateStep.java:71)
+	at org.gradle.internal.execution.steps.AbstractResolveCachingStateStep.execute(AbstractResolveCachingStateStep.java:39)
+	at org.gradle.internal.execution.steps.ResolveChangesStep.execute(ResolveChangesStep.java:65)
+	at org.gradle.internal.execution.steps.ResolveChangesStep.execute(ResolveChangesStep.java:36)
+	at org.gradle.internal.execution.steps.ValidateStep.execute(ValidateStep.java:107)
+	at org.gradle.internal.execution.steps.ValidateStep.execute(ValidateStep.java:56)
+	at org.gradle.internal.execution.steps.AbstractCaptureStateBeforeExecutionStep.execute(AbstractCaptureStateBeforeExecutionStep.java:64)
+	at org.gradle.internal.execution.steps.AbstractCaptureStateBeforeExecutionStep.execute(AbstractCaptureStateBeforeExecutionStep.java:43)
+	at org.gradle.internal.execution.steps.AbstractSkipEmptyWorkStep.executeWithNonEmptySources(AbstractSkipEmptyWorkStep.java:125)
+	at org.gradle.internal.execution.steps.AbstractSkipEmptyWorkStep.execute(AbstractSkipEmptyWorkStep.java:56)
+	at org.gradle.internal.execution.steps.AbstractSkipEmptyWorkStep.execute(AbstractSkipEmptyWorkStep.java:36)
+	at org.gradle.internal.execution.steps.legacy.MarkSnapshottingInputsStartedStep.execute(MarkSnapshottingInputsStartedStep.java:38)
+	at org.gradle.internal.execution.steps.LoadPreviousExecutionStateStep.execute(LoadPreviousExecutionStateStep.java:36)
+	at org.gradle.internal.execution.steps.LoadPreviousExecutionStateStep.execute(LoadPreviousExecutionStateStep.java:23)
+	at org.gradle.internal.execution.steps.HandleStaleOutputsStep.execute(HandleStaleOutputsStep.java:75)
+	at org.gradle.internal.execution.steps.HandleStaleOutputsStep.execute(HandleStaleOutputsStep.java:41)
+	at org.gradle.internal.execution.steps.AssignMutableWorkspaceStep.lambda$execute$0(AssignMutableWorkspaceStep.java:35)
+	at org.gradle.api.internal.tasks.execution.TaskExecution$4.withWorkspace(TaskExecution.java:289)
+	at org.gradle.internal.execution.steps.AssignMutableWorkspaceStep.execute(AssignMutableWorkspaceStep.java:31)
+	at org.gradle.internal.execution.steps.AssignMutableWorkspaceStep.execute(AssignMutableWorkspaceStep.java:22)
+	at org.gradle.internal.execution.steps.ChoosePipelineStep.execute(ChoosePipelineStep.java:40)
+	at org.gradle.internal.execution.steps.ChoosePipelineStep.execute(ChoosePipelineStep.java:23)
+	at org.gradle.internal.execution.steps.ExecuteWorkBuildOperationFiringStep.lambda$execute$2(ExecuteWorkBuildOperationFiringStep.java:67)
+	at org.gradle.internal.execution.steps.ExecuteWorkBuildOperationFiringStep.execute(ExecuteWorkBuildOperationFiringStep.java:67)
+	at org.gradle.internal.execution.steps.ExecuteWorkBuildOperationFiringStep.execute(ExecuteWorkBuildOperationFiringStep.java:39)
+	at org.gradle.internal.execution.steps.IdentityCacheStep.execute(IdentityCacheStep.java:46)
+	at org.gradle.internal.execution.steps.IdentityCacheStep.execute(IdentityCacheStep.java:34)
+	at org.gradle.internal.execution.steps.IdentifyStep.execute(IdentifyStep.java:48)
+	at org.gradle.internal.execution.steps.IdentifyStep.execute(IdentifyStep.java:35)
+	at org.gradle.internal.execution.impl.DefaultExecutionEngine$1.execute(DefaultExecutionEngine.java:61)
+	at org.gradle.api.internal.tasks.execution.ExecuteActionsTaskExecuter.executeIfValid(ExecuteActionsTaskExecuter.java:127)
+	at org.gradle.api.internal.tasks.execution.ExecuteActionsTaskExecuter.execute(ExecuteActionsTaskExecuter.java:116)
+	at org.gradle.api.internal.tasks.execution.ProblemsTaskPathTrackingTaskExecuter.execute(ProblemsTaskPathTrackingTaskExecuter.java:40)
+	at org.gradle.api.internal.tasks.execution.FinalizePropertiesTaskExecuter.execute(FinalizePropertiesTaskExecuter.java:46)
+	at org.gradle.api.internal.tasks.execution.ResolveTaskExecutionModeExecuter.execute(ResolveTaskExecutionModeExecuter.java:51)
+	at org.gradle.api.internal.tasks.execution.SkipTaskWithNoActionsExecuter.execute(SkipTaskWithNoActionsExecuter.java:57)
+	at org.gradle.api.internal.tasks.execution.SkipOnlyIfTaskExecuter.execute(SkipOnlyIfTaskExecuter.java:74)
+	at org.gradle.api.internal.tasks.execution.CatchExceptionTaskExecuter.execute(CatchExceptionTaskExecuter.java:36)
+	at org.gradle.api.internal.tasks.execution.EventFiringTaskExecuter$1.executeTask(EventFiringTaskExecuter.java:77)
+	at org.gradle.api.internal.tasks.execution.EventFiringTaskExecuter$1.call(EventFiringTaskExecuter.java:55)
+	at org.gradle.api.internal.tasks.execution.EventFiringTaskExecuter$1.call(EventFiringTaskExecuter.java:52)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner$CallableBuildOperationWorker.execute(DefaultBuildOperationRunner.java:210)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner$CallableBuildOperationWorker.execute(DefaultBuildOperationRunner.java:205)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:67)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:60)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:167)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:60)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner.call(DefaultBuildOperationRunner.java:54)
+	at org.gradle.api.internal.tasks.execution.EventFiringTaskExecuter.execute(EventFiringTaskExecuter.java:52)
+	at org.gradle.execution.plan.LocalTaskNodeExecutor.execute(LocalTaskNodeExecutor.java:42)
+	at org.gradle.execution.taskgraph.DefaultTaskExecutionGraph$InvokeNodeExecutorsAction.execute(DefaultTaskExecutionGraph.java:331)
+	at org.gradle.execution.taskgraph.DefaultTaskExecutionGraph$InvokeNodeExecutorsAction.execute(DefaultTaskExecutionGraph.java:318)
+	at org.gradle.execution.taskgraph.DefaultTaskExecutionGraph$BuildOperationAwareExecutionAction.lambda$execute$0(DefaultTaskExecutionGraph.java:314)
+	at org.gradle.internal.operations.CurrentBuildOperationRef.with(CurrentBuildOperationRef.java:85)
+	at org.gradle.execution.taskgraph.DefaultTaskExecutionGraph$BuildOperationAwareExecutionAction.execute(DefaultTaskExecutionGraph.java:314)
+	at org.gradle.execution.taskgraph.DefaultTaskExecutionGraph$BuildOperationAwareExecutionAction.execute(DefaultTaskExecutionGraph.java:303)
+	at org.gradle.execution.plan.DefaultPlanExecutor$ExecutorWorker.execute(DefaultPlanExecutor.java:459)
+	at org.gradle.execution.plan.DefaultPlanExecutor$ExecutorWorker.run(DefaultPlanExecutor.java:376)
+	at org.gradle.execution.plan.DefaultPlanExecutor.process(DefaultPlanExecutor.java:111)
+	at org.gradle.execution.taskgraph.DefaultTaskExecutionGraph.executeWithServices(DefaultTaskExecutionGraph.java:138)
+	at org.gradle.execution.taskgraph.DefaultTaskExecutionGraph.execute(DefaultTaskExecutionGraph.java:123)
+	at org.gradle.execution.SelectedTaskExecutionAction.execute(SelectedTaskExecutionAction.java:35)
+	at org.gradle.execution.DryRunBuildExecutionAction.execute(DryRunBuildExecutionAction.java:51)
+	at org.gradle.execution.BuildOperationFiringBuildWorkerExecutor$ExecuteTasks.call(BuildOperationFiringBuildWorkerExecutor.java:54)
+	at org.gradle.execution.BuildOperationFiringBuildWorkerExecutor$ExecuteTasks.call(BuildOperationFiringBuildWorkerExecutor.java:43)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner$CallableBuildOperationWorker.execute(DefaultBuildOperationRunner.java:210)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner$CallableBuildOperationWorker.execute(DefaultBuildOperationRunner.java:205)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:67)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:60)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:167)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:60)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner.call(DefaultBuildOperationRunner.java:54)
+	at org.gradle.execution.BuildOperationFiringBuildWorkerExecutor.execute(BuildOperationFiringBuildWorkerExecutor.java:40)
+	at org.gradle.internal.build.DefaultBuildLifecycleController.lambda$executeTasks$10(DefaultBuildLifecycleController.java:313)
+	at org.gradle.internal.model.StateTransitionController.doTransition(StateTransitionController.java:266)
+	at org.gradle.internal.model.StateTransitionController.lambda$tryTransition$8(StateTransitionController.java:177)
+	at org.gradle.internal.work.DefaultSynchronizer.withLock(DefaultSynchronizer.java:46)
+	at org.gradle.internal.model.StateTransitionController.tryTransition(StateTransitionController.java:177)
+	at org.gradle.internal.build.DefaultBuildLifecycleController.executeTasks(DefaultBuildLifecycleController.java:304)
+	at org.gradle.internal.build.DefaultBuildWorkGraphController$DefaultBuildWorkGraph.runWork(DefaultBuildWorkGraphController.java:220)
+	at org.gradle.internal.work.DefaultWorkerLeaseService.withLocks(DefaultWorkerLeaseService.java:263)
+	at org.gradle.internal.work.DefaultWorkerLeaseService.runAsWorkerThread(DefaultWorkerLeaseService.java:127)
+	at org.gradle.composite.internal.DefaultBuildController.doRun(DefaultBuildController.java:181)
+	at org.gradle.composite.internal.DefaultBuildController.access$000(DefaultBuildController.java:50)
+	at org.gradle.composite.internal.DefaultBuildController$BuildOpRunnable.lambda$run$0(DefaultBuildController.java:198)
+	at org.gradle.internal.operations.CurrentBuildOperationRef.with(CurrentBuildOperationRef.java:85)
+	at org.gradle.composite.internal.DefaultBuildController$BuildOpRunnable.run(DefaultBuildController.java:198)
+	at org.gradle.internal.concurrent.ExecutorPolicy$CatchAndRecordFailures.onExecute(ExecutorPolicy.java:64)
+	at org.gradle.internal.concurrent.AbstractManagedExecutor$1.run(AbstractManagedExecutor.java:48)
+
+
+BUILD FAILED in 1m 8s
+759 actionable tasks: 184 executed, 18 from cache, 557 up-to-date

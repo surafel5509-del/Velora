@@ -14,106 +14,106 @@ For more details see https://docs.gradle.org/8.13/release-notes.html
 To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/8.13/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
 Daemon will be stopped at the end of the build 
 > Task :core:common:preBuild UP-TO-DATE
-> Task :core:data:preBuild UP-TO-DATE
 > Task :core:designsystem:preBuild UP-TO-DATE
 > Task :app:preBuild UP-TO-DATE
+> Task :core:data:preBuild UP-TO-DATE
 > Task :core:common:preDebugBuild UP-TO-DATE
-> Task :core:designsystem:preDebugBuild UP-TO-DATE
-> Task :app:preDebugBuild UP-TO-DATE
 > Task :core:data:preDebugBuild UP-TO-DATE
+> Task :app:preDebugBuild UP-TO-DATE
+> Task :core:designsystem:preDebugBuild UP-TO-DATE
 > Task :app:mergeDebugNativeDebugMetadata NO-SOURCE
 > Task :app:checkKotlinGradlePluginConfigurationErrors SKIPPED
 > Task :core:domain:preBuild UP-TO-DATE
 > Task :core:domain:preDebugBuild UP-TO-DATE
 > Task :core:data:writeDebugAarMetadata
-> Task :core:common:writeDebugAarMetadata
 > Task :core:network:preBuild UP-TO-DATE
 > Task :core:network:preDebugBuild UP-TO-DATE
-> Task :core:domain:writeDebugAarMetadata
+> Task :core:common:writeDebugAarMetadata
 > Task :core:player:preBuild UP-TO-DATE
 > Task :core:player:preDebugBuild UP-TO-DATE
 > Task :core:designsystem:writeDebugAarMetadata
 > Task :feature:auth:preBuild UP-TO-DATE
+> Task :core:domain:writeDebugAarMetadata
 > Task :feature:auth:preDebugBuild UP-TO-DATE
 > Task :feature:details:preBuild UP-TO-DATE
 > Task :feature:details:preDebugBuild UP-TO-DATE
-> Task :core:network:writeDebugAarMetadata
+> Task :feature:auth:writeDebugAarMetadata
 > Task :feature:downloads:preBuild UP-TO-DATE
 > Task :feature:downloads:preDebugBuild UP-TO-DATE
-> Task :core:player:writeDebugAarMetadata
-> Task :feature:home:preBuild UP-TO-DATE
-> Task :feature:home:preDebugBuild UP-TO-DATE
+> Task :core:network:writeDebugAarMetadata
 > Task :feature:details:writeDebugAarMetadata
 > Task :feature:mylist:preBuild UP-TO-DATE
 > Task :feature:mylist:preDebugBuild UP-TO-DATE
-> Task :feature:auth:writeDebugAarMetadata
-> Task :feature:downloads:writeDebugAarMetadata
-> Task :feature:player:preBuild UP-TO-DATE
-> Task :feature:player:preDebugBuild UP-TO-DATE
+> Task :feature:home:preBuild UP-TO-DATE
+> Task :core:player:writeDebugAarMetadata
 > Task :feature:notifications:preBuild UP-TO-DATE
-> Task :feature:home:writeDebugAarMetadata
 > Task :feature:notifications:preDebugBuild UP-TO-DATE
+> Task :feature:home:preDebugBuild UP-TO-DATE
+> Task :feature:home:writeDebugAarMetadata
+> Task :feature:player:preBuild UP-TO-DATE
+> Task :feature:notifications:writeDebugAarMetadata
+> Task :feature:player:preDebugBuild UP-TO-DATE
 > Task :feature:profiles:preBuild UP-TO-DATE
 > Task :feature:profiles:preDebugBuild UP-TO-DATE
 > Task :feature:mylist:writeDebugAarMetadata
+> Task :feature:downloads:writeDebugAarMetadata
 > Task :feature:search:preBuild UP-TO-DATE
-> Task :feature:search:preDebugBuild UP-TO-DATE
-> Task :feature:notifications:writeDebugAarMetadata
 > Task :feature:settings:preBuild UP-TO-DATE
 > Task :feature:settings:preDebugBuild UP-TO-DATE
+> Task :feature:search:preDebugBuild UP-TO-DATE
 > Task :feature:player:writeDebugAarMetadata
-> Task :feature:profiles:writeDebugAarMetadata
-> Task :feature:search:writeDebugAarMetadata
 > Task :feature:splash:preBuild UP-TO-DATE
 > Task :feature:splash:preDebugBuild UP-TO-DATE
 > Task :feature:settings:writeDebugAarMetadata
-> Task :feature:splash:writeDebugAarMetadata
+> Task :feature:profiles:writeDebugAarMetadata
+> Task :feature:search:writeDebugAarMetadata
 > Task :core:common:processDebugNavigationResources
-> Task :core:data:processDebugNavigationResources
-> Task :core:network:processDebugNavigationResources FROM-CACHE
-> Task :core:domain:processDebugNavigationResources FROM-CACHE
+> Task :feature:splash:writeDebugAarMetadata
 > Task :core:designsystem:processDebugNavigationResources
+> Task :core:data:processDebugNavigationResources
+> Task :core:domain:processDebugNavigationResources FROM-CACHE
+> Task :core:network:processDebugNavigationResources FROM-CACHE
+> Task :feature:auth:processDebugNavigationResources FROM-CACHE
 > Task :core:player:processDebugNavigationResources FROM-CACHE
 > Task :feature:details:processDebugNavigationResources FROM-CACHE
-> Task :feature:auth:processDebugNavigationResources FROM-CACHE
-> Task :feature:home:processDebugNavigationResources FROM-CACHE
-> Task :feature:mylist:processDebugNavigationResources FROM-CACHE
 > Task :feature:downloads:processDebugNavigationResources FROM-CACHE
-> Task :feature:profiles:processDebugNavigationResources FROM-CACHE
+> Task :feature:home:processDebugNavigationResources FROM-CACHE
 > Task :feature:player:processDebugNavigationResources FROM-CACHE
 > Task :feature:notifications:processDebugNavigationResources FROM-CACHE
-> Task :feature:splash:processDebugNavigationResources FROM-CACHE
-> Task :feature:settings:processDebugNavigationResources FROM-CACHE
+> Task :feature:profiles:processDebugNavigationResources FROM-CACHE
+> Task :feature:mylist:processDebugNavigationResources FROM-CACHE
 > Task :feature:search:processDebugNavigationResources FROM-CACHE
-> Task :core:data:generateDebugResValues
-> Task :core:designsystem:generateDebugResValues
+> Task :feature:settings:processDebugNavigationResources FROM-CACHE
+> Task :feature:splash:processDebugNavigationResources FROM-CACHE
 > Task :core:common:generateDebugResValues
+> Task :core:designsystem:generateDebugResValues FROM-CACHE
+> Task :core:data:generateDebugResValues FROM-CACHE
 > Task :core:data:generateDebugResources
 > Task :core:common:generateDebugResources
 > Task :core:designsystem:generateDebugResources
-> Task :core:data:packageDebugResources
 > Task :core:common:packageDebugResources
-> Task :core:network:generateDebugResValues FROM-CACHE
+> Task :core:data:packageDebugResources
 > Task :core:domain:generateDebugResValues FROM-CACHE
+> Task :core:network:generateDebugResValues FROM-CACHE
 > Task :core:network:generateDebugResources FROM-CACHE
 > Task :core:domain:generateDebugResources FROM-CACHE
 > Task :core:network:packageDebugResources
-> Task :core:player:generateDebugResValues FROM-CACHE
 > Task :core:domain:packageDebugResources
-> Task :core:player:generateDebugResources FROM-CACHE
+> Task :core:player:generateDebugResValues FROM-CACHE
 > Task :feature:auth:generateDebugResValues FROM-CACHE
 > Task :feature:auth:generateDebugResources FROM-CACHE
+> Task :core:player:generateDebugResources FROM-CACHE
 > Task :core:player:packageDebugResources
 > Task :feature:details:generateDebugResValues FROM-CACHE
 > Task :feature:auth:packageDebugResources
-> Task :feature:details:generateDebugResources FROM-CACHE
 > Task :feature:downloads:generateDebugResValues FROM-CACHE
+> Task :feature:details:generateDebugResources FROM-CACHE
 > Task :feature:downloads:generateDebugResources FROM-CACHE
 > Task :feature:details:packageDebugResources
 > Task :feature:home:generateDebugResValues FROM-CACHE
 > Task :feature:downloads:packageDebugResources
-> Task :feature:home:generateDebugResources FROM-CACHE
 > Task :feature:mylist:generateDebugResValues FROM-CACHE
+> Task :feature:home:generateDebugResources FROM-CACHE
 > Task :feature:mylist:generateDebugResources FROM-CACHE
 > Task :feature:home:packageDebugResources
 > Task :feature:mylist:packageDebugResources
@@ -122,51 +122,51 @@ Daemon will be stopped at the end of the build
 > Task :feature:notifications:generateDebugResources FROM-CACHE
 > Task :feature:player:generateDebugResources FROM-CACHE
 > Task :feature:notifications:packageDebugResources
-> Task :feature:profiles:generateDebugResValues FROM-CACHE
-> Task :feature:profiles:generateDebugResources FROM-CACHE
-> Task :feature:profiles:packageDebugResources
-> Task :core:designsystem:packageDebugResources
 > Task :feature:player:packageDebugResources
+> Task :feature:search:generateDebugResValues FROM-CACHE
+> Task :feature:profiles:generateDebugResValues FROM-CACHE
+> Task :feature:search:generateDebugResources FROM-CACHE
+> Task :feature:profiles:generateDebugResources FROM-CACHE
+> Task :feature:search:packageDebugResources
+> Task :feature:profiles:packageDebugResources
 > Task :feature:splash:generateDebugResValues FROM-CACHE
 > Task :feature:settings:generateDebugResValues FROM-CACHE
-> Task :feature:search:generateDebugResValues FROM-CACHE
 > Task :feature:settings:generateDebugResources FROM-CACHE
-> Task :feature:search:generateDebugResources FROM-CACHE
 > Task :feature:splash:generateDebugResources FROM-CACHE
+> Task :core:designsystem:packageDebugResources
 > Task :feature:settings:packageDebugResources
 > Task :feature:splash:packageDebugResources
-> Task :core:common:extractDeepLinksDebug
-> Task :feature:search:packageDebugResources
-> Task :core:designsystem:extractDeepLinksDebug FROM-CACHE
 > Task :core:data:extractDeepLinksDebug
-> Task :core:data:processDebugManifest
+> Task :core:common:extractDeepLinksDebug
+> Task :core:designsystem:extractDeepLinksDebug FROM-CACHE
 > Task :core:designsystem:processDebugManifest
-> Task :core:common:processDebugManifest
-> Task :core:player:extractDeepLinksDebug FROM-CACHE
-> Task :core:network:extractDeepLinksDebug FROM-CACHE
+> Task :core:data:processDebugManifest
 > Task :core:domain:extractDeepLinksDebug FROM-CACHE
-> Task :core:player:processDebugManifest
-> Task :core:network:processDebugManifest
-> Task :feature:details:extractDeepLinksDebug FROM-CACHE
-> Task :feature:auth:extractDeepLinksDebug FROM-CACHE
+> Task :core:network:extractDeepLinksDebug FROM-CACHE
+> Task :core:common:processDebugManifest
 > Task :core:domain:processDebugManifest
+> Task :core:player:extractDeepLinksDebug FROM-CACHE
+> Task :feature:auth:extractDeepLinksDebug FROM-CACHE
+> Task :core:network:processDebugManifest
+> Task :core:player:processDebugManifest
+> Task :feature:details:extractDeepLinksDebug FROM-CACHE
 > Task :feature:downloads:extractDeepLinksDebug FROM-CACHE
+> Task :feature:auth:processDebugManifest
+> Task :feature:home:extractDeepLinksDebug FROM-CACHE
 > Task :feature:details:processDebugManifest
 > Task :feature:downloads:processDebugManifest
-> Task :feature:auth:processDebugManifest
-> Task :feature:notifications:extractDeepLinksDebug FROM-CACHE
-> Task :feature:home:extractDeepLinksDebug FROM-CACHE
 > Task :feature:mylist:extractDeepLinksDebug FROM-CACHE
+> Task :feature:home:processDebugManifest
+> Task :feature:notifications:extractDeepLinksDebug FROM-CACHE
+> Task :feature:player:extractDeepLinksDebug FROM-CACHE
 > Task :feature:mylist:processDebugManifest
 > Task :feature:notifications:processDebugManifest
-> Task :feature:home:processDebugManifest
 > Task :feature:profiles:extractDeepLinksDebug FROM-CACHE
 > Task :feature:search:extractDeepLinksDebug FROM-CACHE
-> Task :feature:player:extractDeepLinksDebug FROM-CACHE
-> Task :feature:search:processDebugManifest
-> Task :feature:profiles:processDebugManifest
 > Task :feature:player:processDebugManifest
 > Task :feature:settings:extractDeepLinksDebug FROM-CACHE
+> Task :feature:search:processDebugManifest
+> Task :feature:profiles:processDebugManifest
 > Task :feature:splash:extractDeepLinksDebug FROM-CACHE
 > Task :feature:settings:processDebugManifest
 > Task :feature:splash:processDebugManifest
@@ -182,54 +182,54 @@ Daemon will be stopped at the end of the build
 > Task :core:network:compileDebugLibraryResources FROM-CACHE
 > Task :core:player:compileDebugLibraryResources FROM-CACHE
 > Task :core:domain:compileDebugLibraryResources FROM-CACHE
-> Task :core:player:parseDebugLocalResources FROM-CACHE
 > Task :core:network:parseDebugLocalResources FROM-CACHE
 > Task :core:domain:parseDebugLocalResources FROM-CACHE
+> Task :core:player:parseDebugLocalResources FROM-CACHE
 > Task :core:player:generateDebugRFile
-> Task :feature:auth:compileDebugLibraryResources FROM-CACHE
-> Task :core:network:generateDebugRFile
 > Task :core:domain:generateDebugRFile
-> Task :feature:auth:parseDebugLocalResources FROM-CACHE
-> Task :feature:details:compileDebugLibraryResources FROM-CACHE
+> Task :core:network:generateDebugRFile
+> Task :feature:auth:compileDebugLibraryResources FROM-CACHE
 > Task :feature:downloads:compileDebugLibraryResources FROM-CACHE
-> Task :feature:downloads:parseDebugLocalResources FROM-CACHE
+> Task :feature:details:compileDebugLibraryResources FROM-CACHE
+> Task :feature:auth:parseDebugLocalResources FROM-CACHE
 > Task :feature:details:parseDebugLocalResources FROM-CACHE
+> Task :feature:downloads:parseDebugLocalResources FROM-CACHE
 > Task :feature:auth:generateDebugRFile
-> Task :feature:home:compileDebugLibraryResources FROM-CACHE
-> Task :feature:home:parseDebugLocalResources FROM-CACHE
 > Task :feature:downloads:generateDebugRFile
 > Task :feature:details:generateDebugRFile
-> Task :feature:notifications:compileDebugLibraryResources FROM-CACHE
 > Task :feature:mylist:compileDebugLibraryResources FROM-CACHE
+> Task :feature:home:compileDebugLibraryResources FROM-CACHE
+> Task :feature:notifications:compileDebugLibraryResources FROM-CACHE
 > Task :feature:mylist:parseDebugLocalResources FROM-CACHE
+> Task :feature:home:parseDebugLocalResources FROM-CACHE
 > Task :feature:notifications:parseDebugLocalResources FROM-CACHE
-> Task :feature:home:generateDebugRFile
-> Task :feature:player:compileDebugLibraryResources FROM-CACHE
-> Task :feature:notifications:generateDebugRFile
 > Task :feature:mylist:generateDebugRFile
+> Task :feature:notifications:generateDebugRFile
+> Task :feature:home:generateDebugRFile
 > Task :feature:profiles:compileDebugLibraryResources FROM-CACHE
-> Task :feature:player:parseDebugLocalResources FROM-CACHE
 > Task :feature:search:compileDebugLibraryResources FROM-CACHE
-> Task :feature:profiles:parseDebugLocalResources FROM-CACHE
+> Task :feature:player:compileDebugLibraryResources FROM-CACHE
 > Task :feature:search:parseDebugLocalResources FROM-CACHE
-> Task :feature:player:generateDebugRFile
-> Task :feature:settings:compileDebugLibraryResources FROM-CACHE
+> Task :feature:profiles:parseDebugLocalResources FROM-CACHE
+> Task :feature:player:parseDebugLocalResources FROM-CACHE
 > Task :feature:profiles:generateDebugRFile
+> Task :feature:settings:compileDebugLibraryResources FROM-CACHE
+> Task :feature:settings:parseDebugLocalResources FROM-CACHE
+> Task :feature:player:generateDebugRFile
+> Task :feature:splash:compileDebugLibraryResources FROM-CACHE
 > Task :feature:search:generateDebugRFile
 > Task :core:common:checkKotlinGradlePluginConfigurationErrors SKIPPED
-> Task :feature:splash:compileDebugLibraryResources FROM-CACHE
 > Task :feature:splash:parseDebugLocalResources FROM-CACHE
-> Task :feature:settings:parseDebugLocalResources FROM-CACHE
 > Task :feature:splash:generateDebugRFile
-> Task :feature:settings:generateDebugRFile
 > Task :core:data:checkKotlinGradlePluginConfigurationErrors SKIPPED
 > Task :core:domain:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :feature:settings:generateDebugRFile
 > Task :core:network:checkKotlinGradlePluginConfigurationErrors SKIPPED
 > Task :core:network:generateDebugBuildConfig
 > Task :core:domain:javaPreCompileDebug
 > Task :core:network:javaPreCompileDebug
 > Task :core:designsystem:checkKotlinGradlePluginConfigurationErrors SKIPPED
-> Task :core:data:javaPreCompileDebug
+> Task :core:data:javaPreCompileDebug FROM-CACHE
 > Task :core:player:checkKotlinGradlePluginConfigurationErrors SKIPPED
 > Task :core:player:javaPreCompileDebug FROM-CACHE
 > Task :feature:auth:checkKotlinGradlePluginConfigurationErrors SKIPPED
@@ -385,45 +385,57 @@ Daemon will be stopped at the end of the build
 > Task :core:domain:extractDeepLinksForAarDebug FROM-CACHE
 > Task :core:domain:prepareDebugArtProfile
 > Task :core:domain:prepareLintJarForPublish
-> Task :core:network:checkDebugAarMetadata
-> Task :core:network:stripDebugDebugSymbols NO-SOURCE
-> Task :core:network:copyDebugJniLibsProjectAndLocalJars
-> Task :core:network:extractDeepLinksForAarDebug FROM-CACHE
-> Task :core:network:prepareDebugArtProfile
-> Task :core:network:prepareLintJarForPublish
 > Task :core:common:compileDebugKotlin
 > Task :core:common:compileDebugJavaWithJavac NO-SOURCE
 > Task :core:common:bundleLibCompileToJarDebug
 > Task :core:common:bundleLibRuntimeToJarDebug
-> Task :core:player:checkDebugAarMetadata
-> Task :app:checkDebugAarMetadata
-> Task :app:processDebugNavigationResources
+> Task :core:network:checkDebugAarMetadata
 > Task :core:common:processDebugJavaRes
 > Task :core:common:createFullJarDebug
-> Task :app:generateDebugResValues FROM-CACHE
-> Task :app:compileDebugNavigationResources
-> Task :app:mapDebugSourceSetPaths
-> Task :app:generateDebugResources
 > Task :core:common:bundleLibRuntimeToDirDebug
 > Task :core:domain:compileDebugKotlin
-> Task :app:packageDebugResources
-> Task :app:parseDebugLocalResources
-> Task :app:createDebugCompatibleScreenManifests
-> Task :app:extractDeepLinksDebug
-> Task :app:mergeDebugResources
 > Task :core:domain:compileDebugJavaWithJavac NO-SOURCE
 > Task :core:domain:bundleLibCompileToJarDebug
 > Task :core:domain:bundleLibRuntimeToJarDebug
-> Task :app:processDebugMainManifest
-> Task :app:processDebugManifest
-> Task :app:processDebugManifestForPackage
+> Task :app:checkDebugAarMetadata
 > Task :core:common:extractDebugAnnotations
+> Task :app:processDebugNavigationResources
+> Task :app:compileDebugNavigationResources
+> Task :app:generateDebugResValues FROM-CACHE
+> Task :app:mapDebugSourceSetPaths
+> Task :app:generateDebugResources
 > Task :core:designsystem:javaPreCompileDebug FROM-CACHE
 > Task :core:designsystem:mergeDebugShaders
 > Task :core:designsystem:compileDebugShaders NO-SOURCE
 > Task :core:designsystem:generateDebugAssets UP-TO-DATE
 > Task :core:designsystem:mergeDebugAssets
-> Task :app:processDebugResources
+> Task :core:domain:processDebugJavaRes
+> Task :core:domain:createFullJarDebug
+> Task :core:domain:bundleLibRuntimeToDirDebug
+> Task :app:packageDebugResources
+> Task :app:parseDebugLocalResources
+> Task :app:createDebugCompatibleScreenManifests
+> Task :app:extractDeepLinksDebug
+> Task :app:mergeDebugResources
+> Task :core:designsystem:mergeDebugJniLibFolders
+> Task :core:designsystem:mergeDebugNativeLibs NO-SOURCE
+> Task :core:designsystem:copyDebugJniLibsProjectOnly
+> Task :core:common:mergeDebugGeneratedProguardFiles
+> Task :core:common:mergeDebugConsumerProguardFiles
+> Task :app:processDebugMainManifest
+> Task :core:common:mergeDebugJavaResource
+> Task :app:processDebugManifest
+> Task :core:common:syncDebugLibJars
+> Task :core:common:bundleDebugAar
+> Task :core:common:assembleDebug
+> Task :app:processDebugManifestForPackage
+> Task :core:designsystem:checkDebugAarMetadata
+> Task :core:designsystem:stripDebugDebugSymbols NO-SOURCE
+> Task :core:designsystem:copyDebugJniLibsProjectAndLocalJars
+> Task :core:designsystem:extractDeepLinksForAarDebug FROM-CACHE
+> Task :core:designsystem:prepareDebugArtProfile
+> Task :core:designsystem:prepareLintJarForPublish
+> Task :core:domain:extractDebugAnnotations
 > Task :app:javaPreCompileDebug FROM-CACHE
 > Task :app:mergeDebugShaders
 > Task :app:compileDebugShaders NO-SOURCE
@@ -431,91 +443,81 @@ Daemon will be stopped at the end of the build
 > Task :app:mergeDebugAssets
 > Task :app:compressDebugAssets
 > Task :app:desugarDebugFileDependencies
-> Task :core:domain:processDebugJavaRes
-> Task :core:domain:createFullJarDebug
 > Task :core:designsystem:compileDebugKotlin
 > Task :core:designsystem:compileDebugJavaWithJavac NO-SOURCE
 > Task :core:designsystem:bundleLibCompileToJarDebug
 > Task :core:designsystem:bundleLibRuntimeToJarDebug
+> Task :app:processDebugResources
 > Task :app:checkDebugDuplicateClasses
+> Task :core:network:kspDebugKotlin
 > Task :core:player:kspDebugKotlin
 > Task :feature:details:kspDebugKotlin
 > Task :feature:auth:kspDebugKotlin
-> Task :core:network:kspDebugKotlin
-
-> Task :feature:auth:compileDebugKotlin
-w: file:///home/runner/work/Velora/Velora/feature/auth/src/main/java/com/velora/feature/auth/AuthScreen.kt:73:32 'fun <reified VM : ViewModel> hiltViewModel(viewModelStoreOwner: ViewModelStoreOwner = ..., key: String? = ...): VM' is deprecated. Moved to package: androidx.hilt.lifecycle.viewmodel.compose.
-
-> Task :feature:details:compileDebugKotlin
-w: file:///home/runner/work/Velora/Velora/feature/details/src/main/java/com/velora/feature/details/DetailsScreen.kt:100:35 'fun <reified VM : ViewModel> hiltViewModel(viewModelStoreOwner: ViewModelStoreOwner = ..., key: String? = ...): VM' is deprecated. Moved to package: androidx.hilt.lifecycle.viewmodel.compose.
 
 > Task :core:player:compileDebugKotlin
 w: file:///home/runner/work/Velora/Velora/core/player/src/main/java/com/velora/core/player/web/VeloraFrameXtvWebView.kt:231:9 'var saveFormData: Boolean' is deprecated. Deprecated in Java.
 
-> Task :core:player:compileDebugJavaWithJavac NO-SOURCE
+> Task :feature:details:compileDebugKotlin
+w: file:///home/runner/work/Velora/Velora/feature/details/src/main/java/com/velora/feature/details/DetailsScreen.kt:100:35 'fun <reified VM : ViewModel> hiltViewModel(viewModelStoreOwner: ViewModelStoreOwner = ..., key: String? = ...): VM' is deprecated. Moved to package: androidx.hilt.lifecycle.viewmodel.compose.
+
+> Task :feature:auth:compileDebugKotlin
+w: file:///home/runner/work/Velora/Velora/feature/auth/src/main/java/com/velora/feature/auth/AuthScreen.kt:73:32 'fun <reified VM : ViewModel> hiltViewModel(viewModelStoreOwner: ViewModelStoreOwner = ..., key: String? = ...): VM' is deprecated. Moved to package: androidx.hilt.lifecycle.viewmodel.compose.
+
 > Task :core:network:compileDebugKotlin
+> Task :core:player:compileDebugJavaWithJavac NO-SOURCE
 > Task :core:player:transformDebugClassesWithAsm
 > Task :core:player:bundleLibCompileToJarDebug
-> Task :feature:downloads:kspDebugKotlin
 > Task :core:network:compileDebugJavaWithJavac
 > Task :core:network:transformDebugClassesWithAsm
 > Task :core:network:bundleLibCompileToJarDebug
 > Task :feature:auth:compileDebugJavaWithJavac
 > Task :feature:details:compileDebugJavaWithJavac
 > Task :core:network:bundleLibRuntimeToJarDebug
-> Task :feature:auth:transformDebugClassesWithAsm
-> Task :feature:auth:bundleLibCompileToJarDebug
 > Task :feature:details:transformDebugClassesWithAsm
+> Task :feature:auth:transformDebugClassesWithAsm
 > Task :feature:details:bundleLibCompileToJarDebug
+> Task :feature:auth:bundleLibCompileToJarDebug
+> Task :feature:downloads:kspDebugKotlin
+> Task :feature:notifications:kspDebugKotlin
+> Task :feature:home:kspDebugKotlin
+> Task :core:data:kspDebugKotlin
 
 > Task :feature:downloads:compileDebugKotlin
 w: file:///home/runner/work/Velora/Velora/feature/downloads/src/main/java/com/velora/feature/downloads/DownloadsScreen.kt:65:37 'fun <reified VM : ViewModel> hiltViewModel(viewModelStoreOwner: ViewModelStoreOwner = ..., key: String? = ...): VM' is deprecated. Moved to package: androidx.hilt.lifecycle.viewmodel.compose.
+
+> Task :feature:notifications:compileDebugKotlin
+w: file:///home/runner/work/Velora/Velora/feature/notifications/src/main/java/com/velora/feature/notifications/NotificationsScreen.kt:62:41 'fun <reified VM : ViewModel> hiltViewModel(viewModelStoreOwner: ViewModelStoreOwner = ..., key: String? = ...): VM' is deprecated. Moved to package: androidx.hilt.lifecycle.viewmodel.compose.
 
 > Task :feature:downloads:compileDebugJavaWithJavac
 > Task :feature:downloads:transformDebugClassesWithAsm
 > Task :feature:downloads:bundleLibCompileToJarDebug
 > Task :core:player:bundleLibRuntimeToJarDebug
-> Task :feature:home:kspDebugKotlin
-> Task :feature:notifications:kspDebugKotlin
-> Task :feature:player:kspDebugKotlin
-> Task :core:data:kspDebugKotlin
-
-> Task :feature:notifications:compileDebugKotlin
-w: file:///home/runner/work/Velora/Velora/feature/notifications/src/main/java/com/velora/feature/notifications/NotificationsScreen.kt:62:41 'fun <reified VM : ViewModel> hiltViewModel(viewModelStoreOwner: ViewModelStoreOwner = ..., key: String? = ...): VM' is deprecated. Moved to package: androidx.hilt.lifecycle.viewmodel.compose.
+> Task :feature:notifications:compileDebugJavaWithJavac
+> Task :feature:notifications:transformDebugClassesWithAsm
+> Task :feature:notifications:bundleLibCompileToJarDebug
 
 > Task :feature:home:compileDebugKotlin
 w: file:///home/runner/work/Velora/Velora/feature/home/src/main/java/com/velora/feature/home/HomeScreen.kt:73:32 'fun <reified VM : ViewModel> hiltViewModel(viewModelStoreOwner: ViewModelStoreOwner = ..., key: String? = ...): VM' is deprecated. Moved to package: androidx.hilt.lifecycle.viewmodel.compose.
 
 > Task :feature:home:compileDebugJavaWithJavac
 > Task :feature:home:transformDebugClassesWithAsm
-> Task :feature:notifications:compileDebugJavaWithJavac
 > Task :feature:home:bundleLibCompileToJarDebug
-> Task :feature:notifications:transformDebugClassesWithAsm
-> Task :feature:notifications:bundleLibCompileToJarDebug
+> Task :feature:player:kspDebugKotlin
 > Task :feature:profiles:kspDebugKotlin
 > Task :feature:search:kspDebugKotlin
-
-> Task :feature:player:compileDebugKotlin
-w: file:///home/runner/work/Velora/Velora/feature/player/src/main/java/com/velora/feature/player/PlayerScreen.kt:65:34 'fun <reified VM : ViewModel> hiltViewModel(viewModelStoreOwner: ViewModelStoreOwner = ..., key: String? = ...): VM' is deprecated. Moved to package: androidx.hilt.lifecycle.viewmodel.compose.
-
-> Task :feature:player:compileDebugJavaWithJavac
 
 > Task :feature:profiles:compileDebugKotlin
 w: file:///home/runner/work/Velora/Velora/feature/profiles/src/main/java/com/velora/feature/profiles/ProfilesScreen.kt:86:36 'fun <reified VM : ViewModel> hiltViewModel(viewModelStoreOwner: ViewModelStoreOwner = ..., key: String? = ...): VM' is deprecated. Moved to package: androidx.hilt.lifecycle.viewmodel.compose.
 
-> Task :feature:player:transformDebugClassesWithAsm
-> Task :feature:player:bundleLibCompileToJarDebug
 > Task :feature:profiles:compileDebugJavaWithJavac
 > Task :feature:profiles:transformDebugClassesWithAsm
 > Task :feature:profiles:bundleLibCompileToJarDebug
-> Task :feature:player:bundleLibRuntimeToJarDebug
+
+> Task :feature:player:compileDebugKotlin
+w: file:///home/runner/work/Velora/Velora/feature/player/src/main/java/com/velora/feature/player/PlayerScreen.kt:65:34 'fun <reified VM : ViewModel> hiltViewModel(viewModelStoreOwner: ViewModelStoreOwner = ..., key: String? = ...): VM' is deprecated. Moved to package: androidx.hilt.lifecycle.viewmodel.compose.
 
 > Task :feature:search:compileDebugKotlin
 w: file:///home/runner/work/Velora/Velora/feature/search/src/main/java/com/velora/feature/search/SearchScreen.kt:69:34 'fun <reified VM : ViewModel> hiltViewModel(viewModelStoreOwner: ViewModelStoreOwner = ..., key: String? = ...): VM' is deprecated. Moved to package: androidx.hilt.lifecycle.viewmodel.compose.
-
-> Task :feature:search:compileDebugJavaWithJavac
-> Task :feature:search:transformDebugClassesWithAsm
-> Task :feature:search:bundleLibCompileToJarDebug
 
 > Task :core:data:compileDebugKotlin
 w: file:///home/runner/work/Velora/Velora/core/data/src/main/java/com/velora/core/data/downloads/DownloadEngine.kt:46:5 This annotation is currently applied to the value parameter only, but in the future it will also be applied to field.
@@ -580,15 +582,18 @@ w: file:///home/runner/work/Velora/Velora/core/data/src/main/java/com/velora/cor
 
 See https://youtrack.jetbrains.com/issue/KT-73255 for more details.
 
-> Task :feature:auth:bundleLibRuntimeToJarDebug
-> Task :feature:profiles:bundleLibRuntimeToJarDebug
+> Task :feature:search:compileDebugJavaWithJavac
+> Task :feature:search:transformDebugClassesWithAsm
+> Task :feature:search:bundleLibCompileToJarDebug
+> Task :feature:player:compileDebugJavaWithJavac
+> Task :feature:player:transformDebugClassesWithAsm
+> Task :feature:player:bundleLibCompileToJarDebug
+> Task :feature:player:bundleLibRuntimeToJarDebug
 > Task :feature:splash:kspDebugKotlin
 > Task :core:data:compileDebugJavaWithJavac
-> Task :feature:home:bundleLibRuntimeToJarDebug
 > Task :core:data:transformDebugClassesWithAsm
 > Task :core:data:bundleLibCompileToJarDebug
 > Task :core:data:bundleLibRuntimeToJarDebug
-> Task :feature:search:bundleLibRuntimeToJarDebug
 
 > Task :feature:splash:compileDebugKotlin
 w: file:///home/runner/work/Velora/Velora/feature/splash/src/main/java/com/velora/feature/splash/OnboardingScreen.kt:51:38 'fun <reified VM : ViewModel> hiltViewModel(viewModelStoreOwner: ViewModelStoreOwner = ..., key: String? = ...): VM' is deprecated. Moved to package: androidx.hilt.lifecycle.viewmodel.compose.
@@ -602,15 +607,30 @@ See https://youtrack.jetbrains.com/issue/KT-73255 for more details.
 > Task :feature:splash:transformDebugClassesWithAsm
 > Task :feature:splash:bundleLibCompileToJarDebug
 > Task :feature:splash:bundleLibRuntimeToJarDebug
+> Task :feature:auth:bundleLibRuntimeToJarDebug
+> Task :feature:profiles:bundleLibRuntimeToJarDebug
+> Task :feature:mylist:kspDebugKotlin
+> Task :feature:settings:kspDebugKotlin
+> Task :feature:home:bundleLibRuntimeToJarDebug
+> Task :feature:search:bundleLibRuntimeToJarDebug
 > Task :feature:details:bundleLibRuntimeToJarDebug
 > Task :feature:downloads:bundleLibRuntimeToJarDebug
 > Task :feature:notifications:bundleLibRuntimeToJarDebug
-> Task :feature:mylist:kspDebugKotlin
-> Task :feature:settings:kspDebugKotlin
 
 > Task :feature:mylist:compileDebugKotlin
 w: file:///home/runner/work/Velora/Velora/feature/mylist/src/main/java/com/velora/feature/mylist/MyListScreen.kt:60:34 'fun <reified VM : ViewModel> hiltViewModel(viewModelStoreOwner: ViewModelStoreOwner = ..., key: String? = ...): VM' is deprecated. Moved to package: androidx.hilt.lifecycle.viewmodel.compose.
 
+> Task :feature:settings:compileDebugKotlin
+w: file:///home/runner/work/Velora/Velora/feature/settings/src/main/java/com/velora/feature/settings/SettingsScreen.kt:92:36 'fun <reified VM : ViewModel> hiltViewModel(viewModelStoreOwner: ViewModelStoreOwner = ..., key: String? = ...): VM' is deprecated. Moved to package: androidx.hilt.lifecycle.viewmodel.compose.
+
+> Task :feature:mylist:compileDebugJavaWithJavac
+> Task :feature:settings:compileDebugJavaWithJavac
+> Task :feature:mylist:transformDebugClassesWithAsm
+> Task :feature:mylist:bundleLibCompileToJarDebug
+> Task :feature:mylist:bundleLibRuntimeToJarDebug
+> Task :feature:settings:transformDebugClassesWithAsm
+> Task :feature:settings:bundleLibCompileToJarDebug
+> Task :feature:settings:bundleLibRuntimeToJarDebug
 > Task :feature:player:processDebugJavaRes
 > Task :feature:player:createFullJarDebug
 > Task :core:player:processDebugJavaRes
@@ -621,81 +641,75 @@ w: file:///home/runner/work/Velora/Velora/feature/mylist/src/main/java/com/velor
 > Task :feature:auth:createFullJarDebug
 > Task :feature:profiles:processDebugJavaRes
 > Task :feature:profiles:createFullJarDebug
-> Task :feature:search:processDebugJavaRes
-> Task :feature:search:createFullJarDebug
 > Task :feature:home:processDebugJavaRes
 > Task :feature:home:createFullJarDebug
+> Task :feature:search:processDebugJavaRes
+> Task :feature:search:createFullJarDebug
 > Task :feature:details:processDebugJavaRes
+> Task :feature:mylist:processDebugJavaRes
 > Task :feature:details:createFullJarDebug
-> Task :feature:notifications:processDebugJavaRes
+> Task :feature:mylist:createFullJarDebug
 > Task :feature:downloads:processDebugJavaRes
+> Task :feature:notifications:processDebugJavaRes
 > Task :feature:notifications:createFullJarDebug
+> Task :feature:settings:processDebugJavaRes
 > Task :feature:downloads:createFullJarDebug
 > Task :core:designsystem:processDebugJavaRes
+> Task :feature:settings:createFullJarDebug
 > Task :core:designsystem:createFullJarDebug
 > Task :core:data:processDebugJavaRes
 > Task :core:network:processDebugJavaRes
-
-> Task :feature:settings:compileDebugKotlin
-w: file:///home/runner/work/Velora/Velora/feature/settings/src/main/java/com/velora/feature/settings/SettingsScreen.kt:92:36 'fun <reified VM : ViewModel> hiltViewModel(viewModelStoreOwner: ViewModelStoreOwner = ..., key: String? = ...): VM' is deprecated. Moved to package: androidx.hilt.lifecycle.viewmodel.compose.
-
 > Task :core:data:createFullJarDebug
 > Task :core:network:createFullJarDebug
-> Task :feature:player:bundleLibRuntimeToDirDebug
-> Task :feature:settings:compileDebugJavaWithJavac
-> Task :feature:settings:processDebugJavaRes
-> Task :feature:settings:transformDebugClassesWithAsm
-> Task :feature:mylist:compileDebugJavaWithJavac
-> Task :app:mergeExtDexDebug
 > Task :core:player:bundleLibRuntimeToDirDebug
-> Task :feature:settings:bundleLibCompileToJarDebug
-> Task :feature:mylist:processDebugJavaRes
-> Task :feature:settings:bundleLibRuntimeToJarDebug
-> Task :feature:settings:createFullJarDebug
-> Task :feature:mylist:transformDebugClassesWithAsm
-> Task :feature:mylist:bundleLibCompileToJarDebug
-> Task :feature:mylist:bundleLibRuntimeToJarDebug
-> Task :feature:mylist:createFullJarDebug
+> Task :app:kspDebugKotlin
+> Task :app:mergeExtDexDebug
+> Task :feature:player:bundleLibRuntimeToDirDebug
 > Task :feature:splash:bundleLibRuntimeToDirDebug
+> Task :feature:home:bundleLibRuntimeToDirDebug
 > Task :feature:profiles:bundleLibRuntimeToDirDebug
 > Task :feature:auth:bundleLibRuntimeToDirDebug
 > Task :feature:search:bundleLibRuntimeToDirDebug
-> Task :feature:home:bundleLibRuntimeToDirDebug
 > Task :feature:details:bundleLibRuntimeToDirDebug
-> Task :feature:mylist:bundleLibRuntimeToDirDebug
 > Task :feature:downloads:bundleLibRuntimeToDirDebug
+> Task :feature:mylist:bundleLibRuntimeToDirDebug
 > Task :feature:settings:bundleLibRuntimeToDirDebug
-> Task :feature:notifications:bundleLibRuntimeToDirDebug
 > Task :core:designsystem:bundleLibRuntimeToDirDebug
-> Task :core:data:bundleLibRuntimeToDirDebug
+> Task :feature:notifications:bundleLibRuntimeToDirDebug
 > Task :core:network:bundleLibRuntimeToDirDebug
-> Task :core:domain:bundleLibRuntimeToDirDebug
-> Task :core:common:mergeDebugGeneratedProguardFiles
-> Task :core:common:mergeDebugConsumerProguardFiles
 > Task :core:data:extractDebugAnnotations
 > Task :core:data:mergeDebugGeneratedProguardFiles
 > Task :core:data:mergeDebugConsumerProguardFiles
-> Task :core:designsystem:mergeDebugJniLibFolders
-> Task :core:designsystem:mergeDebugNativeLibs NO-SOURCE
-> Task :core:common:mergeDebugJavaResource
+> Task :core:data:bundleLibRuntimeToDirDebug
+> Task :core:designsystem:extractDebugAnnotations
+> Task :core:designsystem:mergeDebugGeneratedProguardFiles
+> Task :core:designsystem:mergeDebugConsumerProguardFiles
 > Task :core:data:mergeDebugJavaResource
-> Task :core:common:syncDebugLibJars
-> Task :core:common:bundleDebugAar
-> Task :core:common:assembleDebug
 > Task :core:data:syncDebugLibJars
 > Task :core:data:bundleDebugAar
 > Task :core:data:assembleDebug
-> Task :core:domain:extractDebugAnnotations
 > Task :core:domain:mergeDebugGeneratedProguardFiles
 > Task :core:domain:mergeDebugConsumerProguardFiles
-> Task :core:designsystem:copyDebugJniLibsProjectOnly
-> Task :core:network:extractDebugAnnotations
-> Task :core:network:mergeDebugGeneratedProguardFiles
-> Task :core:network:mergeDebugConsumerProguardFiles
+> Task :core:designsystem:mergeDebugJavaResource
+> Task :core:designsystem:syncDebugLibJars
+> Task :core:designsystem:bundleDebugAar
+> Task :core:designsystem:assembleDebug
+> Task :core:network:stripDebugDebugSymbols NO-SOURCE
 > Task :core:domain:mergeDebugJavaResource
 > Task :core:domain:syncDebugLibJars
 > Task :core:domain:bundleDebugAar
 > Task :core:domain:assembleDebug
+> Task :core:network:extractDebugAnnotations
+> Task :core:network:extractDeepLinksForAarDebug FROM-CACHE
+> Task :core:network:mergeDebugGeneratedProguardFiles
+> Task :core:network:mergeDebugConsumerProguardFiles
+> Task :core:network:prepareDebugArtProfile
+> Task :core:network:prepareLintJarForPublish
+> Task :core:network:copyDebugJniLibsProjectAndLocalJars
+> Task :core:network:mergeDebugJavaResource
+> Task :core:network:syncDebugLibJars
+> Task :core:network:bundleDebugAar
+> Task :core:network:assembleDebug
 > Task :core:player:stripDebugDebugSymbols NO-SOURCE
 > Task :core:player:copyDebugJniLibsProjectAndLocalJars
 > Task :core:player:extractDebugAnnotations
@@ -703,37 +717,34 @@ w: file:///home/runner/work/Velora/Velora/feature/settings/src/main/java/com/vel
 > Task :core:player:mergeDebugGeneratedProguardFiles
 > Task :core:player:mergeDebugConsumerProguardFiles
 > Task :core:player:prepareDebugArtProfile
+> Task :core:player:checkDebugAarMetadata
 > Task :core:player:prepareLintJarForPublish
 > Task :core:player:mergeDebugJavaResource
 > Task :core:player:syncDebugLibJars
 > Task :core:player:bundleDebugAar
 > Task :core:player:assembleDebug
-> Task :core:network:mergeDebugJavaResource
-> Task :core:network:syncDebugLibJars
-> Task :core:network:bundleDebugAar
-> Task :core:network:assembleDebug
 > Task :feature:auth:stripDebugDebugSymbols NO-SOURCE
-> Task :feature:auth:copyDebugJniLibsProjectAndLocalJars
+> Task :feature:auth:checkDebugAarMetadata
 > Task :feature:auth:extractDebugAnnotations
 > Task :feature:auth:extractDeepLinksForAarDebug FROM-CACHE
 > Task :feature:auth:mergeDebugGeneratedProguardFiles
 > Task :feature:auth:mergeDebugConsumerProguardFiles
 > Task :feature:auth:prepareDebugArtProfile
-> Task :feature:auth:checkDebugAarMetadata
 > Task :feature:auth:prepareLintJarForPublish
+> Task :feature:auth:copyDebugJniLibsProjectAndLocalJars
 > Task :feature:auth:mergeDebugJavaResource
 > Task :feature:auth:syncDebugLibJars
 > Task :feature:auth:bundleDebugAar
 > Task :feature:auth:assembleDebug
 > Task :feature:details:stripDebugDebugSymbols NO-SOURCE
-> Task :feature:details:copyDebugJniLibsProjectAndLocalJars
+> Task :feature:details:checkDebugAarMetadata
 > Task :feature:details:extractDebugAnnotations
 > Task :feature:details:extractDeepLinksForAarDebug FROM-CACHE
 > Task :feature:details:mergeDebugGeneratedProguardFiles
 > Task :feature:details:mergeDebugConsumerProguardFiles
 > Task :feature:details:prepareDebugArtProfile
-> Task :feature:details:checkDebugAarMetadata
 > Task :feature:details:prepareLintJarForPublish
+> Task :feature:details:copyDebugJniLibsProjectAndLocalJars
 > Task :feature:details:mergeDebugJavaResource
 > Task :feature:details:syncDebugLibJars
 > Task :feature:details:bundleDebugAar
@@ -741,12 +752,6 @@ w: file:///home/runner/work/Velora/Velora/feature/settings/src/main/java/com/vel
 > Task :feature:home:checkDebugAarMetadata
 > Task :feature:home:stripDebugDebugSymbols NO-SOURCE
 > Task :feature:home:copyDebugJniLibsProjectAndLocalJars
-> Task :feature:home:extractDebugAnnotations
-> Task :feature:home:extractDeepLinksForAarDebug FROM-CACHE
-> Task :feature:home:mergeDebugGeneratedProguardFiles
-> Task :feature:home:mergeDebugConsumerProguardFiles
-> Task :feature:home:prepareDebugArtProfile
-> Task :feature:home:prepareLintJarForPublish
 > Task :feature:downloads:stripDebugDebugSymbols NO-SOURCE
 > Task :feature:downloads:checkDebugAarMetadata
 > Task :feature:downloads:extractDebugAnnotations
@@ -755,82 +760,88 @@ w: file:///home/runner/work/Velora/Velora/feature/settings/src/main/java/com/vel
 > Task :feature:downloads:mergeDebugConsumerProguardFiles
 > Task :feature:downloads:prepareDebugArtProfile
 > Task :feature:downloads:copyDebugJniLibsProjectAndLocalJars
+> Task :feature:downloads:prepareLintJarForPublish
+> Task :feature:home:extractDebugAnnotations
+> Task :feature:home:extractDeepLinksForAarDebug FROM-CACHE
+> Task :feature:home:mergeDebugGeneratedProguardFiles
+> Task :feature:home:mergeDebugConsumerProguardFiles
+> Task :feature:home:prepareDebugArtProfile
 > Task :feature:downloads:mergeDebugJavaResource
 > Task :feature:downloads:syncDebugLibJars
-> Task :feature:downloads:prepareLintJarForPublish
 > Task :feature:downloads:bundleDebugAar
 > Task :feature:downloads:assembleDebug
+> Task :feature:home:prepareLintJarForPublish
 > Task :feature:home:mergeDebugJavaResource
 > Task :feature:home:syncDebugLibJars
 > Task :feature:home:bundleDebugAar
 > Task :feature:home:assembleDebug
 > Task :feature:mylist:stripDebugDebugSymbols NO-SOURCE
-> Task :feature:mylist:checkDebugAarMetadata
+> Task :feature:mylist:copyDebugJniLibsProjectAndLocalJars
 > Task :feature:mylist:extractDebugAnnotations
 > Task :feature:mylist:extractDeepLinksForAarDebug FROM-CACHE
 > Task :feature:mylist:mergeDebugGeneratedProguardFiles
 > Task :feature:mylist:mergeDebugConsumerProguardFiles
 > Task :feature:mylist:prepareDebugArtProfile
+> Task :feature:mylist:checkDebugAarMetadata
 > Task :feature:mylist:prepareLintJarForPublish
-> Task :feature:mylist:copyDebugJniLibsProjectAndLocalJars
 > Task :feature:mylist:mergeDebugJavaResource
 > Task :feature:mylist:syncDebugLibJars
 > Task :feature:mylist:bundleDebugAar
 > Task :feature:mylist:assembleDebug
 > Task :feature:notifications:stripDebugDebugSymbols NO-SOURCE
-> Task :feature:notifications:checkDebugAarMetadata
+> Task :feature:notifications:copyDebugJniLibsProjectAndLocalJars
 > Task :feature:notifications:extractDebugAnnotations
 > Task :feature:notifications:extractDeepLinksForAarDebug FROM-CACHE
 > Task :feature:notifications:mergeDebugGeneratedProguardFiles
 > Task :feature:notifications:mergeDebugConsumerProguardFiles
 > Task :feature:notifications:prepareDebugArtProfile
-> Task :feature:notifications:copyDebugJniLibsProjectAndLocalJars
+> Task :feature:notifications:checkDebugAarMetadata
 > Task :feature:notifications:prepareLintJarForPublish
 > Task :feature:notifications:mergeDebugJavaResource
 > Task :feature:notifications:syncDebugLibJars
 > Task :feature:notifications:bundleDebugAar
 > Task :feature:notifications:assembleDebug
 > Task :feature:player:stripDebugDebugSymbols NO-SOURCE
-> Task :feature:player:copyDebugJniLibsProjectAndLocalJars
+> Task :feature:player:checkDebugAarMetadata
 > Task :feature:player:extractDebugAnnotations
 > Task :feature:player:extractDeepLinksForAarDebug FROM-CACHE
 > Task :feature:player:mergeDebugGeneratedProguardFiles
 > Task :feature:player:mergeDebugConsumerProguardFiles
 > Task :feature:player:prepareDebugArtProfile
-> Task :feature:player:checkDebugAarMetadata
 > Task :feature:player:prepareLintJarForPublish
+> Task :feature:player:copyDebugJniLibsProjectAndLocalJars
+> Task :feature:profiles:checkDebugAarMetadata
+> Task :feature:profiles:stripDebugDebugSymbols NO-SOURCE
 > Task :feature:player:mergeDebugJavaResource
 > Task :feature:player:syncDebugLibJars
 > Task :feature:player:bundleDebugAar
 > Task :feature:player:assembleDebug
-> Task :feature:profiles:stripDebugDebugSymbols NO-SOURCE
-> Task :feature:profiles:copyDebugJniLibsProjectAndLocalJars
 > Task :feature:profiles:extractDebugAnnotations
 > Task :feature:profiles:extractDeepLinksForAarDebug FROM-CACHE
 > Task :feature:profiles:mergeDebugGeneratedProguardFiles
 > Task :feature:profiles:mergeDebugConsumerProguardFiles
 > Task :feature:profiles:prepareDebugArtProfile
-> Task :feature:profiles:checkDebugAarMetadata
 > Task :feature:profiles:prepareLintJarForPublish
+> Task :feature:profiles:copyDebugJniLibsProjectAndLocalJars
 > Task :feature:profiles:mergeDebugJavaResource
 > Task :feature:profiles:syncDebugLibJars
 > Task :feature:profiles:bundleDebugAar
 > Task :feature:profiles:assembleDebug
 > Task :feature:search:stripDebugDebugSymbols NO-SOURCE
-> Task :feature:search:copyDebugJniLibsProjectAndLocalJars
+> Task :feature:search:checkDebugAarMetadata
 > Task :feature:search:extractDebugAnnotations
 > Task :feature:search:extractDeepLinksForAarDebug FROM-CACHE
 > Task :feature:search:mergeDebugGeneratedProguardFiles
 > Task :feature:search:mergeDebugConsumerProguardFiles
 > Task :feature:search:prepareDebugArtProfile
-> Task :feature:search:checkDebugAarMetadata
+> Task :feature:search:copyDebugJniLibsProjectAndLocalJars
 > Task :feature:search:prepareLintJarForPublish
+> Task :feature:settings:checkDebugAarMetadata
+> Task :feature:settings:stripDebugDebugSymbols NO-SOURCE
 > Task :feature:search:mergeDebugJavaResource
 > Task :feature:search:syncDebugLibJars
 > Task :feature:search:bundleDebugAar
 > Task :feature:search:assembleDebug
-> Task :feature:settings:stripDebugDebugSymbols NO-SOURCE
-> Task :feature:settings:checkDebugAarMetadata
 > Task :feature:settings:extractDebugAnnotations
 > Task :feature:settings:extractDeepLinksForAarDebug FROM-CACHE
 > Task :feature:settings:mergeDebugGeneratedProguardFiles
@@ -843,46 +854,32 @@ w: file:///home/runner/work/Velora/Velora/feature/settings/src/main/java/com/vel
 > Task :feature:settings:bundleDebugAar
 > Task :feature:settings:assembleDebug
 > Task :feature:splash:stripDebugDebugSymbols NO-SOURCE
-> Task :feature:splash:copyDebugJniLibsProjectAndLocalJars
+> Task :feature:splash:checkDebugAarMetadata
 > Task :feature:splash:extractDebugAnnotations
 > Task :feature:splash:extractDeepLinksForAarDebug FROM-CACHE
 > Task :feature:splash:mergeDebugGeneratedProguardFiles
 > Task :feature:splash:mergeDebugConsumerProguardFiles
 > Task :feature:splash:prepareDebugArtProfile
-> Task :feature:splash:checkDebugAarMetadata
 > Task :feature:splash:prepareLintJarForPublish
+> Task :feature:splash:copyDebugJniLibsProjectAndLocalJars
 > Task :feature:splash:mergeDebugJavaResource
 > Task :feature:splash:syncDebugLibJars
 > Task :feature:splash:bundleDebugAar
 > Task :feature:splash:assembleDebug
-> Task :core:designsystem:checkDebugAarMetadata
-> Task :core:designsystem:stripDebugDebugSymbols NO-SOURCE
-> Task :core:designsystem:copyDebugJniLibsProjectAndLocalJars
-> Task :core:designsystem:extractDebugAnnotations
-> Task :core:designsystem:extractDeepLinksForAarDebug FROM-CACHE
-> Task :core:designsystem:mergeDebugGeneratedProguardFiles
-> Task :core:designsystem:mergeDebugConsumerProguardFiles
-> Task :core:designsystem:prepareDebugArtProfile
-> Task :core:designsystem:prepareLintJarForPublish
-> Task :core:designsystem:mergeDebugJavaResource
-> Task :core:designsystem:syncDebugLibJars
-> Task :core:designsystem:bundleDebugAar
 > Task :app:mergeDebugJniLibFolders
-> Task :app:mergeLibDexDebug
-> Task :core:designsystem:assembleDebug
 > Task :app:mergeDebugNativeLibs
-> Task :app:validateSigningDebug
-> Task :app:writeDebugAppMetadata
-> Task :app:writeDebugSigningConfigVersions
 
 > Task :app:stripDebugDebugSymbols
 Unable to strip the following libraries, packaging them as they are: libandroidx.graphics.path.so, libdatastore_shared_counter.so. Run with --info option to learn more.
 
-> Task :app:kspDebugKotlin
+> Task :app:mergeLibDexDebug
 
 > Task :app:compileDebugKotlin
 w: file:///home/runner/work/Velora/Velora/app/src/main/java/com/velora/app/ui/VeloraRoot.kt:88:34 'fun <reified VM : ViewModel> hiltViewModel(viewModelStoreOwner: ViewModelStoreOwner = ..., key: String? = ...): VM' is deprecated. Moved to package: androidx.hilt.lifecycle.viewmodel.compose.
 
+> Task :app:validateSigningDebug
+> Task :app:writeDebugAppMetadata
+> Task :app:writeDebugSigningConfigVersions
 > Task :app:compileDebugJavaWithJavac
 > Task :app:hiltAggregateDepsDebug
 > Task :app:hiltJavaCompileDebug
@@ -895,7 +892,7 @@ w: file:///home/runner/work/Velora/Velora/app/src/main/java/com/velora/app/ui/Ve
 > Task :app:packageDebug
 > Task :app:createDebugApkListingFileRedirect
 > Task :app:assembleDebug
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_4-1798065026194.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_4-1798065381950.json
 
-BUILD SUCCESSFUL in 3m 46s
-628 actionable tasks: 511 executed, 117 from cache
+BUILD SUCCESSFUL in 3m 28s
+628 actionable tasks: 508 executed, 120 from cache
