@@ -1,3 +1,8 @@
+// Explicit import: inside a Gradle Kotlin DSL build script the name `java`
+// resolves to the JavaPluginExtension accessor, which shadows the `java`
+// package. Importing the type directly is what makes this compile.
+import java.util.Properties
+
 plugins {
     alias(libs.plugins.android.library)
     alias(libs.plugins.kotlin.android)
@@ -8,7 +13,7 @@ plugins {
 
 // Supabase project config comes from local.properties (git-ignored) with
 // safe defaults so the project builds before the backend is set up.
-val localProps = java.util.Properties().apply {
+val localProps = Properties().apply {
     val f = rootProject.file("local.properties")
     if (f.exists()) f.inputStream().use { load(it) }
 }
