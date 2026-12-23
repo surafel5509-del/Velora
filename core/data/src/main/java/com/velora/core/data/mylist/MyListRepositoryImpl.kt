@@ -235,7 +235,7 @@ class MyListRepositoryImpl @Inject constructor(
         if (!config.isConfigured) return
         val userId = sessionManager.currentUserId() ?: return
         runCatching {
-            sessionManager.validAccessToken() ?: return
+            sessionManager.validAccessToken() ?: return@runCatching
             restApi.upsertMyListItem(body = item.toStored().toRow(userId))
         }
     }
@@ -244,7 +244,7 @@ class MyListRepositoryImpl @Inject constructor(
         if (!config.isConfigured) return
         val userId = sessionManager.currentUserId() ?: return
         runCatching {
-            sessionManager.validAccessToken() ?: return
+            sessionManager.validAccessToken() ?: return@runCatching
             restApi.deleteMyListItem(
                 userIdFilter = "eq.$userId",
                 tmdbIdFilter = "eq.${item.tmdbId}",

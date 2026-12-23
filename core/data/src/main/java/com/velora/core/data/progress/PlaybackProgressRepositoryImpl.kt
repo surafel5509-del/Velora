@@ -166,8 +166,10 @@ class PlaybackProgressRepositoryImpl @Inject constructor(
         val userId = sessionManager.currentUserId() ?: return
         val parsed = splitMediaId(progress.mediaId) ?: return
         runCatching {
-            sessionManager.validAccessToken() ?: return
-            restApi.upsertWatchProgress(progress.toRow(userId, parsed.first, parsed.second))
+            sessionManager.validAccessToken() ?: return@runCatching
+            restApi.upsertWatchProgress(
+                body = progress.toRow(userId, parsed.first, parsed.second),
+            )
         }
     }
 
@@ -176,7 +178,7 @@ class PlaybackProgressRepositoryImpl @Inject constructor(
         val userId = sessionManager.currentUserId() ?: return
         val parsed = splitMediaId(mediaId) ?: return
         runCatching {
-            sessionManager.validAccessToken() ?: return
+            sessionManager.validAccessToken() ?: return@runCatching
             restApi.deleteWatchProgress(
                 userIdFilter = "eq.$userId",
                 tmdbIdFilter = "eq.${parsed.first}",

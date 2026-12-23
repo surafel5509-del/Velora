@@ -125,7 +125,12 @@ class SupabaseCatalogDataSource @Inject constructor(
             .filter { item -> filters.genreIds.isEmpty() || item.genres.any { it.id in filters.genreIds } }
             .filter { item -> matchesYear(item, filters) }
             .filter { item -> filters.language == null || item.language == filters.language }
-            .filter { item -> filters.minRating == null || item.rating >= filters.minRating }
+            .filter { item ->
+                // Captured into a local: `minRating` is a public property of
+                // another module, so Kotlin will not smart-cast it here.
+                val minimum = filters.minRating
+                minimum == null || item.rating >= minimum
+            }
     }
 
     override suspend fun details(mediaId: String): MediaDetails? = guarded {
@@ -160,8 +165,12 @@ class SupabaseCatalogDataSource @Inject constructor(
 
     private fun matchesYear(item: MediaItem, filters: SearchFilters): Boolean {
         val year = item.releaseDate?.take(4)?.toIntOrNull()
-        val minOk = filters.minYear == null || (year != null && year >= filters.minYear)
-        val maxOk = filters.maxYear == null || (year != null && year <= filters.maxYear)
+        // Locals rather than direct reads: these are public properties of
+        // another module, so they cannot be smart-cast in place.
+        val minYear = filters.minYear
+        val maxYear = filters.maxYear
+        val minOk = minYear == null || (year != null && year >= minYear)
+        val maxOk = maxYear == null || (year != null && year <= maxYear)
         return minOk && maxOk
     }
 

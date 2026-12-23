@@ -104,7 +104,7 @@ class NotificationRepositoryImpl @Inject constructor(
             if (!config.isConfigured) return@withContext
             val userId = sessionManager.currentUserId() ?: return@withContext
             runCatching {
-                sessionManager.validAccessToken() ?: return
+                sessionManager.validAccessToken() ?: return@runCatching
                 restApi.markNotificationRead(
                     idFilter = "eq.$notificationId",
                     userIdFilter = "eq.$userId",
@@ -122,7 +122,7 @@ class NotificationRepositoryImpl @Inject constructor(
             if (!config.isConfigured) return@withContext
             val userId = sessionManager.currentUserId() ?: return@withContext
             runCatching {
-                sessionManager.validAccessToken() ?: return
+                sessionManager.validAccessToken() ?: return@runCatching
                 restApi.markAllNotificationsRead(
                     userIdFilter = "eq.$userId",
                     body = NotificationRowDto(isRead = true),
@@ -138,7 +138,7 @@ class NotificationRepositoryImpl @Inject constructor(
             if (!config.isConfigured) return@withContext
             val userId = sessionManager.currentUserId() ?: return@withContext
             runCatching {
-                sessionManager.validAccessToken() ?: return
+                sessionManager.validAccessToken() ?: return@runCatching
                 restApi.deleteNotification(idFilter = "eq.$notificationId", userIdFilter = "eq.$userId")
             }
         }

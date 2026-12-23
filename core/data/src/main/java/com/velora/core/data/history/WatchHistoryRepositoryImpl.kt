@@ -88,17 +88,20 @@ class WatchHistoryRepositoryImpl @Inject constructor(
         }
     }
 
-    override suspend fun remove(key: String) {
+    override suspend fun remove(entryKey: String) {
         withContext(dispatchers.io) {
+            // `entryKey` is the playback key of one title; `key` is the
+            // Preferences.Key this repository stores its list under, so the
+            // two must not share a name.
             val items = decode(context.watchHistoryDataStore.data.first()[key]).toMutableList()
-            val removed = items.firstOrNull { it.keyOf() == key }
-            items.removeAll { it.keyOf() == key }
+            val removed = items.firstOrNull { it.keyOf() == entryKey }
+            items.removeAll { it.keyOf() == entryKey }
             save(items)
 
             if (!config.isConfigured || removed == null) return@withContext
             val userId = sessionManager.currentUserId() ?: return@withContext
             runCatching {
-                sessionManager.validAccessToken() ?: return
+                sessionManager.validAccessToken() ?: return@runCatching
                 restApi.deleteWatchHistory(
                     userIdFilter = "eq.$userId",
                     tmdbIdFilter = "eq.${removed.tmdbId}",
@@ -164,7 +167,7 @@ class WatchHistoryRepositoryImpl @Inject constructor(
         if (!config.isConfigured) return
         val userId = sessionManager.currentUserId() ?: return
         runCatching {
-            sessionManager.validAccessToken() ?: return
+            sessionManager.validAccessToken() ?: return@runCatching
             restApi.insertWatchHistory(entry.toRow(userId))
         }
     }

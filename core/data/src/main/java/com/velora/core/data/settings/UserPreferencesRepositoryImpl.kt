@@ -56,10 +56,10 @@ class UserPreferencesRepositoryImpl @Inject constructor(
     private val subtitlesKey = booleanPreferencesKey("subtitles_enabled")
 
     override fun observe(): Flow<UserPreferences> =
-        context.preferencesDataStore.data.map { it.toPreferences() }
+        context.preferencesDataStore.data.map { it.toUserPreferences() }
 
     override suspend fun current(): UserPreferences =
-        context.preferencesDataStore.data.first().toPreferences()
+        context.preferencesDataStore.data.first().toUserPreferences()
 
     override suspend fun update(
         transform: (UserPreferences) -> UserPreferences,
@@ -111,7 +111,7 @@ class UserPreferencesRepositoryImpl @Inject constructor(
         if (!config.isConfigured) return
         val userId = sessionManager.currentUserId() ?: return
         runCatching {
-            sessionManager.validAccessToken() ?: return
+            sessionManager.validAccessToken() ?: return@runCatching
             restApi.upsertPreferences(
                 body = UserPreferencesRowDto(
                     userId = userId,
@@ -127,7 +127,7 @@ class UserPreferencesRepositoryImpl @Inject constructor(
         }
     }
 
-    private fun Preferences.toPreferences(): UserPreferences {
+    private fun Preferences.toUserPreferences(): UserPreferences {
         val defaults = UserPreferences()
         return UserPreferences(
             language = this[languageKey] ?: defaults.language,
