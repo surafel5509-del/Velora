@@ -68,7 +68,7 @@ docs/                 Build guide, Supabase setup, player security
 | 4 | Supabase backend, auth, profiles + parental PIN, My List sync, settings, account deletion | ✅ Done |
 | 5 | Downloads, notifications, watch-history sync, Realtime | ✅ Done |
 | 6 | Admin panel (Next.js) | ✅ Done |
-| CI | GitHub Actions — builds and tests the APK, builds the admin panel | ✅ Done |
+| CI | GitHub Actions — builds and tests the APK, builds the admin panel | ✅ Passing |
 | 7 | Device testing, optimisation, Play Store release | Next |
 
 ## Building in CI
@@ -85,6 +85,11 @@ No secrets are needed. Add two repository **variables** (Settings → Secrets an
 variables → Actions → Variables) if you want the CI APK pre-wired to your
 backend: `SUPABASE_URL` and `SUPABASE_ANON_KEY`. Without them the build still
 succeeds and the app shows its "connect your backend" screens.
+
+Both workflows are green. A green **Android** run proves, on a clean GitHub
+runner with no pre-existing state: the project configures and syncs, all 18
+modules compile, Hilt/KSP code generation succeeds, the unit tests pass, lint
+is clean, and both a debug APK and a release APK are produced and uploaded.
 
 ## Security & legal
 

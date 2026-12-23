@@ -25,3 +25,7 @@ supabase/.temp/
 node_modules/
 .next/
 out/
+
+# Written by the Android workflow ONLY when a build fails, so the Gradle log can
+# be read from the branch. Committed with `git add -f`; deleted again once green.
+ci-logs/

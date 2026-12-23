@@ -297,6 +297,24 @@ If the variables are not set, the build still succeeds and the APK shows the
 "connect your backend" screens, which is the correct behaviour for an
 unconfigured build.
 
+### What a green Android run actually proves
+
+Both jobs — **Build, test and lint** and **Build release APK** — pass on GitHub.
+That means, from a clean checkout on a hosted runner: Gradle 8.13 configures all
+18 modules, Kotlin 2.2.20 compiles 154 files, KSP/Hilt generates its components,
+the unit tests pass with no failures, `lintDebug` reports no errors, and two
+installable artefacts are uploaded — `velora-debug-apk` and `velora-release-apk`.
+
+### If CI goes red
+
+The workflow writes every Gradle invocation to `build-logs/`, and on failure a
+**Publish the Gradle log to the branch** step commits them to `ci-logs/`
+alongside `errors.txt`, a digest that pulls out the failed tasks, the compiler
+and KSP errors, the "What went wrong" section and the failing test names. That
+makes a red build diagnosable with `git fetch && git reset --hard` even where
+Actions log downloads are unavailable. The step only runs on failure, and
+`ci-logs/` is git-ignored and deleted from the branch once the build is green.
+
 ### Still to come (by plan)
 
 Phase 7 is device testing, optimisation (baseline profiles, cold-start
@@ -366,7 +384,30 @@ signing configuration.
   History to trigger a manual sync.
 - **The GitHub Actions build fails on the first run** — that run is also the
   first full compile of the project, so read the Gradle log: any compile error
-  is reported with a file and line. Fix, push, and it rebuilds.
+  is reported with a file and line. Fix, push, and it rebuilds. On failure the
+  log is also committed to `ci-logs/` in the branch, with `ci-logs/errors.txt`
+  summarising it.
+- **`Invalid catalog definition: alias '…' is a reserved name`** — a version
+  catalog alias may not contain the words `class`, `convention` or `extensions`.
+  `compose-material3-window-size-class` had to become
+  `compose-material3-windowsize`.
+- **`Unresolved reference: util` in a `build.gradle.kts`** — inside a Kotlin DSL
+  build script the bare name `java` is the Java plugin's extension accessor and
+  shadows the `java` package. Add `import java.util.Properties` at the top and
+  use `Properties()` rather than `java.util.Properties()`.
+- **`KSTypeArgument.type should not have been null … STAR null` from every
+  `kspDebugKotlin` task** — KSP 2 (any version whose string ends `-2.x.y`) is not
+  supported by Dagger/Hilt before 2.52. Keep `hilt` in step with `ksp` in
+  `gradle/libs.versions.toml`; the values are commented there.
+- **`Smart cast to '…' is impossible, because '…' is a public API property
+  declared in different module`** — Kotlin will not smart-cast a `val` declared
+  in another Gradle module, even a `data class` property. Copy it into a local
+  first: `val overview = episode.overview; if (!overview.isNullOrBlank()) …`.
+- **`'return' is prohibited here`** — a bare `return` inside `withContext { }` or
+  any other non-inline lambda does not compile. Label it: `return@runCatching`.
+- **A CI step reports ✓ but nothing happened** — a step that pushes needs
+  `permissions: contents: write` on its job, otherwise GitHub silently refuses
+  the push and the step still shows a tick.
 - **Shared-element transition fails to compile** — it is isolated in
   `app/src/main/java/com/velora/app/ui/VeloraRoot.kt`. Delete the
   `SharedTransitionLayout` wrapper and return `{ Modifier }` from

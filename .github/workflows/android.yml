@@ -144,9 +144,11 @@ jobs:
             done < /tmp/failure.txt
           fi
 
-      # Publish the failure log into the branch itself so it can be read with a
-      # plain `git pull` from anywhere, including environments where Actions log
-      # and artifact downloads are blocked. Removed once the build is green.
+      # Publish the failure log into the branch itself, so a red build can be
+      # diagnosed with a plain `git fetch && git reset --hard` even from an
+      # environment where Actions log and artifact downloads are blocked. It only
+      # runs when something has already failed, and the ci-logs/ directory it
+      # creates is deleted from the branch once the build is green again.
       - name: Publish the Gradle log to the branch
         if: failure()
         run: |

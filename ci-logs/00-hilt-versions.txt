@@ -1,1 +1,0 @@
-available hilt-android versions (last 12):
