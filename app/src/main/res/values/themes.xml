@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- System splash (AndroidX SplashScreen API) shown before Compose takes over. -->
+    <style name="Theme.Velora.Starting" parent="Theme.SplashScreen">
+        <item name="windowSplashScreenBackground">@color/velora_background</item>
+        <item name="windowSplashScreenAnimatedIcon">@drawable/ic_velora_logo</item>
+        <item name="windowSplashScreenIconBackgroundColor">@android:color/transparent</item>
+        <item name="postSplashScreenTheme">@style/Theme.Velora</item>
+    </style>
+
+    <!-- Base activity theme. Compose draws the UI; this only sets the window chrome. -->
+    <style name="Theme.Velora" parent="android:Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@color/velora_background</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:windowLightNavigationBar">false</item>
+    </style>
+</resources>

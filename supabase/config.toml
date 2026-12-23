@@ -1,0 +1,42 @@
+# Velora — Supabase CLI config.
+# Docs: https://supabase.com/docs/reference/cli/config
+project_id = "velora"
+
+[api]
+port = 54321
+schemas = ["public", "graphql_public"]
+extra_search_path = ["public", "extensions"]
+max_rows = 1000
+
+[db]
+port = 54322
+major_version = 15
+
+[auth]
+site_url = "https://velora.app"
+additional_redirect_urls = [
+  "velora://login-callback",
+  "velora://auth-callback",
+  "https://velora.app/auth/callback",
+]
+enable_signup = true
+
+[storage]
+enabled = true
+
+# Edge Functions. All require a valid JWT except `notifications`, which is
+# called with the service role key (checked inside the function).
+[functions.tmdb-proxy]
+verify_jwt = true
+
+[functions.framextv-proxy]
+verify_jwt = true
+
+[functions.stream-url]
+verify_jwt = true
+
+[functions.delete-account]
+verify_jwt = true
+
+[functions.notifications]
+verify_jwt = false

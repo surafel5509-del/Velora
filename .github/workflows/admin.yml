@@ -1,0 +1,82 @@
+name: Admin panel
+
+# Type-checks and builds the Next.js admin panel, so a broken change to the
+# back office never reaches main. No Supabase credentials are needed: every
+# admin page is server-rendered on demand, so `next build` does not query the
+# database.
+
+on:
+  push:
+    branches: ["**"]
+    paths:
+      - "admin/**"
+      - ".github/workflows/admin.yml"
+  pull_request:
+    paths:
+      - "admin/**"
+      - ".github/workflows/admin.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: admin-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: Typecheck and build
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    defaults:
+      run:
+        working-directory: admin
+
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: npm
+          cache-dependency-path: admin/package-lock.json
+
+      - name: Install dependencies
+        run: npm ci --no-audit --no-fund
+
+      - name: Type-check
+        run: npm run typecheck
+
+      - name: Build
+        run: npm run build
+
+      - name: Smoke-test the health endpoint
+        run: |
+          npm start &
+          SERVER_PID=$!
+          for i in $(seq 1 30); do
+            if curl -fsS http://127.0.0.1:3100/api/health > /tmp/health.json 2>/dev/null; then
+              break
+            fi
+            sleep 1
+          done
+          echo "### Admin health check" >> "$GITHUB_STEP_SUMMARY"
+          echo '```json' >> "$GITHUB_STEP_SUMMARY"
+          cat /tmp/health.json >> "$GITHUB_STEP_SUMMARY"
+          echo '```' >> "$GITHUB_STEP_SUMMARY"
+          grep -q '"service":"velora-admin"' /tmp/health.json
+          curl -fsS -o /dev/null -w "login page: HTTP %{http_code}\n" http://127.0.0.1:3100/login
+          kill "$SERVER_PID" || true
+
+      - name: Upload the build output
+        if: success()
+        uses: actions/upload-artifact@v4
+        with:
+          name: velora-admin-build
+          path: admin/.next
+          if-no-files-found: warn
+          retention-days: 7

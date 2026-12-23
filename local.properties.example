@@ -1,0 +1,15 @@
+# Copy this file to local.properties and fill in your Supabase project values.
+#
+#   cp local.properties.example local.properties
+#
+# local.properties is git-ignored — never commit real keys, and never paste
+# them into a chat or an issue.
+#
+# Project Settings -> API in your Supabase dashboard:
+#   Project URL  -> SUPABASE_URL
+#   anon public  -> SUPABASE_ANON_KEY   (publishable by design; RLS protects data)
+#
+# Leave these empty and the app still builds and runs: every screen that needs
+# the backend shows a "connect your backend" state with the setup steps.
+SUPABASE_URL=
+SUPABASE_ANON_KEY=

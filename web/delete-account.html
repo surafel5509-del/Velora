@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Velora — Request account deletion</title>
+  <meta name="description" content="Request deletion of your Velora account and all associated data." />
+  <style>
+    :root {
+      --bg: #0B0B12;
+      --surface: #15151F;
+      --primary: #7C4DFF;
+      --accent: #FFB547;
+      --text: #F5F5FA;
+      --muted: #A0A0B2;
+      --error: #FF5470;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: radial-gradient(1200px 600px at 50% -10%, #1B1B2E, var(--bg));
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+    .card {
+      width: 100%;
+      max-width: 480px;
+      background: rgba(21, 21, 31, 0.6);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 16px;
+      padding: 32px 28px;
+    }
+    .mark {
+      width: 56px; height: 56px;
+      display: block;
+      margin: 0 auto 16px;
+    }
+    h1 { font-size: 24px; text-align: center; margin-bottom: 8px; }
+    .tagline { text-align: center; color: var(--muted); font-size: 14px; margin-bottom: 24px; }
+    p.explain { color: var(--muted); font-size: 14px; line-height: 1.6; margin-bottom: 20px; }
+    label { display: block; font-size: 13px; color: var(--muted); margin: 16px 0 6px; }
+    input, textarea {
+      width: 100%;
+      background: var(--surface);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 12px;
+      color: var(--text);
+      font-size: 15px;
+      padding: 12px 14px;
+      outline: none;
+    }
+    input:focus, textarea:focus { border-color: var(--primary); }
+    button {
+      width: 100%;
+      margin-top: 24px;
+      padding: 14px;
+      border: none;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--primary), #9D7BFF);
+      color: #fff;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    button:disabled { opacity: 0.6; cursor: default; }
+    .status { margin-top: 16px; font-size: 14px; text-align: center; min-height: 20px; }
+    .status.ok { color: var(--accent); }
+    .status.err { color: var(--error); }
+    .note { margin-top: 20px; font-size: 12px; color: var(--muted); line-height: 1.6; text-align: center; }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <!-- Velora mark: play triangle formed by a beam of light -->
+    <svg class="mark" viewBox="0 0 108 108" aria-hidden="true">
+      <defs>
+        <linearGradient id="g" x1="30" y1="20" x2="85" y2="85" gradientUnits="userSpaceOnUse">
+          <stop offset="0" stop-color="#7C4DFF" />
+          <stop offset="1" stop-color="#FFB547" />
+        </linearGradient>
+      </defs>
+      <path d="M36,35 L36,73 Q36,80 42,76.4 L74,57.6 Q80,54 74,50.4 L42,31.6 Q36,28 36,35 Z" fill="url(#g)" />
+    </svg>
+    <h1>Delete your Velora account</h1>
+    <p class="tagline">Stories that light you up</p>
+    <p class="explain">
+      Velora is completely free — no subscriptions, no billing. If you no longer
+      want an account, submit a deletion request below. We will verify your
+      identity and permanently delete your account, profiles, My List, watch
+      history, watch progress and stored files. This cannot be undone.
+    </p>
+    <form id="form">
+      <label for="email">Account email</label>
+      <input id="email" type="email" required autocomplete="email" placeholder="you@example.com" />
+      <label for="reason">Reason (optional)</label>
+      <textarea id="reason" rows="3" placeholder="Why are you leaving?"></textarea>
+      <button id="submit" type="submit">Submit deletion request</button>
+      <p class="status" id="status"></p>
+    </form>
+    <p class="note">
+      Prefer the app? Open Velora → Settings → Delete account for instant
+      deletion. Requests submitted here are reviewed within 30 days.
+    </p>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script>
+    // Fill in your Supabase project values (anon key is safe to expose;
+    // RLS only allows inserting a deletion request).
+    const SUPABASE_URL = "https://your-project-ref.supabase.co";
+    const SUPABASE_ANON_KEY = "your-anon-key-here";
+
+    const supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+    const form = document.getElementById("form");
+    const status = document.getElementById("status");
+    const submit = document.getElementById("submit");
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      submit.disabled = true;
+      status.textContent = "Submitting…";
+      status.className = "status";
+      const email = document.getElementById("email").value.trim();
+      const reason = document.getElementById("reason").value.trim();
+      const { error } = await supabase
+        .from("deletion_requests")
+        .insert({ email, reason: reason || null });
+      if (error) {
+        status.textContent = "Something went wrong. Please try again or email privacy@velora.app.";
+        status.className = "status err";
+        submit.disabled = false;
+      } else {
+        status.textContent = "Request received. We will verify your identity and delete your account within 30 days.";
+        status.className = "status ok";
+        form.reset();
+        submit.disabled = false;
+      }
+    });
+  </script>
+</body>
+</html>
