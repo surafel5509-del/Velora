@@ -13,10 +13,22 @@ plugins {
 
 // Supabase project config comes from local.properties (git-ignored) with
 // safe defaults so the project builds before the backend is set up.
+//
+// Note the blank check. Properties.getProperty(key, default) only falls back to
+// the default when the key is ABSENT -- a line reading `SUPABASE_URL=` gives an
+// empty string instead, which is exactly what CI writes when the repository
+// variables have not been set. That empty string then reached Retrofit, which
+// throws IllegalArgumentException("Expected URL scheme 'http' or 'https'") while
+// Hilt was still building the object graph, and the app died on launch before
+// it could show its "connect your backend" screen.
 val localProps = Properties().apply {
     val f = rootProject.file("local.properties")
     if (f.exists()) f.inputStream().use { load(it) }
 }
+
+/** The configured value, or [default] when the key is absent *or blank*. */
+fun configured(key: String, default: String): String =
+    localProps.getProperty(key)?.trim()?.takeIf { it.isNotEmpty() } ?: default
 
 android {
     namespace = "com.velora.core.network"
@@ -28,12 +40,12 @@ android {
         buildConfigField(
             "String",
             "SUPABASE_URL",
-            "\"${localProps.getProperty("SUPABASE_URL", "https://placeholder.supabase.co")}\""
+            "\"${configured("SUPABASE_URL", "https://placeholder.supabase.co")}\""
         )
         buildConfigField(
             "String",
             "SUPABASE_ANON_KEY",
-            "\"${localProps.getProperty("SUPABASE_ANON_KEY", "")}\""
+            "\"${configured("SUPABASE_ANON_KEY", "")}\""
         )
     }
 

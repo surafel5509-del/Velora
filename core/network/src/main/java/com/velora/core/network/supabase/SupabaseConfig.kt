@@ -28,26 +28,59 @@ data class SupabaseConfig(
         get() = url.isNotBlank() &&
             anonKey.isNotBlank() &&
             !url.contains("placeholder", ignoreCase = true) &&
-            url.startsWith("https://")
+            hasHttpScheme
+
+    private val hasHttpScheme: Boolean
+        get() = url.startsWith("https://") || url.startsWith("http://")
+
+    /**
+     * A base URL that is always safe to hand to Retrofit.
+     *
+     * Retrofit parses its base URL eagerly and throws
+     * `IllegalArgumentException: Expected URL scheme 'http' or 'https'` for
+     * anything else -- including the empty string, which is what a build with
+     * no Supabase project has. Because Hilt constructs every `@Singleton` while
+     * it assembles the graph, that throw used to kill the app on launch, before
+     * the "connect your backend" screen could ever be shown. `isConfigured` was
+     * already false and every repository already refused to make a call, but
+     * the graph never finished building, so none of that was reachable.
+     *
+     * So when there is no usable project, the clients are built against a
+     * syntactically valid host that is never contacted: every call site checks
+     * [isConfigured] first and returns `backend_not_configured`.
+     */
+    private val safeBase: String
+        get() = if (isConfigured || (url.isNotBlank() && hasHttpScheme)) {
+            url.trimEnd('/')
+        } else {
+            UNCONFIGURED_BASE
+        }
 
     /** `{url}/auth/v1/` */
-    val authBaseUrl: String get() = url.trimEnd('/') + "/auth/v1/"
+    val authBaseUrl: String get() = safeBase + "/auth/v1/"
 
     /** `{url}/rest/v1/` */
-    val restBaseUrl: String get() = url.trimEnd('/') + "/rest/v1/"
+    val restBaseUrl: String get() = safeBase + "/rest/v1/"
 
     /** `{url}/functions/v1/` */
-    val functionsBaseUrl: String get() = url.trimEnd('/') + "/functions/v1/"
+    val functionsBaseUrl: String get() = safeBase + "/functions/v1/"
 
     /** `{url}/auth/v1/authorize?provider=…&redirect_to=…` for OAuth sign-in. */
     fun authorizeUrl(provider: String): String =
-        url.trimEnd('/') +
+        safeBase +
             "/auth/v1/authorize?provider=$provider&redirect_to=" +
             java.net.URLEncoder.encode(redirectUrl, "UTF-8")
 
     companion object {
         /** Deep link Supabase redirects back to after Google sign-in. */
         const val DEFAULT_REDIRECT_URL = "velora://login-callback"
+
+        /**
+         * Reserved-by-RFC-2606 style host used only so the HTTP clients can be
+         * constructed when no project is configured. `.invalid` can never
+         * resolve, and nothing is ever sent to it.
+         */
+        const val UNCONFIGURED_BASE = "https://unconfigured.velora.invalid"
 
         /** Reads the build-time configuration. */
         fun fromBuildConfig(): SupabaseConfig = SupabaseConfig(
