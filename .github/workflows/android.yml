@@ -311,3 +311,129 @@ jobs:
           path: app/build/outputs/apk/release/*.apk
           if-no-files-found: warn
           retention-days: 30
+
+  # ---------------------------------------------------------------------------
+  # Everything above proves the app COMPILES. This job proves it RUNS.
+  #
+  # A debug APK can build perfectly and still die in the first frame -- a bad
+  # theme, a Hilt component that throws on injection, a DataStore created
+  # twice, a vector drawable the platform cannot inflate. None of that is
+  # visible to assembleDebug, to the JVM unit tests, or to lint. So this boots a
+  # real Android emulator, installs the APK, launches MainActivity and captures
+  # logcat. It is the only job that would have caught "it crashes when I open
+  # it".
+  # ---------------------------------------------------------------------------
+  launch-test:
+    name: Launch the app on an emulator
+    runs-on: ubuntu-latest
+    needs: build
+    timeout-minutes: 45
+    permissions:
+      contents: write
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@v5
+
+      - name: Enable KVM for the emulator
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' \
+            | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+          ls -l /dev/kvm
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: 17
+
+      - name: Set up the Gradle wrapper
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Make gradlew executable
+        run: chmod +x gradlew
+
+      - name: Write local.properties
+        run: |
+          {
+            echo "SUPABASE_URL=${{ vars.SUPABASE_URL }}"
+            echo "SUPABASE_ANON_KEY=${{ vars.SUPABASE_ANON_KEY }}"
+          } > local.properties
+
+      - name: Run the launch smoke test on an emulator
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          arch: x86_64
+          target: google_apis
+          profile: pixel_6
+          disable-animations: true
+          emulator-options: -no-snapshot -no-window -no-boot-anim -no-audio -gpu swiftshader_indirect
+          script: |
+            mkdir -p build-logs
+            adb logcat -c || true
+            set -o pipefail
+            ./gradlew :app:connectedDebugAndroidTest \
+              --stacktrace --no-daemon --console=plain 2>&1 | tee build-logs/04-launch-test.log
+            status=$?
+            adb logcat -d -v time > build-logs/05-logcat.txt 2>&1 || true
+            exit $status
+
+      - name: Summarise the launch test
+        if: always()
+        run: |
+          {
+            echo "### Launch smoke test (real emulator)"
+            echo '```'
+            if [ -f build-logs/04-launch-test.log ]; then
+              grep -E "LaunchSmokeTest|INSTRUMENTATION|FATAL|AndroidRuntime|Exception|Tests? on|FAILED|BUILD " \
+                build-logs/04-launch-test.log | tail -60
+            else
+              echo "The launch test produced no log."
+            fi
+            echo '```'
+            echo
+            echo "### Crash lines from logcat"
+            echo '```'
+            if [ -f build-logs/05-logcat.txt ]; then
+              grep -E "FATAL EXCEPTION|AndroidRuntime|Process: com.velora|java\.[a-z.]+Exception|Caused by|at com\.velora" \
+                build-logs/05-logcat.txt | tail -80
+            else
+              echo "No logcat was captured."
+            fi
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Publish the crash log to the branch
+        if: failure()
+        run: |
+          mkdir -p ci-logs
+          for f in build-logs/04-launch-test.log build-logs/05-logcat.txt; do
+            [ -f "$f" ] && cp "$f" "ci-logs/$(basename "$f")" || true
+          done
+          {
+            echo "Launch smoke test failure, run ${{ github.run_id }}"
+            echo
+            echo "==== test log: the interesting lines ===="
+            grep -E "LaunchSmokeTest|INSTRUMENTATION|FATAL|Exception|FAILED|What went wrong|Execution failed" \
+              build-logs/04-launch-test.log 2>/dev/null | head -80
+            echo
+            echo "==== logcat: the crash ===="
+            grep -E "FATAL EXCEPTION|AndroidRuntime|Process: com.velora|Exception|Caused by|at com\.velora|E AndroidRuntime" \
+              build-logs/05-logcat.txt 2>/dev/null | head -120
+          } > ci-logs/launch-crash.txt
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -f ci-logs
+          git commit -q -m "ci: publish the launch-test crash log (run ${{ github.run_id }})" || true
+          git push -q origin "HEAD:${{ github.ref_name }}" || true
+
+      - name: Upload the launch-test logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: velora-launch-test-logs
+          path: build-logs/
+          if-no-files-found: warn
+          retention-days: 14

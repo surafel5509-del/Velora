@@ -10,6 +10,8 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
+import com.velora.app.crash.CrashReportScreen
+import com.velora.app.crash.CrashReporter
 import com.velora.app.ui.VeloraRoot
 import com.velora.core.designsystem.theme.VeloraTheme
 import dagger.hilt.android.AndroidEntryPoint
@@ -36,16 +38,34 @@ class MainActivity : ComponentActivity() {
         enableEdgeToEdge()
         pendingAuthRedirect = intent?.takeIf { it.isAuthRedirect() }?.dataString
 
+        // If the previous run died, show what happened instead of closing
+        // silently again. Clearing it and continuing is always possible, so a
+        // single bad run can never lock someone out of the app.
+        val previousCrash = CrashReporter.lastCrash(this)
+
         setContent {
             // Dark-first: the app defaults to the dark theme.
             var darkTheme by rememberSaveable { mutableStateOf(true) }
+            var crashReport by rememberSaveable { mutableStateOf(previousCrash) }
+
             VeloraTheme(darkTheme = darkTheme) {
-                VeloraRoot(
-                    darkTheme = darkTheme,
-                    onToggleTheme = { darkTheme = !darkTheme },
-                    authRedirectUrl = pendingAuthRedirect,
-                    onAuthRedirectConsumed = { pendingAuthRedirect = null },
-                )
+                val report = crashReport
+                if (report != null) {
+                    CrashReportScreen(
+                        report = report,
+                        onContinue = {
+                            CrashReporter.clear(this@MainActivity)
+                            crashReport = null
+                        },
+                    )
+                } else {
+                    VeloraRoot(
+                        darkTheme = darkTheme,
+                        onToggleTheme = { darkTheme = !darkTheme },
+                        authRedirectUrl = pendingAuthRedirect,
+                        onAuthRedirectConsumed = { pendingAuthRedirect = null },
+                    )
+                }
             }
         }
     }
