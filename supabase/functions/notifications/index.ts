@@ -1,11 +1,11 @@
-// Velora — notifications Edge Function
+// Velora — velora-notifications Edge Function
 //
-// Creates new-release notifications in the `notifications` table (delivered
+// Creates new-release notifications in the `velora_notifications` table (delivered
 // to the app via Realtime + FCM). Called by the admin panel or a cron job
 // with the service role key in the `x-service-key` header.
 //
 // Usage:
-//   POST /functions/v1/notifications
+//   POST /functions/v1/velora-notifications
 //   x-service-key: <SUPABASE_SERVICE_ROLE_KEY>
 //   { "title": "New release", "body": "New episodes are now streaming",
 //     "userIds": ["<uuid>", ...], "data": { "tmdbId": 457332 } }

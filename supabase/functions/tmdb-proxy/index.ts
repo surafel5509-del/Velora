@@ -1,11 +1,11 @@
-// Velora — tmdb-proxy Edge Function
+// Velora — velora-tmdb-proxy Edge Function
 //
 // Securely proxies TMDB API calls so the TMDB API key never ships in the
 // Android app. Only an allowlist of read-only catalog paths is forwarded.
 //
 // Usage:
-//   GET /functions/v1/tmdb-proxy?path=/movie/popular&page=1
-//   GET /functions/v1/tmdb-proxy?path=/search/movie&query=arrival
+//   GET /functions/v1/velora-tmdb-proxy?path=/movie/popular&page=1
+//   GET /functions/v1/velora-tmdb-proxy?path=/search/movie&query=arrival
 //
 // Required secret: TMDB_API_KEY
 

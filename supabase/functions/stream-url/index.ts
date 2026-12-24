@@ -1,11 +1,11 @@
-// Velora — stream-url Edge Function
+// Velora — velora-stream-url Edge Function
 //
 // Generates signed, expiring playback URLs for our own hosted content
 // (Bunny Stream, Mux or Cloudflare Stream). The Android app never sees
 // provider API keys.
 //
 // Usage:
-//   POST /functions/v1/stream-url
+//   POST /functions/v1/velora-stream-url
 //   { "videoId": "abc123", "provider": "bunny" }   // bunny | mux | cloudflare
 //
 // Secrets (only the ones for the provider you use):

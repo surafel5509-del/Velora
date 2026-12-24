@@ -1,13 +1,13 @@
-// Velora — delete-account Edge Function
+// Velora — velora-delete-account Edge Function
 //
 // Permanently deletes the authenticated user's account:
-//   1. Storage files (avatars/{userId}/..., downloads/{userId}/...)
-//   2. Postgres rows (watch_progress, watch_history, my_list,
-//      notifications, user_preferences, profiles)
+//   1. Storage files (velora_avatars/{userId}/..., velora_downloads/{userId}/...)
+//   2. Postgres rows (velora_watch_progress, velora_watch_history, velora_my_list,
+//      velora_notifications, velora_user_preferences, velora_profiles)
 //   3. The Supabase Auth user itself (via the service role)
 //
 // Usage:
-//   POST /functions/v1/delete-account
+//   POST /functions/v1/velora-delete-account
 //   Authorization: Bearer <user JWT>
 //
 // Required secrets: SUPABASE_URL, SUPABASE_ANON_KEY, SUPABASE_SERVICE_ROLE_KEY

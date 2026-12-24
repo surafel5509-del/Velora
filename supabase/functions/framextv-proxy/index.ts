@@ -1,14 +1,14 @@
-// Velora — framextv-proxy Edge Function
+// Velora — velora-framextv-proxy Edge Function
 //
 // Proxies the frameXTV public catalog API (unofficial, community-discovered).
 // These endpoints may change; this proxy isolates the Android app from
 // those changes. Used as a fallback for catalog data.
 //
 // Usage:
-//   GET /functions/v1/framextv-proxy?path=/api/home
-//   GET /functions/v1/framextv-proxy?path=/api/search&q=arrival
-//   GET /functions/v1/framextv-proxy?path=/api/details/457332
-//   GET /functions/v1/framextv-proxy?path=/api/season/457332/1
+//   GET /functions/v1/velora-framextv-proxy?path=/api/home
+//   GET /functions/v1/velora-framextv-proxy?path=/api/search&q=arrival
+//   GET /functions/v1/velora-framextv-proxy?path=/api/details/457332
+//   GET /functions/v1/velora-framextv-proxy?path=/api/season/457332/1
 //
 // Optional secret: FRAMEXTV_API_KEY
 
