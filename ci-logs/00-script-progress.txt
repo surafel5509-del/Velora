@@ -1,0 +1,35 @@
+launch-test.sh started
+pwd: /home/runner/work/Velora/Velora
+ANDROID_HOME: /usr/local/lib/android/sdk
+== adb devices ==
+List of devices attached
+emulator-5554	device
+
+== build props ==
+14
+34
+x86_64
+== package list sanity ==
+package:com.android.systemui.auto_generated_rro_vendor__
+package:com.google.android.providers.media.module
+package:com.google.android.overlay.permissioncontroller
+package:com.google.android.overlay.googlewebview
+package:com.android.calllogbackup
+package:com.android.carrierconfig.auto_generated_rro_vendor__
+package:com.android.systemui.accessibility.accessibilitymenu
+package:com.android.internal.emulation.pixel_3_xl
+package:com.android.providers.contacts
+package:com.android.internal.emulation.pixel_4a
+package:com.android.dreams.basic
+package:com.android.companiondevicemanager
+package:com.android.cts.priv.ctsshim
+package:com.google.android.calendar
+package:com.google.android.networkstack.tethering.emulator
+package:com.google.android.contacts
+package:com.android.mms.service
+package:com.google.android.cellbroadcastreceiver
+package:com.android.providers.downloads
+package:com.android.bluetoothmidiservice
+emulator is up
+gradlew finished with exit code 1
+logcat captured (49301 lines)
