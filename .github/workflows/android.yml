@@ -334,6 +334,11 @@ jobs:
       - name: Check out the repository
         uses: actions/checkout@v5
 
+      - name: Prepare the log directory
+        run: |
+          mkdir -p build-logs
+          echo "prepared on $(uname -a)" > build-logs/00-prepared.txt
+
       - name: Enable KVM for the emulator
         run: |
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' \
@@ -352,14 +357,18 @@ jobs:
         uses: gradle/actions/setup-gradle@v4
 
       - name: Make gradlew executable
-        run: chmod +x gradlew
+        run: chmod +x gradlew .github/scripts/launch-test.sh
 
       - name: Write local.properties
         run: |
+          # Deliberately left blank in the default case: this is the exact
+          # configuration that shipped in the crashing APK, so the smoke test
+          # has to survive it.
           {
             echo "SUPABASE_URL=${{ vars.SUPABASE_URL }}"
             echo "SUPABASE_ANON_KEY=${{ vars.SUPABASE_ANON_KEY }}"
           } > local.properties
+          cat local.properties
 
       - name: Run the launch smoke test on an emulator
         uses: reactivecircus/android-emulator-runner@v2
@@ -369,16 +378,14 @@ jobs:
           target: google_apis
           profile: pixel_6
           disable-animations: true
+          emulator-boot-timeout: 600
           emulator-options: -no-snapshot -no-window -no-boot-anim -no-audio -gpu swiftshader_indirect
-          script: |
-            mkdir -p build-logs
-            adb logcat -c || true
-            set -o pipefail
-            ./gradlew :app:connectedDebugAndroidTest \
-              --stacktrace --no-daemon --console=plain 2>&1 | tee build-logs/04-launch-test.log
-            status=$?
-            adb logcat -d -v time > build-logs/05-logcat.txt 2>&1 || true
-            exit $status
+          # The action executes this with /usr/bin/sh (dash), not bash, so the
+          # script is POSIX sh and lives in the repository where it can be
+          # syntax-checked. Inline bash-isms such as `set -o pipefail` abort it
+          # before it writes anything, which is how the first attempt failed
+          # with an empty log.
+          script: sh .github/scripts/launch-test.sh
 
       - name: Summarise the launch test
         if: always()
@@ -386,18 +393,23 @@ jobs:
           {
             echo "### Launch smoke test (real emulator)"
             echo '```'
+            if [ -f build-logs/00-script-progress.txt ]; then
+              echo "--- script progress ---"
+              cat build-logs/00-script-progress.txt
+            fi
             if [ -f build-logs/04-launch-test.log ]; then
-              grep -E "LaunchSmokeTest|INSTRUMENTATION|FATAL|AndroidRuntime|Exception|Tests? on|FAILED|BUILD " \
+              echo "--- test log: interesting lines ---"
+              grep -E "LaunchSmokeTest|INSTRUMENTATION|FATAL|AndroidRuntime|Exception|Tests? |FAILED|PASSED|BUILD |What went wrong|Execution failed" \
                 build-logs/04-launch-test.log | tail -60
             else
-              echo "The launch test produced no log."
+              echo "The launch test wrote no log."
             fi
             echo '```'
             echo
             echo "### Crash lines from logcat"
             echo '```'
             if [ -f build-logs/05-logcat.txt ]; then
-              grep -E "FATAL EXCEPTION|AndroidRuntime|Process: com.velora|java\.[a-z.]+Exception|Caused by|at com\.velora" \
+              grep -E "FATAL EXCEPTION|AndroidRuntime|Process: com.velora|Exception|Caused by|at com\.velora" \
                 build-logs/05-logcat.txt | tail -80
             else
               echo "No logcat was captured."
@@ -409,20 +421,24 @@ jobs:
         if: failure()
         run: |
           mkdir -p ci-logs
-          for f in build-logs/04-launch-test.log build-logs/05-logcat.txt; do
+          for f in build-logs/*; do
             [ -f "$f" ] && cp "$f" "ci-logs/$(basename "$f")" || true
           done
           {
             echo "Launch smoke test failure, run ${{ github.run_id }}"
             echo
+            echo "==== script progress ===="
+            cat build-logs/00-script-progress.txt 2>/dev/null || echo "(the script never started)"
+            echo
             echo "==== test log: the interesting lines ===="
-            grep -E "LaunchSmokeTest|INSTRUMENTATION|FATAL|Exception|FAILED|What went wrong|Execution failed" \
-              build-logs/04-launch-test.log 2>/dev/null | head -80
+            grep -E "LaunchSmokeTest|INSTRUMENTATION|FATAL|Exception|FAILED|PASSED|What went wrong|Execution failed|Caused by" \
+              build-logs/04-launch-test.log 2>/dev/null | head -80 || echo "(no test log)"
             echo
             echo "==== logcat: the crash ===="
-            grep -E "FATAL EXCEPTION|AndroidRuntime|Process: com.velora|Exception|Caused by|at com\.velora|E AndroidRuntime" \
-              build-logs/05-logcat.txt 2>/dev/null | head -120
+            grep -E "FATAL EXCEPTION|AndroidRuntime|Process: com.velora|Exception|Caused by|at com\.velora" \
+              build-logs/05-logcat.txt 2>/dev/null | head -120 || echo "(no logcat)"
           } > ci-logs/launch-crash.txt
+          cat ci-logs/launch-crash.txt
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -f ci-logs
