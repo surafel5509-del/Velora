@@ -50,4 +50,26 @@ note "gradlew finished with exit code $status"
 adb logcat -d -v time > "$LOGDIR/05-logcat.txt" 2>&1 || true
 note "logcat captured ($(wc -l < "$LOGDIR/05-logcat.txt" 2>/dev/null || echo 0) lines)"
 
+# -- prove the tests really executed ---------------------------------------
+# connectedDebugAndroidTest exits 0 even when it runs no tests at all, so a
+# green tick alone would not prove the app was ever launched. Read the
+# instrumented-test results and fail unless the launch tests actually ran.
+RESULT_XML=$(find app/build/outputs/androidTest-results -name '*.xml' 2>/dev/null | head -1)
+if [ -z "$RESULT_XML" ]; then
+  note "ERROR: no androidTest result XML was produced -- the app was never launched"
+  grep -q "LaunchSmokeTest" "$LOGDIR/04-launch-test.log" || exit 1
+else
+  note "result XML: $RESULT_XML"
+  cp "$RESULT_XML" "$LOGDIR/06-androidTest-result.xml" 2>/dev/null || true
+  TESTS=$(sed -n 's/.*tests="\([0-9]*\)".*/\1/p' "$RESULT_XML" | head -1)
+  FAILURES=$(sed -n 's/.*failures="\([0-9]*\)".*/\1/p' "$RESULT_XML" | head -1)
+  ERRORS=$(sed -n 's/.*errors="\([0-9]*\)".*/\1/p' "$RESULT_XML" | head -1)
+  note "instrumented tests run: ${TESTS:-?}, failures: ${FAILURES:-?}, errors: ${ERRORS:-?}"
+  if [ "${TESTS:-0}" -lt 3 ]; then
+    note "ERROR: expected at least 3 launch tests, saw ${TESTS:-0}"
+    [ "$status" -eq 0 ] && status=1
+  fi
+fi
+
+note "final exit code: $status"
 exit $status
