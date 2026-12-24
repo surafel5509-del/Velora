@@ -303,11 +303,14 @@ jobs:
           if-no-files-found: warn
           retention-days: 14
 
-      - name: Upload the release APK
+      # Unsigned on purpose: the Play Store signing key must not live in CI.
+      # Android refuses to install an unsigned APK, so the artefact name says so
+      # rather than letting someone download it and wonder why it fails.
+      - name: Upload the release APK (unsigned, not installable)
         if: success()
         uses: actions/upload-artifact@v4
         with:
-          name: velora-release-apk
+          name: velora-release-apk-UNSIGNED-not-installable
           path: app/build/outputs/apk/release/*.apk
           if-no-files-found: warn
           retention-days: 30

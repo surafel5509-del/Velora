@@ -75,9 +75,13 @@ docs/                 Build guide, Supabase setup, player security
 
 Every push and pull request runs two workflows:
 
-- **`.github/workflows/android.yml`** — JDK 17, `./gradlew assembleDebug test
-  lintDebug`, then uploads `velora-debug-apk` and the test/lint reports as
-  downloadable artifacts. A second job proves `assembleRelease` compiles.
+- **`.github/workflows/android.yml`** — three jobs. *Build, test and lint* runs
+  JDK 17, `./gradlew assembleDebug test lintDebug` and uploads `Velora-debug.apk`
+  (the installable build) plus the test and lint reports. *Build release APK*
+  proves `assembleRelease` compiles — that artefact is unsigned and is not
+  installable. *Launch the app on an emulator* boots an Android 14 emulator,
+  installs the APK, launches MainActivity and recreates it, failing if the app
+  crashes on startup.
 - **`.github/workflows/admin.yml`** — `npm ci`, type-check, `next build`, then
   starts the panel and smoke-tests `/api/health`.
 
@@ -89,7 +93,12 @@ succeeds and the app shows its "connect your backend" screens.
 Both workflows are green. A green **Android** run proves, on a clean GitHub
 runner with no pre-existing state: the project configures and syncs, all 18
 modules compile, Hilt/KSP code generation succeeds, the unit tests pass, lint
-is clean, and both a debug APK and a release APK are produced and uploaded.
+is clean, **the app installs and starts on a real Android 14 emulator without
+crashing**, and both a debug APK and a release APK are produced and uploaded.
+
+If the app ever does crash, it now reports on itself: an uncaught exception is
+written to the device and shown on the next launch with a copyable stack trace,
+instead of the window simply closing.
 
 ## Security & legal
 

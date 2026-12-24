@@ -274,7 +274,13 @@ you do not need a local Android SDK to get an APK.
 2. Open the **Actions** tab. The **Android** workflow runs automatically:
    JDK 17 → `./gradlew assembleDebug` → `./gradlew test` → `./gradlew lintDebug`.
 3. When it finishes, open the run and download **velora-debug-apk** from the
-   Artifacts section. Unzip it and install `app-debug.apk`.
+   Artifacts section. Unzip it and install `Velora-debug.apk`. That is the
+   installable build.
+
+   The other artefact, `velora-release-apk-UNSIGNED-not-installable`, is built
+   but deliberately **unsigned** — the Play Store signing key must not live in
+   CI — so Android will refuse to install it. It exists to prove the release
+   variant compiles.
 4. Test and lint reports are in the **velora-reports** artifact, and a summary
    of every test suite appears on the run page itself.
 
@@ -299,11 +305,21 @@ unconfigured build.
 
 ### What a green Android run actually proves
 
-Both jobs — **Build, test and lint** and **Build release APK** — pass on GitHub.
-That means, from a clean checkout on a hosted runner: Gradle 8.13 configures all
-18 modules, Kotlin 2.2.20 compiles 154 files, KSP/Hilt generates its components,
-the unit tests pass with no failures, `lintDebug` reports no errors, and two
-installable artefacts are uploaded — `velora-debug-apk` and `velora-release-apk`.
+All three jobs — **Build, test and lint**, **Build release APK** and **Launch the
+app on an emulator** — pass on GitHub. From a clean checkout on a hosted
+runner, with no pre-existing state, that means:
+
+* Gradle 8.13 configures all 18 modules and Kotlin 2.2.20 compiles 155 files.
+* KSP/Hilt generates its components.
+* The JVM unit tests pass with no failures and `lintDebug` reports no errors.
+* The app is **installed on a real Android 14 emulator, launched, left running,
+  and recreated** without crashing — the job fails unless at least three
+  instrumented launch tests actually executed.
+* Both a debug APK and a release APK are produced and uploaded.
+
+That last point is the important one. Compilation alone never proved the app
+could start: the first APK built by CI crashed the moment it was opened, and
+every check was green.
 
 ### If CI goes red
 
@@ -408,6 +424,19 @@ signing configuration.
 - **A CI step reports ✓ but nothing happened** — a step that pushes needs
   `permissions: contents: write` on its job, otherwise GitHub silently refuses
   the push and the step still shows a tick.
+- **The APK builds but crashes the moment it opens** — this happened, and it is
+  the reason the third CI job exists. `local.properties` contained
+  `SUPABASE_URL=` with an empty value, so the build-time default was never
+  applied, `BuildConfig.SUPABASE_URL` was `""`, and Retrofit threw
+  `Expected URL scheme 'http' or 'https'` while Hilt was still assembling the
+  object graph — before any UI could be drawn. `SupabaseConfig` now routes every
+  base URL through a fallback host, so an unconfigured build always starts. If
+  you hit a crash like this again, the app itself will now show you the stack
+  trace on the next launch (see below).
+- **The app shows "Velora closed unexpectedly"** — that screen *is* the crash
+  report. It records the exception, app version, device and Android version.
+  Use **Copy report** to take a copy, and **Continue anyway** to carry using the
+  app; the report is cleared either way.
 - **Shared-element transition fails to compile** — it is isolated in
   `app/src/main/java/com/velora/app/ui/VeloraRoot.kt`. Delete the
   `SharedTransitionLayout` wrapper and return `{ Modifier }` from
