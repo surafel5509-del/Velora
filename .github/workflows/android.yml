@@ -373,6 +373,16 @@ jobs:
           } > local.properties
           cat local.properties
 
+      # The sandbox this project was written in has no outbound network to
+      # supabase.co, so the deployed backend could only be inspected through the
+      # Supabase management API -- deployed, yes, but never actually called. The
+      # runner has internet, so prove here that the catalog really works end to
+      # end. This step FAILS the job if it does not.
+      - name: Verify the deployed backend end to end
+        run: |
+          chmod +x .github/scripts/verify-backend.sh
+          .github/scripts/verify-backend.sh
+
       - name: Run the launch smoke test on an emulator
         uses: reactivecircus/android-emulator-runner@v2
         with:
