@@ -31,7 +31,7 @@ function unwrap<T>(result: { data: T | null; error: { message: string } | null }
 
 export async function listMovies(): Promise<MovieRow[]> {
   const result = await adminClient()
-    .from("movies")
+    .from("velora_movies")
     .select("*")
     .order("created_at", { ascending: false });
   return unwrap<MovieRow[]>(result, []);
@@ -39,20 +39,20 @@ export async function listMovies(): Promise<MovieRow[]> {
 
 export async function listSeries(): Promise<SeriesRow[]> {
   const result = await adminClient()
-    .from("series")
+    .from("velora_series")
     .select("*")
     .order("created_at", { ascending: false });
   return unwrap<SeriesRow[]>(result, []);
 }
 
 export async function getSeries(id: string): Promise<SeriesRow | null> {
-  const result = await adminClient().from("series").select("*").eq("id", id).maybeSingle();
+  const result = await adminClient().from("velora_series").select("*").eq("id", id).maybeSingle();
   return unwrap<SeriesRow | null>(result, null);
 }
 
 export async function listEpisodes(seriesId: string): Promise<EpisodeRow[]> {
   const result = await adminClient()
-    .from("episodes")
+    .from("velora_episodes")
     .select("*")
     .eq("series_id", seriesId)
     .order("season_number", { ascending: true })
@@ -62,7 +62,7 @@ export async function listEpisodes(seriesId: string): Promise<EpisodeRow[]> {
 
 export async function listCategories(): Promise<CategoryRow[]> {
   const result = await adminClient()
-    .from("categories")
+    .from("velora_categories")
     .select("*")
     .order("sort_order", { ascending: true });
   return unwrap<CategoryRow[]>(result, []);
@@ -70,7 +70,7 @@ export async function listCategories(): Promise<CategoryRow[]> {
 
 export async function listBanners(): Promise<BannerRow[]> {
   const result = await adminClient()
-    .from("banners")
+    .from("velora_banners")
     .select("*")
     .order("sort_order", { ascending: true });
   return unwrap<BannerRow[]>(result, []);
@@ -78,7 +78,7 @@ export async function listBanners(): Promise<BannerRow[]> {
 
 export async function listNotifications(limit = 50): Promise<NotificationRow[]> {
   const result = await adminClient()
-    .from("notifications")
+    .from("velora_notifications")
     .select("*")
     .order("created_at", { ascending: false })
     .limit(limit);
@@ -101,7 +101,7 @@ export async function listUsers(limit = 100): Promise<AdminUser[]> {
   const ids = users.map((user) => user.id);
   let profiles: ProfileRow[] = [];
   if (ids.length > 0) {
-    const profileResult = await client.from("profiles").select("*").in("user_id", ids);
+    const profileResult = await client.from("velora_profiles").select("*").in("user_id", ids);
     profiles = unwrap<ProfileRow[]>(profileResult, []);
   }
 
@@ -121,19 +121,19 @@ export async function deleteUserCompletely(userId: string): Promise<void> {
   const client = adminClient();
 
   // Storage first — objects in avatars/<userId>/…
-  const { data: avatarFiles } = await client.storage.from("avatars").list(userId, { limit: 100 });
+  const { data: avatarFiles } = await client.storage.from("velora_avatars").list(userId, { limit: 100 });
   if (avatarFiles && avatarFiles.length > 0) {
-    await client.storage.from("avatars").remove(avatarFiles.map((file) => `${userId}/${file.name}`));
+    await client.storage.from("velora_avatars").remove(avatarFiles.map((file) => `${userId}/${file.name}`));
   }
 
   // Postgres rows. Order matters only for readability; there are no cascades we
   // rely on here.
-  await client.from("my_list").delete().eq("user_id", userId);
-  await client.from("watch_history").delete().eq("user_id", userId);
-  await client.from("watch_progress").delete().eq("user_id", userId);
-  await client.from("user_preferences").delete().eq("user_id", userId);
-  await client.from("notifications").delete().eq("user_id", userId);
-  await client.from("profiles").delete().eq("user_id", userId);
+  await client.from("velora_my_list").delete().eq("user_id", userId);
+  await client.from("velora_watch_history").delete().eq("user_id", userId);
+  await client.from("velora_watch_progress").delete().eq("user_id", userId);
+  await client.from("velora_user_preferences").delete().eq("user_id", userId);
+  await client.from("velora_notifications").delete().eq("user_id", userId);
+  await client.from("velora_profiles").delete().eq("user_id", userId);
 
   const { error } = await client.auth.admin.deleteUser(userId);
   if (error) throw new Error(error.message);
@@ -185,7 +185,7 @@ export async function dashboardStats(): Promise<DashboardStats> {
 
   // Most-watched titles, from watch_progress rows.
   const progressResult = await client
-    .from("watch_progress")
+    .from("velora_watch_progress")
     .select("tmdb_id, media_type")
     .limit(1000);
   const rows = unwrap<Array<{ tmdb_id: number; media_type: string }>>(progressResult, []);

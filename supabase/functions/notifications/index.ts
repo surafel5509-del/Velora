@@ -54,7 +54,7 @@ Deno.serve(async (req: Request) => {
     }))
     : [{ user_id: null, title, body: body ?? null, data: data ?? {} }];
 
-  const { error } = await admin.from("notifications").insert(rows);
+  const { error } = await admin.from("velora_notifications").insert(rows);
   if (error) return json({ error: error.message }, 500);
   return json({ success: true, count: rows.length });
 });

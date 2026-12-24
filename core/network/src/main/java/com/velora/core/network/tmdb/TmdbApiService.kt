@@ -17,47 +17,47 @@ import retrofit2.http.Query
  */
 interface TmdbApiService {
 
-    @GET("tmdb-proxy")
+    @GET("velora-tmdb-proxy")
     suspend fun trending(
         @Query("path") path: String = "/trending/all/week",
         @Query("page") page: Int = 1,
     ): TmdbListResponse
 
-    @GET("tmdb-proxy")
+    @GET("velora-tmdb-proxy")
     suspend fun popularMovies(
         @Query("path") path: String = "/movie/popular",
         @Query("page") page: Int = 1,
     ): TmdbListResponse
 
-    @GET("tmdb-proxy")
+    @GET("velora-tmdb-proxy")
     suspend fun popularSeries(
         @Query("path") path: String = "/tv/popular",
         @Query("page") page: Int = 1,
     ): TmdbListResponse
 
-    @GET("tmdb-proxy")
+    @GET("velora-tmdb-proxy")
     suspend fun discover(
         @Query("path") path: String,
         @Query("page") page: Int = 1,
         @Query("with_genres") genres: String? = null,
     ): TmdbListResponse
 
-    @GET("tmdb-proxy")
+    @GET("velora-tmdb-proxy")
     suspend fun search(
         @Query("path") path: String,
         @Query("query") query: String,
         @Query("page") page: Int = 1,
     ): TmdbListResponse
 
-    @GET("tmdb-proxy")
+    @GET("velora-tmdb-proxy")
     suspend fun movieDetails(@Query("path") path: String): TmdbDetailsDto
 
-    @GET("tmdb-proxy")
+    @GET("velora-tmdb-proxy")
     suspend fun tvDetails(@Query("path") path: String): TmdbDetailsDto
 
-    @GET("tmdb-proxy")
+    @GET("velora-tmdb-proxy")
     suspend fun season(@Query("path") path: String): TmdbSeasonDto
 
-    @GET("tmdb-proxy")
+    @GET("velora-tmdb-proxy")
     suspend fun genres(@Query("path") path: String): TmdbGenresResponse
 }

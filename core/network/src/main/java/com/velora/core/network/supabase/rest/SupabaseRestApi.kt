@@ -30,7 +30,7 @@ interface SupabaseRestApi {
 
     // -- profiles ------------------------------------------------------------
 
-    @GET("profiles")
+    @GET("velora_profiles")
     suspend fun profiles(
         @Query("select") select: String = "*",
         @Query("user_id") userIdFilter: String,
@@ -38,22 +38,22 @@ interface SupabaseRestApi {
     ): List<ProfileRowDto>
 
     @Headers("Prefer: return=representation")
-    @POST("profiles")
+    @POST("velora_profiles")
     suspend fun insertProfile(@Body body: ProfileRowDto): List<ProfileRowDto>
 
     @Headers("Prefer: return=representation,resolution=merge-duplicates")
-    @POST("profiles")
+    @POST("velora_profiles")
     suspend fun upsertProfile(
         @Query("on_conflict") onConflict: String = "id",
         @Body body: ProfileRowDto,
     ): List<ProfileRowDto>
 
-    @DELETE("profiles")
+    @DELETE("velora_profiles")
     suspend fun deleteProfile(@Query("id") idFilter: String)
 
     // -- my list -------------------------------------------------------------
 
-    @GET("my_list")
+    @GET("velora_my_list")
     suspend fun myList(
         @Query("select") select: String = "*",
         @Query("user_id") userIdFilter: String,
@@ -61,32 +61,32 @@ interface SupabaseRestApi {
     ): List<MyListRowDto>
 
     @Headers("Prefer: return=minimal,resolution=merge-duplicates")
-    @POST("my_list")
+    @POST("velora_my_list")
     suspend fun upsertMyListItem(
         @Query("on_conflict") onConflict: String = "user_id,tmdb_id,media_type",
         @Body body: MyListRowDto,
     )
 
     @Headers("Prefer: return=minimal,resolution=merge-duplicates")
-    @POST("my_list")
+    @POST("velora_my_list")
     suspend fun upsertMyList(
         @Query("on_conflict") onConflict: String = "user_id,tmdb_id,media_type",
         @Body body: List<MyListRowDto>,
     )
 
-    @DELETE("my_list")
+    @DELETE("velora_my_list")
     suspend fun deleteMyListItem(
         @Query("user_id") userIdFilter: String,
         @Query("tmdb_id") tmdbIdFilter: String,
         @Query("media_type") mediaTypeFilter: String,
     )
 
-    @DELETE("my_list")
+    @DELETE("velora_my_list")
     suspend fun deleteMyList(@Query("user_id") userIdFilter: String)
 
     // -- watch progress ------------------------------------------------------
 
-    @GET("watch_progress")
+    @GET("velora_watch_progress")
     suspend fun watchProgress(
         @Query("select") select: String = "*",
         @Query("user_id") userIdFilter: String,
@@ -95,13 +95,13 @@ interface SupabaseRestApi {
     ): List<WatchProgressRowDto>
 
     @Headers("Prefer: return=minimal,resolution=merge-duplicates")
-    @POST("watch_progress")
+    @POST("velora_watch_progress")
     suspend fun upsertWatchProgress(
         @Query("on_conflict") onConflict: String = "user_id,tmdb_id,media_type,season_number,episode_number",
         @Body body: WatchProgressRowDto,
     )
 
-    @DELETE("watch_progress")
+    @DELETE("velora_watch_progress")
     suspend fun deleteWatchProgress(
         @Query("user_id") userIdFilter: String,
         @Query("tmdb_id") tmdbIdFilter: String,
@@ -110,7 +110,7 @@ interface SupabaseRestApi {
 
     // -- watch history -------------------------------------------------------
 
-    @GET("watch_history")
+    @GET("velora_watch_history")
     suspend fun watchHistory(
         @Query("select") select: String = "*",
         @Query("user_id") userIdFilter: String,
@@ -119,16 +119,16 @@ interface SupabaseRestApi {
     ): List<WatchHistoryRowDto>
 
     @Headers("Prefer: return=minimal")
-    @POST("watch_history")
+    @POST("velora_watch_history")
     suspend fun insertWatchHistory(@Body body: WatchHistoryRowDto)
 
-    @DELETE("watch_history")
+    @DELETE("velora_watch_history")
     suspend fun deleteWatchHistory(
         @Query("user_id") userIdFilter: String,
         @Query("tmdb_id") tmdbIdFilter: String,
     )
 
-    @DELETE("watch_history")
+    @DELETE("velora_watch_history")
     suspend fun deleteAllWatchHistory(@Query("user_id") userIdFilter: String)
 
     // -- notifications -------------------------------------------------------
@@ -137,7 +137,7 @@ interface SupabaseRestApi {
      * Own notifications plus broadcasts. Postgres renders `or=(…)` filters in
      * the `or` query parameter.
      */
-    @GET("notifications")
+    @GET("velora_notifications")
     suspend fun notifications(
         @Query("select") select: String = "*",
         @Query("or") orFilter: String,
@@ -146,7 +146,7 @@ interface SupabaseRestApi {
     ): List<NotificationRowDto>
 
     @Headers("Prefer: return=minimal")
-    @PATCH("notifications")
+    @PATCH("velora_notifications")
     suspend fun markNotificationRead(
         @Query("id") idFilter: String,
         @Query("user_id") userIdFilter: String,
@@ -154,14 +154,14 @@ interface SupabaseRestApi {
     )
 
     @Headers("Prefer: return=minimal")
-    @PATCH("notifications")
+    @PATCH("velora_notifications")
     suspend fun markAllNotificationsRead(
         @Query("user_id") userIdFilter: String,
         @Query("is_read") isReadFilter: String = "eq.false",
         @Body body: NotificationRowDto,
     )
 
-    @DELETE("notifications")
+    @DELETE("velora_notifications")
     suspend fun deleteNotification(
         @Query("id") idFilter: String,
         @Query("user_id") userIdFilter: String,
@@ -169,14 +169,14 @@ interface SupabaseRestApi {
 
     // -- preferences ---------------------------------------------------------
 
-    @GET("user_preferences")
+    @GET("velora_user_preferences")
     suspend fun preferences(
         @Query("select") select: String = "*",
         @Query("user_id") userIdFilter: String,
     ): List<UserPreferencesRowDto>
 
     @Headers("Prefer: return=minimal,resolution=merge-duplicates")
-    @POST("user_preferences")
+    @POST("velora_user_preferences")
     suspend fun upsertPreferences(
         @Query("on_conflict") onConflict: String = "user_id",
         @Body body: UserPreferencesRowDto,

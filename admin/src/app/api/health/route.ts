@@ -25,7 +25,7 @@ export async function GET(request: Request) {
 
   if (expected && token === expected && isConfigured()) {
     try {
-      const { error } = await adminClient().from("categories").select("id", { head: true, count: "exact" });
+      const { error } = await adminClient().from("velora_categories").select("id", { head: true, count: "exact" });
       body.database = error ? `error: ${error.message}` : "ok";
     } catch (error) {
       body.database = `error: ${error instanceof Error ? error.message : "unknown"}`;

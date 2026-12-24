@@ -37,8 +37,8 @@ export async function saveCategory(
 
   const client = adminClient();
   const result = id
-    ? await client.from("categories").update(payload).eq("id", id)
-    : await client.from("categories").insert(payload);
+    ? await client.from("velora_categories").update(payload).eq("id", id)
+    : await client.from("velora_categories").insert(payload);
   if (result.error) return { ok: false, message: result.error.message };
   revalidatePath("/categories");
   return { ok: true, message: id ? "Category updated." : "Category added." };
@@ -48,6 +48,6 @@ export async function saveCategory(
 export async function deleteCategory(formData: FormData): Promise<void> {
   const id = String(formData.get("id") ?? "");
   if (!id) return;
-  await adminClient().from("categories").delete().eq("id", id);
+  await adminClient().from("velora_categories").delete().eq("id", id);
   revalidatePath("/categories");
 }

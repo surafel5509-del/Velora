@@ -36,8 +36,8 @@ export async function saveBanner(
 
   const client = adminClient();
   const result = id
-    ? await client.from("banners").update(payload).eq("id", id)
-    : await client.from("banners").insert(payload);
+    ? await client.from("velora_banners").update(payload).eq("id", id)
+    : await client.from("velora_banners").insert(payload);
   if (result.error) return { ok: false, message: result.error.message };
   revalidatePath("/banners");
   return { ok: true, message: id ? "Banner updated." : "Banner added." };
@@ -48,7 +48,7 @@ export async function toggleBannerActive(formData: FormData): Promise<void> {
   const id = String(formData.get("id") ?? "");
   const next = String(formData.get("next") ?? "") === "true";
   if (!id) return;
-  await adminClient().from("banners").update({ is_active: next }).eq("id", id);
+  await adminClient().from("velora_banners").update({ is_active: next }).eq("id", id);
   revalidatePath("/banners");
 }
 
@@ -56,6 +56,6 @@ export async function toggleBannerActive(formData: FormData): Promise<void> {
 export async function deleteBanner(formData: FormData): Promise<void> {
   const id = String(formData.get("id") ?? "");
   if (!id) return;
-  await adminClient().from("banners").delete().eq("id", id);
+  await adminClient().from("velora_banners").delete().eq("id", id);
   revalidatePath("/banners");
 }

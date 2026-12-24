@@ -36,7 +36,7 @@ export async function sendNotification(
     is_read: false,
   };
 
-  const { error } = await adminClient().from("notifications").insert(payload);
+  const { error } = await adminClient().from("velora_notifications").insert(payload);
   if (error) return { ok: false, message: error.message };
   revalidatePath("/notifications");
   return {
@@ -49,6 +49,6 @@ export async function sendNotification(
 export async function deleteNotification(formData: FormData): Promise<void> {
   const id = String(formData.get("id") ?? "");
   if (!id) return;
-  await adminClient().from("notifications").delete().eq("id", id);
+  await adminClient().from("velora_notifications").delete().eq("id", id);
   revalidatePath("/notifications");
 }

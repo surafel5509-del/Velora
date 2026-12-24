@@ -18,6 +18,6 @@ import retrofit2.http.POST
 interface SupabaseFunctionsApi {
 
     @Headers("Content-Type: application/json")
-    @POST("delete-account")
+    @POST("velora-delete-account")
     suspend fun deleteAccount(@Body body: DeleteAccountRequest): DeleteAccountResponse
 }

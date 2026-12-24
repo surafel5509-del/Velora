@@ -54,8 +54,8 @@ export async function saveMovie(
 
   const client = adminClient();
   const result = id
-    ? await client.from("movies").update(payload).eq("id", id)
-    : await client.from("movies").insert(payload);
+    ? await client.from("velora_movies").update(payload).eq("id", id)
+    : await client.from("velora_movies").insert(payload);
 
   if (result.error) return { ok: false, message: result.error.message };
 
@@ -67,7 +67,7 @@ export async function saveMovie(
 export async function deleteMovie(formData: FormData): Promise<void> {
   const id = String(formData.get("id") ?? "");
   if (!id) return;
-  await adminClient().from("movies").delete().eq("id", id);
+  await adminClient().from("velora_movies").delete().eq("id", id);
   revalidatePath("/movies");
 }
 
@@ -76,6 +76,6 @@ export async function toggleMoviePublished(formData: FormData): Promise<void> {
   const id = String(formData.get("id") ?? "");
   const next = String(formData.get("next") ?? "") === "true";
   if (!id) return;
-  await adminClient().from("movies").update({ is_published: next }).eq("id", id);
+  await adminClient().from("velora_movies").update({ is_published: next }).eq("id", id);
   revalidatePath("/movies");
 }

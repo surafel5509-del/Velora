@@ -12,18 +12,18 @@ import retrofit2.http.Query
  */
 interface FrameXtvApiService {
 
-    @GET("framextv-proxy")
+    @GET("velora-framextv-proxy")
     suspend fun home(@Query("path") path: String = "/api/home"): FrameXtvHomeDto
 
-    @GET("framextv-proxy")
+    @GET("velora-framextv-proxy")
     suspend fun search(
         @Query("path") path: String,
         @Query("q") query: String,
     ): FrameXtvListDto
 
-    @GET("framextv-proxy")
+    @GET("velora-framextv-proxy")
     suspend fun details(@Query("path") path: String): FrameXtvDetailsDto
 
-    @GET("framextv-proxy")
+    @GET("velora-framextv-proxy")
     suspend fun season(@Query("path") path: String): FrameXtvListDto
 }

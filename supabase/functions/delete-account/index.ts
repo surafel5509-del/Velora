@@ -88,16 +88,16 @@ Deno.serve(async (req: Request) => {
   }
 
   // 1. Storage files.
-  await clearBucket(admin, "avatars", userId);
-  await clearBucket(admin, "downloads", userId);
+  await clearBucket(admin, "velora_avatars", userId);
+  await clearBucket(admin, "velora_downloads", userId);
 
   // 2. Postgres rows.
-  await admin.from("watch_progress").delete().eq("user_id", userId);
-  await admin.from("watch_history").delete().eq("user_id", userId);
-  await admin.from("my_list").delete().eq("user_id", userId);
-  await admin.from("notifications").delete().eq("user_id", userId);
-  await admin.from("user_preferences").delete().eq("user_id", userId);
-  await admin.from("profiles").delete().eq("user_id", userId);
+  await admin.from("velora_watch_progress").delete().eq("user_id", userId);
+  await admin.from("velora_watch_history").delete().eq("user_id", userId);
+  await admin.from("velora_my_list").delete().eq("user_id", userId);
+  await admin.from("velora_notifications").delete().eq("user_id", userId);
+  await admin.from("velora_user_preferences").delete().eq("user_id", userId);
+  await admin.from("velora_profiles").delete().eq("user_id", userId);
 
   // 3. The Auth user.
   const { error: deleteError } = await admin.auth.admin.deleteUser(userId);
@@ -114,12 +114,12 @@ Deno.serve(async (req: Request) => {
     deleted: {
       storage: ["avatars/" + userId, "downloads/" + userId],
       tables: [
-        "profiles",
-        "my_list",
-        "watch_history",
-        "watch_progress",
-        "user_preferences",
-        "notifications",
+        "velora_profiles",
+        "velora_my_list",
+        "velora_watch_history",
+        "velora_watch_progress",
+        "velora_user_preferences",
+        "velora_notifications",
       ],
       authUser: userId,
     },

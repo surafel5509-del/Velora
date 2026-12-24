@@ -45,8 +45,8 @@ export async function saveSeries(
 
   const client = adminClient();
   const result = id
-    ? await client.from("series").update(payload).eq("id", id)
-    : await client.from("series").insert(payload);
+    ? await client.from("velora_series").update(payload).eq("id", id)
+    : await client.from("velora_series").insert(payload);
   if (result.error) return { ok: false, message: result.error.message };
   revalidatePath("/series");
   return { ok: true, message: id ? "Series updated." : "Series added." };
@@ -56,8 +56,8 @@ export async function saveSeries(
 export async function deleteSeries(formData: FormData): Promise<void> {
   const id = String(formData.get("id") ?? "");
   if (!id) return;
-  await adminClient().from("episodes").delete().eq("series_id", id);
-  await adminClient().from("series").delete().eq("id", id);
+  await adminClient().from("velora_episodes").delete().eq("series_id", id);
+  await adminClient().from("velora_series").delete().eq("id", id);
   revalidatePath("/series");
 }
 
@@ -91,8 +91,8 @@ export async function saveEpisode(
 
   const client = adminClient();
   const result = id
-    ? await client.from("episodes").update(payload).eq("id", id)
-    : await client.from("episodes").insert(payload);
+    ? await client.from("velora_episodes").update(payload).eq("id", id)
+    : await client.from("velora_episodes").insert(payload);
   if (result.error) return { ok: false, message: result.error.message };
   revalidatePath(`/series/${seriesId}`);
   return { ok: true, message: id ? "Episode updated." : "Episode added." };
@@ -103,6 +103,6 @@ export async function deleteEpisode(formData: FormData): Promise<void> {
   const id = String(formData.get("id") ?? "");
   const seriesId = String(formData.get("series_id") ?? "");
   if (!id) return;
-  await adminClient().from("episodes").delete().eq("id", id);
+  await adminClient().from("velora_episodes").delete().eq("id", id);
   if (seriesId) revalidatePath(`/series/${seriesId}`);
 }
