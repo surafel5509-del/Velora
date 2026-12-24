@@ -47,14 +47,26 @@ Rather than rename or overwrite anything that was already there, every Velora
 object is namespaced `velora_`. If you deploy to a project of your own, the same
 migration works unchanged and simply creates `velora_`-prefixed objects.
 
-### Still to do by hand
+### The app is already wired to it
 
-1. Copy `local.properties.example` to `local.properties` and paste in the
-   **anon public** key from Project Settings → API (the legacy `eyJ…` key, not
-   the `sb_publishable_…` one).
-2. To have the CI APK pre-wired as well, add two repository **variables** under
-   Settings → Secrets and variables → Actions → Variables:
-   `SUPABASE_URL` and `SUPABASE_ANON_KEY`.
+`core/network/build.gradle.kts` defaults `SUPABASE_URL` and `SUPABASE_ANON_KEY`
+to this project, so both an Android Studio build and the CI APK connect to it
+with no configuration at all. The anon key is publishable by design — Supabase
+documents it as safe in a client, and Row Level Security is the real boundary,
+enabled with policies on all twelve tables. The service_role and TMDB keys are
+secrets and live only in Edge Function secrets.
+
+To point the app at a different project instead, copy `local.properties.example`
+to `local.properties` and set the two values there. Anything set there wins over
+the built-in defaults, and a blank value is treated as unset rather than as an
+empty string.
+
+### Verifying it
+
+With the defaults in place, the app should show the welcome and sign-in screens
+rather than the "connect your backend" notice. Create an account and the
+`velora_profiles` and `velora_user_preferences` rows are created automatically by
+the `velora_on_auth_user_created` trigger.
 
 ## 1. Create the project
 

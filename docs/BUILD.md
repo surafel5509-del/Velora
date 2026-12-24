@@ -284,9 +284,11 @@ you do not need a local Android SDK to get an APK.
 4. Test and lint reports are in the **velora-reports** artifact, and a summary
    of every test suite appears on the run page itself.
 
-Optional: to have the CI build already pointed at your Supabase project, add two
-repository **variables** (not secrets) under Settings → Secrets and variables →
-Actions → Variables:
+The APK is already connected: the build defaults `SUPABASE_URL` and
+`SUPABASE_ANON_KEY` to the deployed Velora backend, so there is nothing to
+configure. To point it at a project of your own instead, add two repository
+**variables** (not secrets) under Settings → Secrets and variables → Actions →
+Variables:
 
 | Variable | Value |
 | --- | --- |
@@ -299,8 +301,9 @@ service-role key and the TMDB key must never go anywhere near CI variables — t
 first belongs in the admin host's secret store, the second in the Supabase Edge
 Function secrets.
 
-If the variables are not set, the build still succeeds and the APK shows the
-"connect your backend" screens, which is the correct behaviour for an
+If the variables are not set, the built-in defaults apply and the app still
+connects. If you blank them out deliberately, the build succeeds and the APK
+shows the "connect your backend" screens, which is the correct behaviour for an
 unconfigured build.
 
 ### What a green Android run actually proves

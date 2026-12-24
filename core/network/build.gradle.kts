@@ -11,8 +11,19 @@ plugins {
     alias(libs.plugins.ksp)
 }
 
-// Supabase project config comes from local.properties (git-ignored) with
-// safe defaults so the project builds before the backend is set up.
+// Supabase project config.
+//
+// The defaults below point at the Velora backend that has already been deployed
+// (Supabase project "my-ai-phone", ref jalsglwgpibndemurkmv), so a build with
+// no local.properties -- such as the CI APK -- is connected out of the box.
+// Setting SUPABASE_URL / SUPABASE_ANON_KEY in local.properties still overrides
+// them, which is what you want when pointing the app at your own project.
+//
+// The anon key is publishable by design: Supabase documents it as safe to ship
+// in a client, and the real security boundary is Row Level Security, which is
+// enabled with policies on all twelve velora_ tables. The service_role key and
+// the TMDB key are secrets and live only in Supabase Edge Function secrets --
+// never here, and never in the APK.
 //
 // Note the blank check. Properties.getProperty(key, default) only falls back to
 // the default when the key is ABSENT -- a line reading `SUPABASE_URL=` gives an
@@ -40,12 +51,12 @@ android {
         buildConfigField(
             "String",
             "SUPABASE_URL",
-            "\"${configured("SUPABASE_URL", "https://placeholder.supabase.co")}\""
+            "\"${configured("SUPABASE_URL", "https://jalsglwgpibndemurkmv.supabase.co")}\""
         )
         buildConfigField(
             "String",
             "SUPABASE_ANON_KEY",
-            "\"${configured("SUPABASE_ANON_KEY", "")}\""
+            "\"${configured("SUPABASE_ANON_KEY", "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImphbHNnbHdncGlibmRlbXVya212Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTcxNjg2NDksImV4cCI6MjExMjc0NDY0OX0.-9Om21W6tRUONWLAo3bp5K3HQO459BX29QPBj3L82fk")}\""
         )
     }
 

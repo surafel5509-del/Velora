@@ -85,15 +85,16 @@ Every push and pull request runs two workflows:
 - **`.github/workflows/admin.yml`** — `npm ci`, type-check, `next build`, then
   starts the panel and smoke-tests `/api/health`.
 
-No secrets are needed. Add two repository **variables** (Settings → Secrets and
-variables → Actions → Variables) if you want the CI APK pre-wired to your
-backend: `SUPABASE_URL` and `SUPABASE_ANON_KEY`. Without them the build still
-succeeds and the app shows its "connect your backend" screens.
-
-A Supabase backend has already been deployed for this repository — 12 tables, 5
-Storage buckets and 5 Edge Functions, all prefixed `velora_` so they can share a
-project with other applications. See
+No secrets are needed, and no configuration either. A Supabase backend has been
+deployed for this repository — 12 tables with Row Level Security, 5 Storage
+buckets and 5 Edge Functions, all prefixed `velora_` so they can share a project
+with other applications — and the build already defaults to it, so the APK from
+CI connects and works as soon as you install it. See
 [docs/SUPABASE-SETUP.md](docs/SUPABASE-SETUP.md) section 0.
+
+To point the app at a project of your own instead, set `SUPABASE_URL` and
+`SUPABASE_ANON_KEY` in `local.properties`, or as repository variables under
+Settings → Secrets and variables → Actions → Variables.
 
 Both workflows are green. A green **Android** run proves, on a clean GitHub
 runner with no pre-existing state: the project configures and syncs, all 18
