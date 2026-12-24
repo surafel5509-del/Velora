@@ -33,6 +33,38 @@ class LaunchSmokeTest {
         assertTrue(context.applicationContext is VeloraApp)
     }
 
+    /**
+     * Proves the shipped APK is actually pointed at a backend, rather than just
+     * assumed to be.
+     *
+     * The build defaults SUPABASE_URL and SUPABASE_ANON_KEY to the deployed
+     * project, but a default can silently stop applying -- that is exactly how
+     * the crashing APK came to have an empty URL in it. Asserting on the real
+     * BuildConfig inside the installed app turns "it should be configured" into
+     * "it is configured".
+     */
+    @Test
+    fun theBuiltApkHasABackendConfigured() {
+        val config = com.velora.core.network.supabase.SupabaseConfig.fromBuildConfig()
+        assertTrue(
+            "SUPABASE_URL in the APK was '${config.url}' -- expected a real project URL",
+            config.url.startsWith("https://"),
+        )
+        assertTrue(
+            "SUPABASE_ANON_KEY in the APK was empty",
+            config.anonKey.isNotBlank(),
+        )
+        assertTrue(
+            "SupabaseConfig.isConfigured was false, so the app would show the " +
+                "'connect your backend' screen instead of any content",
+            config.isConfigured,
+        )
+        assertTrue(
+            "the anon key must never be the service_role key",
+            !config.anonKey.contains("service_role", ignoreCase = true),
+        )
+    }
+
     @Test
     fun mainActivityLaunchesAndStaysAlive() {
         ActivityScenario.launch(MainActivity::class.java).use { scenario ->
