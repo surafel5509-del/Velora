@@ -12,6 +12,50 @@ key live only in Edge Function secrets and the admin panel.
 Allow about 20 minutes. You need a Supabase account (the free tier is enough)
 and, for catalogue metadata, a TMDB API key.
 
+## 0. Already deployed (this repository's own backend)
+
+Velora's backend has already been deployed to the Supabase project
+**my-ai-phone** (ref `jalsglwgpibndemurkmv`, eu-west-1):
+
+| Object | Names |
+| --- | --- |
+| Tables | `velora_profiles`, `velora_movies`, `velora_series`, `velora_episodes`, `velora_my_list`, `velora_watch_history`, `velora_watch_progress`, `velora_categories`, `velora_banners`, `velora_notifications`, `velora_user_preferences`, `velora_deletion_requests` |
+| Storage buckets | `velora_avatars`, `velora_posters`, `velora_backdrops`, `velora_subtitles` (public read), `velora_downloads` (private) |
+| Edge Functions | `velora-tmdb-proxy`, `velora-framextv-proxy`, `velora-stream-url`, `velora-delete-account`, `velora-notifications` |
+| Secrets | `TMDB_API_KEY` (set; server-side only, never in the APK) |
+| Realtime | `velora_notifications`, `velora_watch_progress` in the `supabase_realtime` publication |
+
+Project URL: `https://jalsglwgpibndemurkmv.supabase.co`
+
+Every object carries a `velora_` prefix on purpose — see "Why everything is
+prefixed" below. Nothing that already existed in that project was modified: its
+own `profiles` table, its `handle_new_user` / `touch_updated_at` routines and
+its `delete-account`, `ai-chat` and `ai-models` Edge Functions were left exactly
+as they were.
+
+### Why everything is prefixed
+
+The project already contained objects Velora also wanted to use:
+
+| Velora wanted | Already present |
+| --- | --- |
+| `profiles` table | `public.profiles`, in use, with rows in it |
+| `handle_new_user`, `touch_updated_at` routines | both already defined |
+| `delete-account` Edge Function | already deployed and active |
+
+Rather than rename or overwrite anything that was already there, every Velora
+object is namespaced `velora_`. If you deploy to a project of your own, the same
+migration works unchanged and simply creates `velora_`-prefixed objects.
+
+### Still to do by hand
+
+1. Copy `local.properties.example` to `local.properties` and paste in the
+   **anon public** key from Project Settings → API (the legacy `eyJ…` key, not
+   the `sb_publishable_…` one).
+2. To have the CI APK pre-wired as well, add two repository **variables** under
+   Settings → Secrets and variables → Actions → Variables:
+   `SUPABASE_URL` and `SUPABASE_ANON_KEY`.
+
 ## 1. Create the project
 
 1. Go to [supabase.com](https://supabase.com) → **New project**.

@@ -242,7 +242,7 @@ element transition):
 - My List now has two halves: **Saved** and **History**. History lists what was
   watched, newest first, with the episode and the date.
 - Watch history is written to the device as playback advances and mirrored to
-  the `watch_history` table, so it follows the account between devices.
+  the `velora_watch_history` table, so it follows the account between devices.
 - Resume positions are pushed to `watch_progress` on every save and pulled back
   on sign-in, keeping whichever position is newer.
 - **Supabase Realtime** keeps both live: one WebSocket per signed-in user,
@@ -392,10 +392,10 @@ signing configuration.
   `stream_url` in the admin panel (or through the `stream-url` Edge Function) and
   the button starts working.
 - **The notification badge never appears** — the rows live in the Supabase
-  `notifications` table. Send one from the admin panel's Notifications screen,
-  or insert a row with a null `user_id` to broadcast.
+  `velora_notifications` table. Send one from the admin panel's Notifications screen,
+  or insert a row in `velora_notifications` with a null `user_id` to broadcast.
 - **Watch history does not follow to a second device** — both devices must be
-  signed in to the same account and the `watch_history` table must have the
+  signed in to the same account and the `velora_watch_history` table must have the
   Row Level Security policies from the migration applied. Open My List →
   History to trigger a manual sync.
 - **The GitHub Actions build fails on the first run** — that run is also the

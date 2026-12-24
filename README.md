@@ -90,6 +90,11 @@ variables → Actions → Variables) if you want the CI APK pre-wired to your
 backend: `SUPABASE_URL` and `SUPABASE_ANON_KEY`. Without them the build still
 succeeds and the app shows its "connect your backend" screens.
 
+A Supabase backend has already been deployed for this repository — 12 tables, 5
+Storage buckets and 5 Edge Functions, all prefixed `velora_` so they can share a
+project with other applications. See
+[docs/SUPABASE-SETUP.md](docs/SUPABASE-SETUP.md) section 0.
+
 Both workflows are green. A green **Android** run proves, on a clean GitHub
 runner with no pre-existing state: the project configures and syncs, all 18
 modules compile, Hilt/KSP code generation succeeds, the unit tests pass, lint
