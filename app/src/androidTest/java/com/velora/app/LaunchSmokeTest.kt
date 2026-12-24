@@ -38,7 +38,14 @@ class LaunchSmokeTest {
         ActivityScenario.launch(MainActivity::class.java).use { scenario ->
             // Reaching this point means onCreate, installSplashScreen, the
             // Hilt-injected AppViewModel and the first Compose frame all ran.
-            assertTrue(scenario.state.atLeast(androidx.lifecycle.Lifecycle.State.STARTED))
+            // ActivityScenario.launch() drives the activity to RESUMED, but
+            // accept STARTED too so this cannot become a flaky assertion.
+            val state = scenario.state
+            assertTrue(
+                "expected the activity to be STARTED or RESUMED, was $state",
+                state == androidx.lifecycle.Lifecycle.State.STARTED ||
+                    state == androidx.lifecycle.Lifecycle.State.RESUMED,
+            )
 
             // Give the splash animation and the auth gate a moment to settle;
             // a crash triggered by the first state emission lands here.

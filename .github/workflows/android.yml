@@ -409,8 +409,10 @@ jobs:
             echo "### Crash lines from logcat"
             echo '```'
             if [ -f build-logs/05-logcat.txt ]; then
-              grep -E "FATAL EXCEPTION|AndroidRuntime|Process: com.velora|Exception|Caused by|at com\.velora" \
-                build-logs/05-logcat.txt | tail -80
+              # Only our app matters. The emulator's own system services log
+              # hundreds of unrelated exceptions on boot.
+              grep -E "com\.velora|FATAL EXCEPTION" build-logs/05-logcat.txt \
+                | grep -E "velora|FATAL" | tail -100
             else
               echo "No logcat was captured."
             fi
@@ -435,8 +437,8 @@ jobs:
               build-logs/04-launch-test.log 2>/dev/null | head -80 || echo "(no test log)"
             echo
             echo "==== logcat: the crash ===="
-            grep -E "FATAL EXCEPTION|AndroidRuntime|Process: com.velora|Exception|Caused by|at com\.velora" \
-              build-logs/05-logcat.txt 2>/dev/null | head -120 || echo "(no logcat)"
+            grep -E "com\.velora|FATAL EXCEPTION" build-logs/05-logcat.txt 2>/dev/null \
+              | head -120 || echo "(no logcat)"
           } > ci-logs/launch-crash.txt
           cat ci-logs/launch-crash.txt
           git config user.name "github-actions[bot]"
